@@ -327,7 +327,7 @@ class ClientService {
           },
         });
       } catch (err) {
-        console.error('⚠️  Failed to queue portal credentials for', portal.email, err);
+        console.error('  Failed to queue portal credentials for', portal.email, err);
       }
     }
 
@@ -464,7 +464,7 @@ class ClientService {
    * Keeps contactType and isPrimary from contradicting each other.
    *
    * The two overlap: a row typed PRIMARY that is not the primary contact renders
-   * as a card headed "⭐ Primary Contact" while the primary badge sits on a
+   * as a card headed " Primary Contact" while the primary badge sits on a
    * different card. So promotion retypes a plain SECONDARY as PRIMARY, and
    * demotion sends a PRIMARY back to SECONDARY.
    *

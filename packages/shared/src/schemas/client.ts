@@ -36,11 +36,11 @@ export type LeadStatus = keyof typeof LEAD_STATUSES;
 // ── Contact persons ────────────────────────────────────────────────────────────
 
 export const CONTACT_TYPES = [
-  { value: 'PRIMARY',    label: 'Primary Contact',    icon: '⭐', colour: '#1B3A6B' },
-  { value: 'SECONDARY',  label: 'Secondary Contact',  icon: '👤', colour: '#0F7B6C' },
-  { value: 'BILLING',    label: 'Billing Contact',    icon: '💰', colour: '#1E8449' },
-  { value: 'OPERATIONS', label: 'Operations Contact', icon: '📋', colour: '#E8701A' },
-  { value: 'OTHER',      label: 'Other',              icon: '➕', colour: '#6c757d' },
+  { value: 'PRIMARY',    label: 'Primary Contact',    icon: '', colour: '#1B3A6B' },
+  { value: 'SECONDARY',  label: 'Secondary Contact',  icon: '', colour: '#0F7B6C' },
+  { value: 'BILLING',    label: 'Billing Contact',    icon: '', colour: '#1E8449' },
+  { value: 'OPERATIONS', label: 'Operations Contact', icon: '', colour: '#E8701A' },
+  { value: 'OTHER',      label: 'Other',              icon: '', colour: '#6c757d' },
 ] as const;
 
 export const CONTACT_TYPE_VALUES = CONTACT_TYPES.map((t) => t.value) as

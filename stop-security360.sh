@@ -21,12 +21,12 @@ BACKUP_DIR="backups"
 cd "$(dirname "$0")"
 
 if [ "$#" -gt 0 ]; then
-  echo "✗ This script takes no arguments — it never removes volumes."
+  echo " This script takes no arguments — it never removes volumes."
   exit 1
 fi
 
 if [ ! -f "$ENV_FILE" ]; then
-  echo "✗ $ENV_FILE is missing, so this is not a Security360 checkout."
+  echo " $ENV_FILE is missing, so this is not a Security360 checkout."
   exit 1
 fi
 
@@ -39,22 +39,22 @@ compose() {
 if [ -n "$(compose ps --status running -q postgres)" ]; then
   mkdir -p "$BACKUP_DIR"
   backup="$BACKUP_DIR/security360_$(date +%Y%m%d_%H%M%S).sql"
-  echo "💾 Backing up the database to $backup…"
+  echo " Backing up the database to $backup…"
   if ! compose exec -T postgres sh -c 'pg_dump -U "$POSTGRES_USER" -d "$POSTGRES_DB"' > "$backup" \
      || [ ! -s "$backup" ]; then
     rm -f "$backup"
-    echo "✗ Backup failed — nothing was stopped."
+    echo " Backup failed — nothing was stopped."
     exit 1
   fi
-  echo "✅ Backup written ($(du -h "$backup" | cut -f1))."
+  echo " Backup written ($(du -h "$backup" | cut -f1))."
 else
-  echo "ℹ️  Postgres is not running, so there is nothing to back up. Its volume is untouched."
+  echo "ℹ  Postgres is not running, so there is nothing to back up. Its volume is untouched."
 fi
 
-echo "🛑 Stopping Security360 (volumes are kept)…"
+echo " Stopping Security360 (volumes are kept)…"
 compose down
 
 echo
-echo "✅ Stopped. Data volumes still present:"
+echo " Stopped. Data volumes still present:"
 docker volume ls --format '{{.Name}}' | grep '^security360_' || true
 echo "   Start again with: ./deploy-security360.sh"

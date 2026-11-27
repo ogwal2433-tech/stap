@@ -1,7 +1,7 @@
 #!/bin/sh
 set -e
 
-echo "🗄️  Running database migrations..."
+echo "  Running database migrations..."
 
 cd /app/apps/api
 
@@ -19,16 +19,16 @@ cd /app/apps/api
 
 npx prisma migrate deploy --schema /app/apps/api/prisma/schema.prisma
 
-echo "✅ Migrations complete"
+echo " Migrations complete"
 
-echo "⚙️  Initialising default system settings..."
+echo "  Initialising default system settings..."
 cd /app
 node apps/api/dist/db/initSettings.js
-echo "✅ Settings initialised"
+echo " Settings initialised"
 
-echo "📄  Initialising default letter templates..."
+echo "  Initialising default letter templates..."
 node apps/api/dist/db/initTemplates.js
-echo "✅ Templates initialised"
+echo " Templates initialised"
 
 # Run whatever the container was asked to run, rather than a hardcoded path.
 #
@@ -40,5 +40,5 @@ echo "✅ Templates initialised"
 #
 # The Dockerfile CMD supplies index.js, so a container started without a command
 # still runs the API exactly as before.
-echo "🚀 Starting: $*"
+echo " Starting: $*"
 exec "$@"

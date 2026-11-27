@@ -295,7 +295,7 @@ export default function ClientComplaintDetailModal({ show, complaint, onClose }:
                   >
                     {statusMutation.isPending
                       ? <><Spinner size="sm" className="me-1" />Saving…</>
-                      : '✅ Confirm Resolved'}
+                      : ' Confirm Resolved'}
                   </Button>
                   <Button
                     variant="outline-secondary"
@@ -315,7 +315,7 @@ export default function ClientComplaintDetailModal({ show, complaint, onClose }:
                   disabled={complaint.status === 'UNDER_INVESTIGATION' || statusMutation.isPending}
                   onClick={() => handleStatusUpdate('UNDER_INVESTIGATION')}
                 >
-                  🔍 Under Investigation
+                   Under Investigation
                 </Button>
                 <Button
                   variant="success"
@@ -323,7 +323,7 @@ export default function ClientComplaintDetailModal({ show, complaint, onClose }:
                   disabled={statusMutation.isPending}
                   onClick={() => { setResolveMode(true); setAttempted(false); }}
                 >
-                  ✅ Mark Resolved
+                   Mark Resolved
                 </Button>
               </div>
             )}
@@ -342,7 +342,7 @@ export default function ClientComplaintDetailModal({ show, complaint, onClose }:
             }}
           >
             <div className="fw-bold small mb-1" style={{ color: '#1E8449' }}>
-              ✅ Action Taken to Resolve
+               Action Taken to Resolve
             </div>
             <div style={{ fontSize: '0.85rem', color: '#2C3E50', whiteSpace: 'pre-wrap' }}>
               {complaint.actionTaken}
@@ -372,7 +372,7 @@ export default function ClientComplaintDetailModal({ show, complaint, onClose }:
             }}
           >
             <div style={{ fontWeight: 700, color: '#1E8449', marginBottom: '4px', fontSize: '0.88rem' }}>
-              ✅ Resolved
+               Resolved
             </div>
             <div style={{ fontSize: '0.75rem', color: '#6c757d' }}>
               Resolved on {formatDate(complaint.resolvedAt)}

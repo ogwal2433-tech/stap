@@ -175,17 +175,17 @@ export const SETTINGS_GROUPS = {
   company: {
     label:       'Company details',
     description: 'The registered name and contact details printed on invoices, letters and ID cards.',
-    icon:        '🏢',
+    icon:        '',
   },
   smtp: {
     label:       'Email (SMTP)',
     description: 'Outgoing mail for welcome messages, password resets, invoices and notifications.',
-    icon:        '📧',
+    icon:        '',
   },
   xcel: {
     label:       'XCEL payment gateway',
     description: 'Mobile-money collection against invoices and salary disbursement.',
-    icon:        '💳',
+    icon:        '',
   },
 } as const;
 

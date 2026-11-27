@@ -164,6 +164,6 @@ Sign off at the bottom when all items pass (or agreed deferred items are documen
 2. 
 3. 
 
-**Go-live authorisation:** ☐ Approved  ☐ Conditional (deferred items above)  ☐ Rejected
+**Go-live authorisation:**  Approved   Conditional (deferred items above)   Rejected
 
 Notes:

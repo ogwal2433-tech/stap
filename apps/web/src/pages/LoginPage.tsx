@@ -182,7 +182,7 @@ export default function LoginPage() {
                       onClick={() => setShowPassword((v) => !v)}
                       aria-label={showPassword ? 'Hide password' : 'Show password'}
                     >
-                      {showPassword ? '🙈' : '👁️'}
+                      {showPassword ? '' : ''}
                     </Button>
                     <Form.Control.Feedback type="invalid">
                       {errors.password?.message}
@@ -204,7 +204,7 @@ export default function LoginPage() {
                 )}
                 {apiError && !isLocked && (
                   <Alert variant="danger" className="py-2 small">
-                    ⚠️ {apiError}
+                     {apiError}
                   </Alert>
                 )}
 

@@ -91,7 +91,7 @@ export default function AcknowledgeNoticeModal({ notice, show, onClose, onSucces
         <Button size="sm" variant="primary" disabled={acknowledge.isPending} onClick={() => acknowledge.mutate()}>
           {acknowledge.isPending
             ? <><Spinner as="span" size="sm" animation="border" className="me-1" />Sending…</>
-            : '✅ Acknowledge Notice'}
+            : ' Acknowledge Notice'}
         </Button>
       </Modal.Footer>
     </Modal>

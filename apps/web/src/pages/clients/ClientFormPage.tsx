@@ -595,7 +595,7 @@ export default function ClientFormPage() {
                   />
                 </div>
                 <div>
-                  <div className="fw-bold small">🌐 Enable Client Portal Access</div>
+                  <div className="fw-bold small"> Enable Client Portal Access</div>
                   <div style={{ fontSize: '0.70rem', color: '#6c757d' }}>
                     Set up the portal login at the same time as creating the client
                   </div>

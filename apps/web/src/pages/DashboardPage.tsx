@@ -208,12 +208,12 @@ export default function DashboardPage() {
                   <Card.Header className="fw-semibold small bg-white border-0 pt-3 pb-0">Quick Actions</Card.Header>
                   <ListGroup variant="flush">
                     {([
-                      ['📅', "Today's Roster",      '/attendance'],
-                      ['👮', 'Add New Guard',        '/guards/new'],
-                      ['🧾', 'Generate Invoice',     '/finance'],
-                      ['📋', 'Review Requisitions',  '/requisitions'],
-                      ['📊', 'Download Daily Report', null],
-                      ['📧', 'Scheduled Reports',    '/reports'],
+                      ['', "Today's Roster",      '/attendance'],
+                      ['', 'Add New Guard',        '/guards/new'],
+                      ['', 'Generate Invoice',     '/finance'],
+                      ['', 'Review Requisitions',  '/requisitions'],
+                      ['', 'Download Daily Report', null],
+                      ['', 'Scheduled Reports',    '/reports'],
                     ] as [string, string, string | null][]).map(([icon, label, path]) => (
                       <ListGroup.Item
                         key={label}

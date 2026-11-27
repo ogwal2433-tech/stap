@@ -67,7 +67,7 @@ export default function ReportsPage() {
         </Col>
         <Col xs="auto">
           <Button size="sm" variant="outline-success" onClick={exportExcel} disabled={exporting || !report}>
-            {exporting ? 'Exporting…' : '⬇ Export Excel'}
+            {exporting ? 'Exporting…' : ' Export Excel'}
           </Button>
         </Col>
       </Row>

@@ -61,9 +61,9 @@ async function audit(): Promise<void> {
   const total  = await prisma.user.count();
   console.log('');
   if (broken.length === 0) {
-    console.log(`✅ All ${total} accounts have a valid password hash.`);
+    console.log(` All ${total} accounts have a valid password hash.`);
   } else {
-    console.log(`❌ ${broken.length} of ${total} accounts cannot log in — their hash is not bcrypt:`);
+    console.log(` ${broken.length} of ${total} accounts cannot log in — their hash is not bcrypt:`);
     console.log('');
     broken.forEach((u) => console.log(describe(u)));
     console.log('');
@@ -76,12 +76,12 @@ async function fixBroken(supplied?: string): Promise<void> {
   const broken = await findBroken();
   console.log('');
   if (broken.length === 0) {
-    console.log('✅ Nothing to fix — every account already has a valid hash.');
+    console.log(' Nothing to fix — every account already has a valid hash.');
     console.log('');
     return;
   }
   if (supplied && supplied.length < MIN_LENGTH) {
-    console.error(`❌ Password must be at least ${MIN_LENGTH} characters.`);
+    console.error(` Password must be at least ${MIN_LENGTH} characters.`);
     process.exit(1);
   }
 
@@ -138,12 +138,12 @@ async function main(): Promise<void> {
   });
 
   if (!user) {
-    console.error(`❌ No user with email "${email}".`);
+    console.error(` No user with email "${email}".`);
     process.exit(1);
   }
 
   if (supplied && supplied.length < MIN_LENGTH) {
-    console.error(`❌ Password must be at least ${MIN_LENGTH} characters.`);
+    console.error(` Password must be at least ${MIN_LENGTH} characters.`);
     process.exit(1);
   }
 
@@ -157,7 +157,7 @@ async function main(): Promise<void> {
   const sessionsRevoked = await revokeSessions(user.id);
 
   console.log('');
-  console.log(`✅ Password set for ${user.name} <${user.email}> (${user.role})`);
+  console.log(` Password set for ${user.name} <${user.email}> (${user.role})`);
   if (!supplied) {
     console.log('');
     console.log(`   Password: ${password}`);
@@ -165,12 +165,12 @@ async function main(): Promise<void> {
   }
   if (user.status !== 'ACTIVE') {
     console.log('');
-    console.log(`   ⚠️  This account's status is ${user.status}, so it still cannot log in.`);
+    console.log(`     This account's status is ${user.status}, so it still cannot log in.`);
     console.log('      Reactivate it before the new password is usable.');
   }
   if (!sessionsRevoked) {
     console.log('');
-    console.log('   ⚠️  Redis was unreachable, so existing sessions were not revoked.');
+    console.log('     Redis was unreachable, so existing sessions were not revoked.');
   }
   console.log('');
 }
@@ -183,7 +183,7 @@ main()
     process.exit(0);
   })
   .catch(async (err) => {
-    console.error('❌ Failed to set password:', err);
+    console.error(' Failed to set password:', err);
     await prisma.$disconnect().catch(() => {});
     process.exit(1);
   });

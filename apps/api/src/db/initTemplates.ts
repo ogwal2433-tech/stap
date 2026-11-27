@@ -18,7 +18,7 @@ import prisma from './prisma';
 import { HR_LETTER_TEMPLATES } from './hrLetterTemplates';
 
 async function initTemplates() {
-  console.log('📄  Adding HR letter templates…');
+  console.log('  Adding HR letter templates…');
 
   const existing     = await prisma.letterTemplate.findMany({ select: { letterType: true } });
   const existingTypes = new Set(existing.map((t) => t.letterType));
@@ -42,11 +42,11 @@ async function initTemplates() {
   }
 
   console.log(
-    `✅ HR letter templates — ${inserted} added, ` +
+    ` HR letter templates — ${inserted} added, ` +
     `${HR_LETTER_TEMPLATES.length - inserted} already present.`,
   );
 }
 
 initTemplates()
-  .catch((err) => { console.error('❌ initTemplates failed:', err); process.exit(1); })
+  .catch((err) => { console.error(' initTemplates failed:', err); process.exit(1); })
   .finally(() => prisma.$disconnect());

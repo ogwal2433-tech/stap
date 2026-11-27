@@ -215,7 +215,7 @@ export class AuthService {
         data:  { lastLoginAt: new Date() },
       });
     } catch (err) {
-      console.error('⚠️  Failed to record lastLoginAt for', user.id, err);
+      console.error('  Failed to record lastLoginAt for', user.id, err);
     }
 
     await QueueService.logAudit({

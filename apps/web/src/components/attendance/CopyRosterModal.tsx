@@ -83,7 +83,7 @@ export default function CopyRosterModal({ show, onClose, onSuccess }: Props) {
           /* ── Result screen ── */
           <div>
             <div className="text-center mb-3">
-              <div style={{ fontSize: '3rem' }}>{lastResult.created > 0 ? '✅' : '⚠️'}</div>
+              <div style={{ fontSize: '3rem' }}>{lastResult.created > 0 ? '' : ''}</div>
               <div className="fw-bold mt-2" style={{ color: '#1B3A6B' }}>
                 {lastResult.created > 0 ? 'Roster Copied Successfully' : 'No Deployments Created'}
               </div>
@@ -270,7 +270,7 @@ export default function CopyRosterModal({ show, onClose, onSuccess }: Props) {
               />
               <Form.Text className="text-muted d-block ms-5">
                 {overwriteExisting
-                  ? '⚠️ Existing deployments for the copied sites on the target date will be deleted and replaced.'
+                  ? ' Existing deployments for the copied sites on the target date will be deleted and replaced.'
                   : 'Guards already deployed on the target date will be skipped automatically.'}
               </Form.Text>
             </div>
@@ -278,12 +278,12 @@ export default function CopyRosterModal({ show, onClose, onSuccess }: Props) {
             {/* Summary */}
             {sourceDate && targetDate && !sameDate && (
               <div style={{ background: '#D6E0F0', borderRadius: '0.5rem', padding: '12px 16px', marginBottom: 16, fontSize: '0.82rem' }}>
-                <div className="fw-bold mb-1" style={{ color: '#1B3A6B' }}>📋 Copy Summary</div>
+                <div className="fw-bold mb-1" style={{ color: '#1B3A6B' }}> Copy Summary</div>
                 <div>From: <strong>{new Date(sourceDate).toLocaleDateString('en-GB', { weekday: 'long', day: '2-digit', month: 'long', year: 'numeric' })}</strong></div>
                 <div>To: <strong>{new Date(targetDate).toLocaleDateString('en-GB', { weekday: 'long', day: '2-digit', month: 'long', year: 'numeric' })}</strong></div>
                 <div>Sites: {selectedSiteIds.length > 0 ? `${selectedSiteIds.length} selected` : 'All sites from source date'}</div>
                 {overwriteExisting && (
-                  <div className="mt-1" style={{ color: '#856404', fontWeight: 600 }}>⚠️ Will overwrite existing deployments</div>
+                  <div className="mt-1" style={{ color: '#856404', fontWeight: 600 }}> Will overwrite existing deployments</div>
                 )}
               </div>
             )}

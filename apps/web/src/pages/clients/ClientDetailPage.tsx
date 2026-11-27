@@ -417,7 +417,7 @@ export default function ClientDetailPage() {
                             onClick={() => setExpandedSiteId(isExpanded ? null : s.id)}
                             style={{ marginLeft: '6px', cursor: 'pointer', fontSize: '0.8rem' }}
                           >
-                            📋
+                            
                           </span>
                         )}
                         {(s as any).hasPeriod && (s as any).sitePeriodStart && (s as any).sitePeriodEnd && (
@@ -427,7 +427,7 @@ export default function ClientDetailPage() {
                               text={s.siteType === 'TEMPORARY' ? 'dark' : undefined}
                               style={{ fontSize: '0.72rem' }}
                             >
-                              📅{' '}
+                              {' '}
                               {new Date((s as any).sitePeriodStart).toLocaleDateString('en-GB', { day: '2-digit', month: 'short' })}
                               {' → '}
                               {new Date((s as any).sitePeriodEnd).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' })}
@@ -447,9 +447,9 @@ export default function ClientDetailPage() {
                       <td className="text-muted">{s.location}</td>
                       <td>{s.guardsRequired}</td>
                       <td>
-                        {(s as any).firearmsRequired > 0 && <Badge bg="danger" className="me-1" style={{ fontSize: '0.65rem' }}>🔥 {(s as any).firearmsRequired}</Badge>}
-                        {(s as any).armedGuardsRequired > 0 && <Badge bg="warning" text="dark" className="me-1" style={{ fontSize: '0.65rem' }}>🔫 {(s as any).armedGuardsRequired}</Badge>}
-                        {(s as any).batonRequired > 0 && <Badge bg="secondary" className="me-1" style={{ fontSize: '0.65rem' }}>🛡️ {(s as any).batonRequired}</Badge>}
+                        {(s as any).firearmsRequired > 0 && <Badge bg="danger" className="me-1" style={{ fontSize: '0.65rem' }}> {(s as any).firearmsRequired}</Badge>}
+                        {(s as any).armedGuardsRequired > 0 && <Badge bg="warning" text="dark" className="me-1" style={{ fontSize: '0.65rem' }}> {(s as any).armedGuardsRequired}</Badge>}
+                        {(s as any).batonRequired > 0 && <Badge bg="secondary" className="me-1" style={{ fontSize: '0.65rem' }}> {(s as any).batonRequired}</Badge>}
                         {!(s as any).isArmed && <span className="text-muted">—</span>}
                       </td>
                       <td>
@@ -495,7 +495,7 @@ export default function ClientDetailPage() {
                         <td colSpan={8} style={{ background: '#FFFBEB', padding: '10px 16px' }}>
                           {s.specialInstructions && (
                             <div className="d-flex align-items-start gap-2 mb-2">
-                              <span style={{ flexShrink: 0 }}>📋</span>
+                              <span style={{ flexShrink: 0 }}></span>
                               <div>
                                 <div className="fw-bold small mb-1" style={{ color: '#1B3A6B' }}>Special Instructions</div>
                                 <p className="mb-0 small" style={{ whiteSpace: 'pre-wrap', color: '#4A5568', lineHeight: 1.6 }}>
@@ -508,7 +508,7 @@ export default function ClientDetailPage() {
                             <Card className="mb-0 border-0" style={{ background: s.siteType === 'TEMPORARY' ? '#fff3cd' : '#FEF9E7' }}>
                               <Card.Body className="py-2 px-3">
                                 <div className="fw-bold small mb-1" style={{ color: s.siteType === 'TEMPORARY' ? '#664d03' : '#842029' }}>
-                                  {s.siteType === 'TEMPORARY' ? '⏳ Temporary Assignment Period' : '🎯 Special Duty Period'}
+                                  {s.siteType === 'TEMPORARY' ? ' Temporary Assignment Period' : ' Special Duty Period'}
                                 </div>
                                 {(s as any).sitePeriodStart && (s as any).sitePeriodEnd ? (
                                   <>
@@ -522,8 +522,8 @@ export default function ClientDetailPage() {
                                       const now   = new Date();
                                       const start = new Date((s as any).sitePeriodStart);
                                       const end   = new Date((s as any).sitePeriodEnd);
-                                      if (now > end) return <Badge bg="secondary" className="mt-2">✓ Completed</Badge>;
-                                      if (now >= start && now <= end) return <Badge bg="success" className="mt-2">🔴 Active now</Badge>;
+                                      if (now > end) return <Badge bg="secondary" className="mt-2"> Completed</Badge>;
+                                      if (now >= start && now <= end) return <Badge bg="success" className="mt-2"> Active now</Badge>;
                                       const daysUntil = Math.ceil((start.getTime() - now.getTime()) / (1000 * 60 * 60 * 24));
                                       return <Badge bg="info" className="mt-2">Starts in {daysUntil} day(s)</Badge>;
                                     })()}
@@ -646,7 +646,7 @@ export default function ClientDetailPage() {
                           <>
                             {c.daysRemaining} days
                             {c.daysRemaining <= 30 && c.status !== 'EXPIRED' && (
-                              <span className="ms-1">⚠️</span>
+                              <span className="ms-1"></span>
                             )}
                           </>
                         ) : (
@@ -656,10 +656,10 @@ export default function ClientDetailPage() {
                       <td>
                         {(() => {
                           const days = c.daysRemaining;
-                          if (days < 0) return <Badge bg="danger">❌ Expired</Badge>;
-                          if (days <= 30) return <Badge bg="warning" text="dark">⚠️ Expiring in {days}d</Badge>;
-                          if (days <= 90) return <Badge bg="info">ℹ️ {days}d left</Badge>;
-                          return <Badge bg="success">✅ Active</Badge>;
+                          if (days < 0) return <Badge bg="danger"> Expired</Badge>;
+                          if (days <= 30) return <Badge bg="warning" text="dark"> Expiring in {days}d</Badge>;
+                          if (days <= 90) return <Badge bg="info">ℹ {days}d left</Badge>;
+                          return <Badge bg="success"> Active</Badge>;
                         })()}
                       </td>
                       <td>
@@ -770,7 +770,7 @@ export default function ClientDetailPage() {
             </div>
           ) : filteredComplaints.length === 0 ? (
             <div className="text-center py-5" style={{ color: '#6c757d' }}>
-              <div style={{ fontSize: '2.5rem', marginBottom: '12px' }}>📋</div>
+              <div style={{ fontSize: '2.5rem', marginBottom: '12px' }}></div>
               <div className="fw-bold mb-1">
                 {complaints.length === 0 ? 'No complaints logged yet' : 'No complaints match this filter'}
               </div>

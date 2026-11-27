@@ -70,7 +70,7 @@ function StatusCell({ req }: { req: RequisitionResponse }) {
             text={req.dispatchStatus === 'PARTIAL' ? 'dark' : undefined}
             style={{ fontSize: '0.65rem' }}
           >
-            💵 {req.dispatchStatus.replace(/_/g, ' ')}
+             {req.dispatchStatus.replace(/_/g, ' ')}
           </Badge>
         </div>
       )}
@@ -176,11 +176,11 @@ function RequisitionDetailModal({ req, onClose }: { req: RequisitionResponse; on
 
           <Col md={6}>
             <strong>HR Approval:</strong>
-            <div>{req.hrApproved.at ? `✓ ${req.hrApproved.by?.name ?? ''} on ${formatDate(req.hrApproved.at)}` : 'Pending'}</div>
+            <div>{req.hrApproved.at ? ` ${req.hrApproved.by?.name ?? ''} on ${formatDate(req.hrApproved.at)}` : 'Pending'}</div>
           </Col>
           <Col md={6}>
             <strong>Director Approval:</strong>
-            <div>{req.directorApproved.at ? `✓ ${req.directorApproved.by?.name ?? ''} on ${formatDate(req.directorApproved.at)}` : 'Pending'}</div>
+            <div>{req.directorApproved.at ? ` ${req.directorApproved.by?.name ?? ''} on ${formatDate(req.directorApproved.at)}` : 'Pending'}</div>
           </Col>
 
           {req.progress && (
@@ -248,7 +248,7 @@ function RequisitionDetailModal({ req, onClose }: { req: RequisitionResponse; on
           onClick={handlePrint}
           disabled={printing}
         >
-          {printing ? 'Preparing…' : '🖨 Print PDF'}
+          {printing ? 'Preparing…' : ' Print PDF'}
         </Button>
         <Button variant="secondary" onClick={onClose}>Close</Button>
       </Modal.Footer>
@@ -311,7 +311,7 @@ function AssignModal({ requisition, onClose }: { requisition: RequisitionRespons
               background: '#D0EDE9', borderRadius: '0.375rem', padding: '8px 12px',
               marginTop: '6px', fontSize: '0.82rem', display: 'flex', alignItems: 'center', gap: '8px',
             }}>
-              <span style={{ fontSize: '1.1rem' }}>👤</span>
+              <span style={{ fontSize: '1.1rem' }}></span>
               <div>
                 <div style={{ fontWeight: 600, color: '#1B3A6B' }}>{selected.name}</div>
                 <div style={{ fontSize: '0.75rem', color: '#6c757d' }}>
@@ -409,7 +409,7 @@ function CompleteModal({ requisition, onClose }: { requisition: RequisitionRespo
       <Modal.Footer>
         <Button variant="secondary" onClick={onClose} disabled={complete.isPending}>Cancel</Button>
         <Button variant="success" onClick={handleComplete} disabled={complete.isPending}>
-          {complete.isPending ? 'Completing…' : '✓ Complete'}
+          {complete.isPending ? 'Completing…' : ' Complete'}
         </Button>
       </Modal.Footer>
     </Modal>
@@ -513,7 +513,7 @@ function MyRequisitionsTab() {
             size="sm" variant="outline-primary" onClick={handlePrintList} disabled={printing}
             title="Print the list under the current filters"
           >
-            {printing ? 'Preparing…' : '🖨 Print'}
+            {printing ? 'Preparing…' : ' Print'}
           </Button>
           <Button size="sm" style={{ background: NAVY, borderColor: NAVY }} onClick={() => setShowCreate(true)}>
             + New Requisition
@@ -561,13 +561,13 @@ function MyRequisitionsTab() {
                 <td className="text-end" style={{ whiteSpace: 'nowrap' }}>UGX {r.amount.toLocaleString()}</td>
                 <td>
                   {r.hrApproved.at
-                    ? <Badge bg="success">✓ {formatDate(r.hrApproved.at)}</Badge>
+                    ? <Badge bg="success"> {formatDate(r.hrApproved.at)}</Badge>
                     : <Badge bg="warning" text="dark">Pending</Badge>
                   }
                 </td>
                 <td>
                   {r.directorApproved.at
-                    ? <Badge bg="success">✓ {formatDate(r.directorApproved.at)}</Badge>
+                    ? <Badge bg="success"> {formatDate(r.directorApproved.at)}</Badge>
                     : <Badge bg="warning" text="dark">Pending</Badge>
                   }
                 </td>
@@ -596,7 +596,7 @@ function MyRequisitionsTab() {
                         style={{ fontSize: '0.75rem', padding: '3px 10px', whiteSpace: 'nowrap' }}
                         onClick={() => setEditReq(r)}
                       >
-                        ✏️ Edit
+                         Edit
                       </Button>
                     ) : (
                       <span
@@ -606,7 +606,7 @@ function MyRequisitionsTab() {
                           display: 'flex', alignItems: 'center', gap: '4px', whiteSpace: 'nowrap',
                         }}
                       >
-                        🔒 {lockReason(r)}
+                         {lockReason(r)}
                       </span>
                     )}
                     <Button
@@ -681,7 +681,7 @@ function ManageTab(
           size="sm" variant="outline-primary" onClick={handlePrintList} disabled={printing}
           title="Print the list under the current filters"
         >
-          {printing ? 'Preparing…' : '🖨 Print'}
+          {printing ? 'Preparing…' : ' Print'}
         </Button>
       </div>
 
@@ -690,6 +690,32 @@ function ManageTab(
           {pendingCount} requisition(s) awaiting approval
         </Alert>
       )}
+
+      {/* KPI tiles ? clickable, filter the list below */}
+      <Row className="g-2 mb-3">
+        {[
+          { label: 'Total Requested', value: reqs.length, money: reqs.reduce((s: number, r: any) => s + (r.amount ?? 0), 0), color: '#1B3A6B', filter: '' },
+          { label: 'Pending', value: reqs.filter((r: any) => ['PENDING','SUBMITTED'].includes(r.status)).length, money: reqs.filter((r: any) => ['PENDING','SUBMITTED'].includes(r.status)).reduce((s: number, r: any) => s + (r.amount ?? 0), 0), color: '#B7770E', filter: 'PENDING,SUBMITTED' },
+          { label: 'Approved', value: reqs.filter((r: any) => ['APPROVED','ASSIGNED','IN_PROGRESS','COMPLETED'].includes(r.status)).length, money: reqs.filter((r: any) => ['APPROVED','ASSIGNED','IN_PROGRESS','COMPLETED'].includes(r.status)).reduce((s: number, r: any) => s + (r.amount ?? 0), 0), color: '#1E8449', filter: 'APPROVED,ASSIGNED,IN_PROGRESS,COMPLETED' },
+          { label: 'Completed', value: reqs.filter((r: any) => r.status === 'COMPLETED').length, money: reqs.filter((r: any) => r.status === 'COMPLETED').reduce((s: number, r: any) => s + (r.amount ?? 0), 0), color: '#0F7B6C', filter: 'COMPLETED' },
+          { label: 'Not MD-Approved', value: reqs.filter((r: any) => !r.directorApproved?.at && !['REJECTED','CANCELLED'].includes(r.status)).length, money: reqs.filter((r: any) => !r.directorApproved?.at && !['REJECTED','CANCELLED'].includes(r.status)).reduce((s: number, r: any) => s + (r.amount ?? 0), 0), color: '#C0392B', filter: 'PENDING,SUBMITTED,APPROVED' },
+        ].map((k) => (
+          <Col xs={6} md={2} key={k.label}>
+            <Card
+              className="border-0 shadow-sm text-center"
+              style={{ cursor: 'pointer', outline: filters.status === k.filter && k.filter ? '2px solid #1B3A6B' : '2px solid transparent' }}
+              onClick={() => setFilters({ ...filters, status: k.filter })}
+              title="Click to filter"
+            >
+              <Card.Body className="py-2">
+                <div className="text-muted" style={{ fontSize: '0.65rem', textTransform: 'uppercase', letterSpacing: '.05em' }}>{k.label}</div>
+                <div className="fw-bold" style={{ color: k.color, fontSize: '1.2rem' }}>{k.value}</div>
+                <div className="text-muted" style={{ fontSize: '0.7rem' }}>UGX {k.money.toLocaleString()}</div>
+              </Card.Body>
+            </Card>
+          </Col>
+        ))}
+      </Row>
 
       <RequisitionFilterPanel value={filters} onChange={setFilters} />
 
@@ -729,13 +755,13 @@ function ManageTab(
                 <td>{r.requestedBy.name}</td>
                 <td>
                   {r.hrApproved.at
-                    ? <Badge bg="success">✓ {r.hrApproved.by?.name ?? ''}</Badge>
+                    ? <Badge bg="success"> {r.hrApproved.by?.name ?? ''}</Badge>
                     : <Badge bg="warning" text="dark">Pending</Badge>
                   }
                 </td>
                 <td>
                   {r.directorApproved.at
-                    ? <Badge bg="success">✓ {r.directorApproved.by?.name ?? ''}</Badge>
+                    ? <Badge bg="success"> {r.directorApproved.by?.name ?? ''}</Badge>
                     : <Badge bg="warning" text="dark">Pending</Badge>
                   }
                 </td>
@@ -756,7 +782,7 @@ function ManageTab(
                       <Button size="sm" variant="outline-success"
                         disabled={hrApprove.isPending}
                         onClick={() => hrApprove.mutate(r.id)}>
-                        HR ✓
+                        HR 
                       </Button>
                     )}
                     {isDirector && r.hrApproved.at && !r.directorApproved.at && (
@@ -778,7 +804,7 @@ function ManageTab(
                     )}
                     {isAdmin && ['ASSIGNED', 'IN_PROGRESS'].includes(r.status) && (
                       <Button size="sm" variant="outline-success" onClick={() => setCompleteReq(r)}>
-                        ✓ Complete
+                         Complete
                       </Button>
                     )}
                     {isAdmin && r.status === 'APPROVED' && r.purchaseOrders.length === 0 && (

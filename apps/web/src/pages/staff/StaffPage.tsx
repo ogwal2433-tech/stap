@@ -78,7 +78,7 @@ export default function StaffPage() {
       {/* ── Header ─────────────────────────────────────────────────────────── */}
       <div className="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-4">
         <div>
-          <h5 className="fw-bold mb-0" style={{ color: '#1B3A6B' }}>👥 Staff Management</h5>
+          <h5 className="fw-bold mb-0" style={{ color: '#1B3A6B' }}> Staff Management</h5>
           <div className="text-muted small">
             {staffData?.total ?? 0} in this view · {totalActive} active staff overall
           </div>
@@ -219,7 +219,7 @@ export default function StaffPage() {
             color:        '#6c757d',
           }}
         >
-          <div style={{ fontSize: '2.5rem', marginBottom: '8px' }}>👥</div>
+          <div style={{ fontSize: '2.5rem', marginBottom: '8px' }}></div>
           <div className="fw-bold mb-1">No staff members found</div>
           <div style={{ fontSize: '0.82rem' }}>
             {hasFilters

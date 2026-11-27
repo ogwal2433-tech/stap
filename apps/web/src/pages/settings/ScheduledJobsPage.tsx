@@ -7,18 +7,18 @@ import { useToast } from '../../context/ToastContext';
 import { getApiErrorMessage } from '../../lib/api';
 
 const CATEGORY: Record<string, { label: string; icon: string; colour: string }> = {
-  invoices:    { label: 'Invoices',         icon: '📄', colour: '#1B3A6B' },
-  payroll:     { label: 'Payroll & Salary', icon: '💰', colour: '#1E8449' },
-  payments:    { label: 'Payments',         icon: '💳', colour: '#0F7B6C' },
-  reports:     { label: 'Reports',          icon: '📊', colour: '#6C3483' },
-  maintenance: { label: 'Maintenance',      icon: '🔧', colour: '#E8701A' },
+  invoices:    { label: 'Invoices',         icon: '', colour: '#1B3A6B' },
+  payroll:     { label: 'Payroll & Salary', icon: '', colour: '#1E8449' },
+  payments:    { label: 'Payments',         icon: '', colour: '#0F7B6C' },
+  reports:     { label: 'Reports',          icon: '', colour: '#6C3483' },
+  maintenance: { label: 'Maintenance',      icon: '', colour: '#E8701A' },
 };
 
 const STATUS: Record<string, { colour: string; icon: string }> = {
-  SUCCESS: { colour: '#1E8449', icon: '✅' },
-  FAILED:  { colour: '#C0392B', icon: '❌' },
-  RUNNING: { colour: '#B7791F', icon: '⏳' },
-  SKIPPED: { colour: '#6c757d', icon: '⏭' },
+  SUCCESS: { colour: '#1E8449', icon: '' },
+  FAILED:  { colour: '#C0392B', icon: '' },
+  RUNNING: { colour: '#B7791F', icon: '' },
+  SKIPPED: { colour: '#6c757d', icon: '' },
 };
 
 const ms = (n: number | null) =>
@@ -312,7 +312,7 @@ export default function ScheduledJobsPage() {
       </Row>
 
       {Object.entries(grouped).map(([key, catJobs]) => {
-        const cat = CATEGORY[key] ?? { label: key, icon: '⚙️', colour: '#6c757d' };
+        const cat = CATEGORY[key] ?? { label: key, icon: '', colour: '#6c757d' };
         return (
           <div key={key} className="mb-4">
             <div className="d-flex align-items-center gap-2 mb-3"

@@ -23,10 +23,10 @@ interface ToastContextValue {
 const ToastContext = createContext<ToastContextValue | null>(null);
 
 const VARIANT_ICON: Record<ToastVariant, string> = {
-  success: '✅',
-  danger: '❌',
-  warning: '⚠️',
-  info: 'ℹ️',
+  success: '',
+  danger: '',
+  warning: '',
+  info: 'ℹ',
 };
 
 export function ToastProvider({ children }: { children: ReactNode }) {

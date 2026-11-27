@@ -29,7 +29,7 @@ import { startReportTitleCacheSync, stopReportTitleCacheSync } from './lib/repor
 import { startCompanyBrandingCacheSync, stopCompanyBrandingCacheSync } from './lib/companyBrandingCacheBus';
 import { clearCompanyBrandingCache } from './services/companyBrandingService';
 
-console.log(`⚙️  Security360 Worker process started (PID ${process.pid})`);
+console.log(`  Security360 Worker process started (PID ${process.pid})`);
 startReportTitleCacheSync(() => settingsService.clearReportTitleCache());
 startCompanyBrandingCacheSync(clearCompanyBrandingCache);
 
@@ -55,15 +55,15 @@ for (const def of JOB_REGISTRY) {
 // Make sure a row exists for each job before anything reports on it, then catch
 // any invoice emails missed while the worker was down.
 syncJobRegistry()
-  .then((n) => console.log(`⏰ ${n} scheduled jobs registered`))
+  .then((n) => console.log(` ${n} scheduled jobs registered`))
   .then(() => runInvoiceEmailJob())
-  .catch((err) => console.error('❌ Job registry sync failed:', err));
+  .catch((err) => console.error(' Job registry sync failed:', err));
 
 // Initialise any persisted scheduled reports on startup
 reportService.initScheduledReports();
 
 async function gracefulShutdown(signal: string) {
-  console.log(`\n⚙️  Worker received ${signal}. Shutting down cleanly...`);
+  console.log(`\n  Worker received ${signal}. Shutting down cleanly...`);
 
   await Promise.all([
     ...workers.map((w) => w.close()),
@@ -74,7 +74,7 @@ async function gracefulShutdown(signal: string) {
 
   await redisConnection.quit();
 
-  console.log('⚙️  Worker process shut down cleanly');
+  console.log('  Worker process shut down cleanly');
   process.exit(0);
 }
 

@@ -200,7 +200,7 @@ export default function ClientPortalPage() {
             <Col md={4}>
               <Card className="border-0 shadow-sm h-100" style={{ background: '#f0fdf4' }}>
                 <Card.Body className="text-center">
-                  <div style={{ fontSize: '2rem' }}>👮</div>
+                  <div style={{ fontSize: '2rem' }}></div>
                   <div className="fw-bold" style={{ fontSize: '1.8rem' }}>{overview?.deployedToday ?? 0}</div>
                   <div className="text-muted small">Guards Deployed Today</div>
                 </Card.Body>
@@ -316,7 +316,7 @@ export default function ClientPortalPage() {
           <div className="mb-4">
             <div className="d-flex align-items-center gap-2 mb-3">
               <h6 className="fw-semibold mb-0" style={{ color: '#1B3A6B' }}>
-                📤 Notices from {companyName}
+                 Notices from {companyName}
               </h6>
               {unreadNotices > 0 && (
                 <Badge bg="danger" style={{ fontSize: '0.7rem' }}>{unreadNotices} unread</Badge>
@@ -359,7 +359,7 @@ export default function ClientPortalPage() {
                             textTransform: 'uppercase', letterSpacing: '0.5px', marginBottom: '4px',
                           }}
                         >
-                          🔵 New — action required
+                           New — action required
                         </div>
                       )}
 
@@ -397,7 +397,7 @@ export default function ClientPortalPage() {
                             fontSize: '0.78rem', color: '#1E8449',
                           }}
                         >
-                          ✅ You acknowledged this on{' '}
+                           You acknowledged this on{' '}
                           {new Date(n.acknowledgedAt).toLocaleDateString('en-GB', {
                             day: 'numeric', month: 'long', year: 'numeric',
                           })}
@@ -429,7 +429,7 @@ export default function ClientPortalPage() {
           <hr className="my-4" />
 
           <h6 className="fw-semibold mb-3" style={{ color: '#1B3A6B' }}>
-            📥 My Complaints to {companyName}
+             My Complaints to {companyName}
           </h6>
 
           <Row>
@@ -614,7 +614,7 @@ export default function ClientPortalPage() {
                               marginTop:    '8px',
                             }}
                           >
-                            <div className="fw-bold small text-success mb-1">✅ {companyName} response</div>
+                            <div className="fw-bold small text-success mb-1"> {companyName} response</div>
                             <div style={{
                               fontSize: '0.85rem', color: '#2C3E50',
                               whiteSpace: 'pre-wrap', lineHeight: 1.6,

@@ -322,7 +322,7 @@ class SettingsService {
         data:     { name: data.name, email: data.email, password: data.password },
       });
     } catch (err) {
-      console.error('⚠️  Failed to queue welcome email for', data.email, err);
+      console.error('  Failed to queue welcome email for', data.email, err);
     }
 
     try {
@@ -334,7 +334,7 @@ class SettingsService {
         newValue: { name: user.name, email: user.email, role: user.role },
       });
     } catch (err) {
-      console.error('⚠️  Failed to queue USER_CREATED audit log for', user.id, err);
+      console.error('  Failed to queue USER_CREATED audit log for', user.id, err);
     }
 
     return fmtUser(user);

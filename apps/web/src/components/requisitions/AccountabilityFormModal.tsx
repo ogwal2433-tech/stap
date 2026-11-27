@@ -166,7 +166,7 @@ export default function AccountabilityFormModal({
                         color: rows.length === 1 ? '#ced4da' : '#dc3545', fontSize: '1rem',
                       }}
                     >
-                      ✕
+                      
                     </button>
                   </td>
                 </tr>

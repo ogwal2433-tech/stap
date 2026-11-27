@@ -188,7 +188,7 @@ class ComplaintService {
         notificationService.send({
           userId:     u.id,
           type:       'SYSTEM',
-          title:      `📋 Notice from ${companyName}`,
+          title:      ` Notice from ${companyName}`,
           message:
             `${companyName} has sent you a notice: "${complaint.subject}". ` +
             'Log in to your portal to read and acknowledge it.',
@@ -272,7 +272,7 @@ class ComplaintService {
       await notificationService.send({
         userId:     complaint.sentById,
         type:       'SYSTEM',
-        title:      '✅ Client Acknowledged Your Notice',
+        title:      ' Client Acknowledged Your Notice',
         message:
           `${updated.client.clientName} acknowledged "${complaint.subject}".` +
           (response ? ` They replied: "${response.slice(0, 100)}"` : ''),

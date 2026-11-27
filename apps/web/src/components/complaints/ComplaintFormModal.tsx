@@ -78,7 +78,7 @@ export default function ComplaintFormModal({ show, onClose, onSuccess, preselect
               marginBottom: '16px',
             }}
           >
-            📋 Logging complaint for: <strong>{preselectedClient.clientName}</strong>
+             Logging complaint for: <strong>{preselectedClient.clientName}</strong>
           </div>
         ) : (
           <Form.Group className="mb-3">

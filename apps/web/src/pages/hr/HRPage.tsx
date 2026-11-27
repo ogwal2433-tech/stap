@@ -1207,7 +1207,7 @@ function ApplicantDetailPanel({
                           <div>
                             <div className="small fw-medium d-flex align-items-center gap-1">
                               {row.checked
-                                ? <span className="text-success">✓</span>
+                                ? <span className="text-success"></span>
                                 : <span className="text-muted">○</span>}
                               {row.label}
                             </div>
@@ -1254,7 +1254,7 @@ function ApplicantDetailPanel({
                         <div>
                           <div className="small fw-medium d-flex align-items-center gap-1">
                             {a.applicationLetterUploaded
-                              ? <span className="text-success">✓</span>
+                              ? <span className="text-success"></span>
                               : <span className="text-muted">○</span>}
                             Application Letter
                           </div>
@@ -1281,7 +1281,7 @@ function ApplicantDetailPanel({
                         <div>
                           <div className="small fw-medium d-flex align-items-center gap-1">
                             {a.contractSigned
-                              ? <span className="text-success">✓</span>
+                              ? <span className="text-success"></span>
                               : <span className="text-muted">○</span>}
                             Contract Signed
                           </div>
@@ -1313,7 +1313,7 @@ function ApplicantDetailPanel({
                         <div>
                           <div className="small fw-medium d-flex align-items-center gap-1">
                             {a.vettingFormUploaded
-                              ? <span className="text-success">✓</span>
+                              ? <span className="text-success"></span>
                               : <span className="text-muted">○</span>}
                             Vetting Form (Physical)
                           </div>

@@ -13,7 +13,7 @@ export function errorHandler(
   _next: NextFunction,
 ) {
   // Log full error server-side — never log req.body (may contain passwords)
-  console.error('❌ ERROR:', {
+  console.error(' ERROR:', {
     message: err.message,
     path:    req.path,
     method:  req.method,

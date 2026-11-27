@@ -77,7 +77,7 @@ export default function RecordDispatchModal({
   return (
     <Modal show onHide={onClose} centered>
       <Modal.Header closeButton>
-        <Modal.Title style={{ fontSize: '1.05rem' }}>💵 Record Fund Dispatch</Modal.Title>
+        <Modal.Title style={{ fontSize: '1.05rem' }}> Record Fund Dispatch</Modal.Title>
       </Modal.Header>
       <Modal.Body>
         {error && <Alert variant="danger" className="py-2 small">{error}</Alert>}
@@ -209,7 +209,7 @@ export default function RecordDispatchModal({
         >
           {record.isPending
             ? <><Spinner as="span" size="sm" animation="border" className="me-1" /> Recording…</>
-            : '💵 Record Dispatch'}
+            : ' Record Dispatch'}
         </Button>
       </Modal.Footer>
     </Modal>

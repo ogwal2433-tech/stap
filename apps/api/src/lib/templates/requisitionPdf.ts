@@ -216,7 +216,7 @@ export function buildRequisitionDetailPdfHtml(data: RequisitionDetailPdfData): s
     </tr>`).join('');
 
   const yes = (name: string | null, at: string | null) =>
-    at ? `✓ ${esc(name ?? '')} on ${esc(fmtDate(at))}` : '<span style="color:#856404">Pending</span>';
+    at ? ` ${esc(name ?? '')} on ${esc(fmtDate(at))}` : '<span style="color:#856404">Pending</span>';
 
   return `
   <div style="font-family:Arial,Helvetica,sans-serif;color:#1A1A1A;font-size:10pt;line-height:1.3">

@@ -63,7 +63,7 @@ export default function DeleteConfirmModal({
       </Modal.Header>
       <Modal.Body>
         <div style={{ textAlign: 'center', marginBottom: 18 }}>
-          <div style={{ fontSize: '2.6rem', marginBottom: 8 }}>🗑️</div>
+          <div style={{ fontSize: '2.6rem', marginBottom: 8 }}></div>
           <div style={{ fontWeight: 700, fontSize: '0.95rem', marginBottom: 6 }}>
             Delete &ldquo;{entityName}&rdquo;?
           </div>
@@ -78,7 +78,7 @@ export default function DeleteConfirmModal({
             background: '#FEF9E7', borderLeft: '3px solid #F2AA20', borderRadius: 4,
             padding: '10px 14px', fontSize: '0.78rem', color: '#856404', marginBottom: 14,
           }}>
-            ⚠️ {warning}
+             {warning}
           </div>
         )}
 

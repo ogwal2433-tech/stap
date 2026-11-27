@@ -11,11 +11,11 @@ const AMBER = '#F2AA20';
  * anyway would put three links on the page whose only outcome is Unauthorised.
  */
 const SUB_NAV = [
-  { to: '/marketing/prospects', label: '👥 Prospects',       headOnly: false },
-  { to: '/marketing/bids',      label: '📋 Bids & Tenders',  headOnly: true  },
-  { to: '/marketing/targets',   label: '🎯 Targets',         headOnly: true  },
-  { to: '/marketing/closed',    label: '🏆 Closed Business', headOnly: false },
-  { to: '/marketing/reports',   label: '📊 Reports',         headOnly: true  },
+  { to: '/marketing/prospects', label: ' Prospects',       headOnly: false },
+  { to: '/marketing/bids',      label: ' Bids & Tenders',  headOnly: true  },
+  { to: '/marketing/targets',   label: ' Targets',         headOnly: true  },
+  { to: '/marketing/closed',    label: ' Closed Business', headOnly: false },
+  { to: '/marketing/reports',   label: ' Reports',         headOnly: true  },
 ];
 
 export default function MarketingLayout() {

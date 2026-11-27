@@ -146,7 +146,7 @@ export default function ContractDurationPicker({
           )}
           {endDateValue && !endDateError && (
             <Form.Text style={{ color: '#0F7B6C' }}>
-              ✓ Ends:{' '}
+               Ends:{' '}
               {new Date(endDateValue).toLocaleDateString('en-GB', {
                 day: '2-digit', month: 'long', year: 'numeric',
               })}
@@ -160,7 +160,7 @@ export default function ContractDurationPicker({
                 background: '#D0EDE9', borderRadius: '0.375rem',
                 padding: '8px 14px', display: 'inline-flex', alignItems: 'center', gap: '8px',
               }}>
-                <span style={{ fontSize: '1rem' }}>📅</span>
+                <span style={{ fontSize: '1rem' }}></span>
                 <div>
                   <div style={{ fontSize: '0.75rem', color: '#0F7B6C', fontWeight: 600 }}>
                     Contract Duration
@@ -186,12 +186,12 @@ export default function ContractDurationPicker({
       {expiryDays !== null && (
         expiryDays < 0 ? (
           <Alert variant="danger" className="mt-2 py-2 mb-0">
-            <small>⚠️ This contract end date is in the past.</small>
+            <small> This contract end date is in the past.</small>
           </Alert>
         ) : expiryDays <= 30 ? (
           <Alert variant="warning" className="mt-2 py-2 mb-0">
             <small>
-              ⚠️ This contract expires in <strong>{expiryDays} day(s)</strong>.
+               This contract expires in <strong>{expiryDays} day(s)</strong>.
             </small>
           </Alert>
         ) : null

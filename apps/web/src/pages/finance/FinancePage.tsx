@@ -1144,7 +1144,7 @@ function PayrollTab() {
                   </div>
                   {thisRun.status === 'REJECTED' && (
                     <Alert variant="danger" className="mt-2 mb-0 small py-2">
-                      🚫 Rejected payroll — {thisRun.rejectReason || 'no reason given'}
+                       Rejected payroll — {thisRun.rejectReason || 'no reason given'}
                       {thisRun.rejectedAt && (
                         <span className="text-muted"> · {new Date(thisRun.rejectedAt).toLocaleString('en-GB')}</span>
                       )}
@@ -1160,9 +1160,9 @@ function PayrollTab() {
                   </div>
                   {thisRun.status === 'DISBURSED' && (
                     <div className="small mt-1">
-                      <span className="text-success">✅ {thisRun.successCount} paid</span>
+                      <span className="text-success"> {thisRun.successCount} paid</span>
                       {thisRun.failedCount > 0 && (
-                        <span className="text-danger ms-2">❌ {thisRun.failedCount} failed</span>
+                        <span className="text-danger ms-2"> {thisRun.failedCount} failed</span>
                       )}
                     </div>
                   )}
@@ -1172,13 +1172,13 @@ function PayrollTab() {
                     onClick={() => handleExport('excel')}>
                     {exporting === 'excel'
                       ? <><Spinner animation="border" size="sm" className="me-1" />Exporting…</>
-                      : '📊 Excel'}
+                      : ' Excel'}
                   </Button>
                   <Button size="sm" variant="outline-primary" disabled={!!exporting}
                     onClick={() => handleExport('pdf')}>
                     {exporting === 'pdf'
                       ? <><Spinner animation="border" size="sm" className="me-1" />Exporting…</>
-                      : '🖨 PDF'}
+                      : ' PDF'}
                   </Button>
                   <Button size="sm" variant="outline-primary" onClick={() => setShareTarget(thisRun)}>
                     <i className="bi bi-share me-1" />Share
@@ -1207,17 +1207,17 @@ function PayrollTab() {
                       run role (Director / Assistant Manager) — enforced server-side. */}
                   {thisRun.status === 'DRAFT' && canDeleteRun && (
                     <Button size="sm" variant="outline-danger" onClick={() => setRejectTarget(thisRun)}>
-                      🚫 Reject
+                       Reject
                     </Button>
                   )}
                   {thisRun.status === 'APPROVED' && canDeleteRun && (
                     <Button size="sm" variant="outline-danger" onClick={() => setRejectTarget(thisRun)}>
-                      🚫 Reject
+                       Reject
                     </Button>
                   )}
                   {thisRun.status === 'APPROVED' && isHR && (
                     <Button size="sm" variant="success" onClick={() => setHrApproving(true)}>
-                      ✅ HR Approve
+                       HR Approve
                     </Button>
                   )}
                                     {thisRun.status === 'HR_APPROVED' && (user?.role === ROLES.MD || user?.role === ROLES.DIRECTOR) && (
@@ -1228,7 +1228,7 @@ function PayrollTab() {
                   {thisRun.status === 'MD_APPROVED' && user?.role === ROLES.DIRECTOR && (
                     <Button size="sm" variant="primary"
                       onClick={() => disbursePayroll.mutateAsync(thisRun.id).then(() => showToast('Disbursement initiated', 'success')).catch((err: any) => showToast(err?.response?.data?.error ?? 'Failed', 'danger'))}>
-                      💸 Disburse via Mobile Money
+                       Disburse via Mobile Money
                     </Button>
                   )}
                   {thisRun.status === 'DISBURSING' && (
@@ -1239,7 +1239,7 @@ function PayrollTab() {
 
               {thisRun.status === 'APPROVED' && isHR && (
                 <Alert variant="info" className="mt-3 mb-0 small">
-                  <div className="fw-bold mb-1">⚠️ HR Review Required</div>
+                  <div className="fw-bold mb-1"> HR Review Required</div>
                   Review each guard's salary below. Flag any that need adjustment before approving.
                   Once approved, Finance will process the payments via mobile money.
                   {flaggedCount > 0 && <div className="mt-1">{flaggedCount} guard(s) currently flagged.</div>}
@@ -1247,7 +1247,7 @@ function PayrollTab() {
               )}
               {thisRun.status === 'HR_APPROVED' && (
                 <Alert variant="success" className="mt-3 mb-0 small">
-                  <div className="fw-bold mb-1">✅ HR Approved</div>
+                  <div className="fw-bold mb-1"> HR Approved</div>
                   This run has been reviewed and approved by HR and now needs MD final approval before anything can be disbursed.
                   {thisRun.hrNotes ? `: "${thisRun.hrNotes}"` : '.'} You may now disburse salaries via mobile money.
                 </Alert>
@@ -1323,11 +1323,11 @@ function PayrollTab() {
                       <td>
                         {p.hrFlagged ? (
                           <div>
-                            <Badge bg="warning" text="dark">⚠️ Flagged</Badge>
+                            <Badge bg="warning" text="dark"> Flagged</Badge>
                             <div style={{ fontSize: '0.68rem', color: '#856404' }}>{p.hrFlagReason}</div>
                           </div>
                         ) : (
-                          <Badge bg="success">✓ Clear</Badge>
+                          <Badge bg="success"> Clear</Badge>
                         )}
                       </td>
                       {thisRun.status !== 'DRAFT' && thisRun.status !== 'APPROVED' && (
@@ -1363,7 +1363,7 @@ function PayrollTab() {
                           ) : (
                             <Button size="sm" variant="outline-warning" style={{ fontSize: '0.7rem' }}
                               onClick={() => setFlagTarget(p)}>
-                              ⚠️ Flag
+                               Flag
                             </Button>
                           )
                         )}
@@ -1551,7 +1551,7 @@ function FlagPayslipModal({ payslip, onClose }: { payslip: PayslipResponse; onCl
       <Modal.Footer>
         <Button variant="secondary" onClick={onClose} disabled={flagPayslip.isPending}>Cancel</Button>
         <Button variant="warning" onClick={handleSubmit} disabled={flagPayslip.isPending}>
-          {flagPayslip.isPending ? 'Flagging…' : '⚠️ Flag Guard'}
+          {flagPayslip.isPending ? 'Flagging…' : ' Flag Guard'}
         </Button>
       </Modal.Footer>
     </Modal>
@@ -1612,7 +1612,7 @@ function RejectPayrollModal({ run, onClose }: { run: PayrollRunResponse; onClose
       <Modal.Footer>
         <Button variant="secondary" onClick={onClose} disabled={rejectPayroll.isPending}>Cancel</Button>
         <Button variant="danger" onClick={handleSubmit} disabled={rejectPayroll.isPending}>
-          {rejectPayroll.isPending ? 'Rejecting…' : '🚫 Reject Payroll'}
+          {rejectPayroll.isPending ? 'Rejecting…' : ' Reject Payroll'}
         </Button>
       </Modal.Footer>
     </Modal>

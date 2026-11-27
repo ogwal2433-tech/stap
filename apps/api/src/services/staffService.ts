@@ -250,7 +250,7 @@ class StaffService {
         },
       });
     } catch (err) {
-      console.error('⚠️  Failed to queue welcome email for', user.email, err);
+      console.error('  Failed to queue welcome email for', user.email, err);
     }
 
     try {
@@ -262,7 +262,7 @@ class StaffService {
         newValue: { name: user.name, email: user.email, role: user.role },
       });
     } catch (err) {
-      console.error('⚠️  Failed to queue STAFF_CREATED audit log for', user.id, err);
+      console.error('  Failed to queue STAFF_CREATED audit log for', user.id, err);
     }
 
     return sanitise(user);
@@ -446,7 +446,7 @@ class StaffService {
         data:     { name: user.name, email: user.email, password: newPassword },
       });
     } catch (err) {
-      console.error('⚠️  Failed to queue password reset email for', user.email, err);
+      console.error('  Failed to queue password reset email for', user.email, err);
     }
 
     await notificationService.send({

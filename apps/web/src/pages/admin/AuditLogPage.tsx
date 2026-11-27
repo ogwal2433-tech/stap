@@ -82,7 +82,7 @@ export default function AuditLogPage() {
     <Container fluid className="py-4">
       <div className="d-flex align-items-center justify-content-between mb-3 flex-wrap gap-2">
         <div>
-          <h5 className="fw-bold mb-0" style={{ color: '#1B3A6B' }}>🔍 Audit Log</h5>
+          <h5 className="fw-bold mb-0" style={{ color: '#1B3A6B' }}> Audit Log</h5>
           <div className="text-muted small">Who did what, when, and to which record</div>
         </div>
         {data && (
@@ -147,7 +147,7 @@ export default function AuditLogPage() {
           border: '2px dashed #ced4da', borderRadius: '0.5rem',
           padding: '40px', textAlign: 'center', color: '#6c757d',
         }}>
-          <div style={{ fontSize: '2rem', marginBottom: 8 }}>🔍</div>
+          <div style={{ fontSize: '2rem', marginBottom: 8 }}></div>
           <div className="fw-bold mb-1">No audit entries found</div>
           <div style={{ fontSize: '0.82rem' }}>
             {filtered ? 'Nothing matches these filters — try clearing them.' : 'Nothing has been recorded yet.'}

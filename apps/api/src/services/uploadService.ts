@@ -13,7 +13,7 @@ class UploadService {
    */
   async scanFile(filePath: string): Promise<{ clean: boolean; threat?: string }> {
     const filename = path.basename(filePath);
-    console.log(`🔍 Virus scan: ${filename} — CLEAN (ClamAV stub)`);
+    console.log(` Virus scan: ${filename} — CLEAN (ClamAV stub)`);
     return { clean: true };
   }
 

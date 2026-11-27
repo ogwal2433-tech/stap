@@ -30,7 +30,7 @@ export default function AuditLogDetailModal({ log, show, onClose }: Props) {
     <Modal show={show} onHide={onClose} size="lg">
       <Modal.Header closeButton style={{ background: '#1B3A6B' }}>
         <Modal.Title style={{ fontSize: '0.95rem', color: 'white' }}>
-          🔍 Audit entry — {log.action.replace(/_/g, ' ')}
+           Audit entry — {log.action.replace(/_/g, ' ')}
         </Modal.Title>
       </Modal.Header>
 

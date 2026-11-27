@@ -91,7 +91,7 @@ export default function SystemErrorsPage() {
 
   return (
     <div className="p-3 p-md-4">
-      <h4 className="fw-bold mb-3" style={{ color: NAVY }}>🚨 System Errors</h4>
+      <h4 className="fw-bold mb-3" style={{ color: NAVY }}> System Errors</h4>
 
       {/* Stat cards */}
       {stats && (
@@ -99,25 +99,25 @@ export default function SystemErrorsPage() {
           <Col md={3}>
             <div style={{ background: '#f8d7da', borderRadius: '0.5rem', padding: '16px', borderLeft: '4px solid #dc3545' }}>
               <div style={{ fontSize: '2rem', fontWeight: 700, color: '#dc3545' }}>{stats.openCritical}</div>
-              <div style={{ fontSize: '0.82rem', color: '#842029' }}>🚨 Critical Open</div>
+              <div style={{ fontSize: '0.82rem', color: '#842029' }}> Critical Open</div>
             </div>
           </Col>
           <Col md={3}>
             <div style={{ background: '#fff3cd', borderRadius: '0.5rem', padding: '16px', borderLeft: '4px solid #ffc107' }}>
               <div style={{ fontSize: '2rem', fontWeight: 700, color: '#856404' }}>{stats.openError}</div>
-              <div style={{ fontSize: '0.82rem', color: '#856404' }}>❌ Errors Open</div>
+              <div style={{ fontSize: '0.82rem', color: '#856404' }}> Errors Open</div>
             </div>
           </Col>
           <Col md={3}>
             <div style={{ background: '#D6E0F0', borderRadius: '0.5rem', padding: '16px', borderLeft: `4px solid ${NAVY}` }}>
               <div style={{ fontSize: '2rem', fontWeight: 700, color: NAVY }}>{stats.todayCount}</div>
-              <div style={{ fontSize: '0.82rem', color: NAVY }}>📅 Today</div>
+              <div style={{ fontSize: '0.82rem', color: NAVY }}> Today</div>
             </div>
           </Col>
           <Col md={3}>
             <div style={{ background: '#d5f5e3', borderRadius: '0.5rem', padding: '16px', borderLeft: '4px solid #1E8449' }}>
               <div style={{ fontSize: '2rem', fontWeight: 700, color: '#1E8449' }}>{stats.total}</div>
-              <div style={{ fontSize: '0.82rem', color: '#1E8449' }}>📊 Total Logged</div>
+              <div style={{ fontSize: '0.82rem', color: '#1E8449' }}> Total Logged</div>
             </div>
           </Col>
         </Row>
@@ -145,21 +145,21 @@ export default function SystemErrorsPage() {
         <Col md={2}>
           <Form.Select value={severityFilter} onChange={(e) => { setSeverityFilter(e.target.value); setPage(1); }}>
             <option value="">All Severities</option>
-            <option value="CRITICAL">🚨 Critical</option>
-            <option value="ERROR">❌ Error</option>
-            <option value="WARN">⚠️ Warning</option>
-            <option value="INFO">ℹ️ Info</option>
+            <option value="CRITICAL"> Critical</option>
+            <option value="ERROR"> Error</option>
+            <option value="WARN"> Warning</option>
+            <option value="INFO">ℹ Info</option>
           </Form.Select>
         </Col>
         <Col md={2}>
           <Form.Select value={categoryFilter} onChange={(e) => { setCategoryFilter(e.target.value); setPage(1); }}>
             <option value="">All Categories</option>
-            <option value="DATABASE">🗄️ Database</option>
-            <option value="API">🌐 API</option>
-            <option value="PAYMENT">💳 Payment</option>
-            <option value="AUTH">🔐 Auth</option>
-            <option value="EXTERNAL_API">🔗 External API</option>
-            <option value="SYSTEM">⚙️ System</option>
+            <option value="DATABASE"> Database</option>
+            <option value="API"> API</option>
+            <option value="PAYMENT"> Payment</option>
+            <option value="AUTH"> Auth</option>
+            <option value="EXTERNAL_API"> External API</option>
+            <option value="SYSTEM"> System</option>
           </Form.Select>
         </Col>
         <Col md={2}>
@@ -205,12 +205,12 @@ export default function SystemErrorsPage() {
                 </div>
                 <div style={{ fontSize: '0.72rem', color: '#6c757d' }}>
                   {err.route && (
-                    <span className="me-2">🌐 {err.method} {err.route}</span>
+                    <span className="me-2"> {err.method} {err.route}</span>
                   )}
-                  <span className="me-2">📅 {formatDate(err.lastSeenAt)}</span>
+                  <span className="me-2"> {formatDate(err.lastSeenAt)}</span>
                   {err.occurrenceCount > 1 && (
                     <Badge bg="warning" text="dark" style={{ fontSize: '0.65rem' }}>
-                      🔁 ×{err.occurrenceCount}
+                       ×{err.occurrenceCount}
                     </Badge>
                   )}
                 </div>
@@ -222,12 +222,12 @@ export default function SystemErrorsPage() {
                 </Button>
                 {err.status === 'OPEN' && (
                   <Button size="sm" variant="outline-warning" onClick={() => handleUpdateStatus(err.id, 'INVESTIGATING')}>
-                    🔍 Investigate
+                     Investigate
                   </Button>
                 )}
                 {(err.status === 'OPEN' || err.status === 'INVESTIGATING') && (
                   <Button size="sm" variant="outline-success" onClick={() => setResolveTarget(err)}>
-                    ✅ Resolve
+                     Resolve
                   </Button>
                 )}
               </div>
@@ -306,7 +306,7 @@ function ErrorDetailModal({
 
         {error.stack && (
           <details className="mb-3">
-            <summary style={{ cursor: 'pointer', fontWeight: 600, fontSize: '0.85rem' }}>📋 Stack Trace</summary>
+            <summary style={{ cursor: 'pointer', fontWeight: 600, fontSize: '0.85rem' }}> Stack Trace</summary>
             <pre style={{ background: '#f8f9fa', padding: '12px', borderRadius: '0.375rem', fontSize: '0.75rem', overflow: 'auto', maxHeight: '200px', marginTop: '8px' }}>
               {error.stack}
             </pre>
@@ -342,7 +342,7 @@ function ErrorDetailModal({
 
         {error.context && (
           <details className="mb-3">
-            <summary style={{ cursor: 'pointer', fontWeight: 600, fontSize: '0.85rem' }}>🔍 Request Context</summary>
+            <summary style={{ cursor: 'pointer', fontWeight: 600, fontSize: '0.85rem' }}> Request Context</summary>
             <pre style={{ background: '#f8f9fa', padding: '12px', borderRadius: '0.375rem', fontSize: '0.75rem', overflow: 'auto', maxHeight: '200px', marginTop: '8px' }}>
               {JSON.stringify(error.context, null, 2)}
             </pre>
@@ -351,7 +351,7 @@ function ErrorDetailModal({
 
         {error.status === 'RESOLVED' && (
           <div style={{ background: '#d5f5e3', borderRadius: '0.5rem', padding: '12px 16px', borderLeft: '4px solid #1E8449' }}>
-            <div className="fw-bold text-success mb-1">✅ Resolved</div>
+            <div className="fw-bold text-success mb-1"> Resolved</div>
             <div className="small">
               By: {error.resolvedBy?.name ?? '—'} · {formatDate(error.resolvedAt)}
             </div>
@@ -365,12 +365,12 @@ function ErrorDetailModal({
         <div className="d-flex gap-2 flex-wrap">
           {error.status === 'OPEN' && (
             <Button variant="warning" onClick={() => onUpdateStatus(error.id, 'INVESTIGATING')}>
-              🔍 Mark as Investigating
+               Mark as Investigating
             </Button>
           )}
           {error.status !== 'RESOLVED' && (
             <Button variant="success" onClick={onResolve}>
-              ✅ Mark as Resolved
+               Mark as Resolved
             </Button>
           )}
           {error.status !== 'IGNORED' && (

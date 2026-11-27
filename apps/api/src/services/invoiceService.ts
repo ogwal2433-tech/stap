@@ -1163,7 +1163,7 @@ class InvoiceService {
       data:  { emailSentAt: new Date(), emailSentTo: recipientEmail },
     });
 
-    console.log(`✅ Invoice email sent to ${recipientEmail} for ${invoice.client.clientName}`);
+    console.log(` Invoice email sent to ${recipientEmail} for ${invoice.client.clientName}`);
   }
 
   async handleYoWebhook(payload: any): Promise<void> {

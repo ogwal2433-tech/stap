@@ -219,7 +219,7 @@ function ProspectDetailModal({ id, onClose }: { id: string; onClose: () => void 
                 )}
                 <Button size="sm" variant="outline-secondary" className="ms-auto"
                   onClick={() => setShowEdit(true)}>
-                  ✏️ Edit details
+                   Edit details
                 </Button>
               </div>
 
@@ -252,14 +252,14 @@ function ProspectDetailModal({ id, onClose }: { id: string; onClose: () => void 
               {prospect.status === 'WON' && (
                 prospect.convertedClientId ? (
                   <Alert variant="success" className="py-2 small">
-                    ✅ Converted into a client.
+                     Converted into a client.
                   </Alert>
                 ) : (
                   <div className="mb-3">
                     <Button variant="success" size="sm" disabled={convert.isPending} onClick={doConvert}>
                       {convert.isPending
                         ? <><Spinner as="span" size="sm" animation="border" className="me-1" /> Converting…</>
-                        : '🏆 Convert to client'}
+                        : ' Convert to client'}
                     </Button>
                   </div>
                 )
@@ -424,9 +424,9 @@ export default function ProspectsPage() {
       }}>
         <span>
           {isManager ? (
-            <>👁️ <strong>Head view</strong> — showing all leads from all sales staff</>
+            <> <strong>Head view</strong> — showing all leads from all sales staff</>
           ) : (
-            <>🤝 <strong>My leads</strong> — showing only leads assigned to you</>
+            <> <strong>My leads</strong> — showing only leads assigned to you</>
           )}
         </span>
 
@@ -522,7 +522,7 @@ export default function ProspectsPage() {
                       )}
                       {isLost && p.lostReason && (
                         <div style={{ fontSize: '0.7rem', color: '#dc3545', marginTop: 4, fontStyle: 'italic' }}>
-                          ❌ {p.lostReason}
+                           {p.lostReason}
                         </div>
                       )}
                       <div style={{ fontSize: '0.68rem', color: '#adb5bd', marginTop: 4 }}>

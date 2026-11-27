@@ -312,7 +312,7 @@ export default function StaffProfileModal({ staffId, show, onClose, onUpdate }: 
                   style={{ fontSize: '0.72rem', padding: '2px 10px' }}
                   onClick={() => { setEditing(true); setFormError(null); }}
                 >
-                  ✏️ Edit
+                   Edit
                 </Button>
               ) : (
                 <div className="d-flex gap-1">
@@ -638,7 +638,7 @@ export default function StaffProfileModal({ staffId, show, onClose, onUpdate }: 
                     }}
                   >
                     <div style={{ fontWeight: 700, fontSize: '0.88rem', color: '#7D6608', marginBottom: '4px' }}>
-                      🔒 Deactivate {staff.name}?
+                       Deactivate {staff.name}?
                     </div>
                     <div style={{ fontSize: '0.78rem', color: '#7D6608', marginBottom: '10px' }}>
                       This signs them out immediately and prevents them from logging in again.
@@ -685,11 +685,11 @@ export default function StaffProfileModal({ staffId, show, onClose, onUpdate }: 
                         disabled={busy || isSelf}
                         title={isSelf ? 'You cannot deactivate your own account.' : undefined}
                       >
-                        🔒 Deactivate Account
+                         Deactivate Account
                       </Button>
                     ) : (
                       <Button size="sm" variant="success" onClick={handleReactivate} disabled={busy}>
-                        {reactivate.isPending ? <Spinner size="sm" animation="border" /> : '✅ Reactivate Account'}
+                        {reactivate.isPending ? <Spinner size="sm" animation="border" /> : ' Reactivate Account'}
                       </Button>
                     )}
                     <Button
@@ -698,11 +698,11 @@ export default function StaffProfileModal({ staffId, show, onClose, onUpdate }: 
                       onClick={handleResetPassword}
                       disabled={busy}
                     >
-                      {resetPass.isPending ? <Spinner size="sm" animation="border" /> : '🔑 Reset Password'}
+                      {resetPass.isPending ? <Spinner size="sm" animation="border" /> : ' Reset Password'}
                     </Button>
                     {canDelete && !isSelf && (
                       <Button size="sm" variant="outline-danger" onClick={() => setShowDelete(true)} disabled={busy}>
-                        🗑️ Delete
+                         Delete
                       </Button>
                     )}
                   </div>

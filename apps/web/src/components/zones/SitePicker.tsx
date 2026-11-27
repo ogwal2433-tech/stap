@@ -117,7 +117,7 @@ export default function SitePicker({
                             style={{ fontSize: '0.65rem' }}
                             title={`Currently in zone: ${site.zone.name}`}
                           >
-                            🗺️ Zoned
+                             Zoned
                           </Badge>
                         )}
                         <span style={{ fontSize: '0.72rem', color: '#0F7B6C' }}>+ Add</span>
@@ -156,7 +156,7 @@ export default function SitePicker({
                   justifyContent: 'center', height: 140, color: '#6c757d',
                   fontSize: '0.82rem', textAlign: 'center', padding: 16,
                 }}>
-                  <div style={{ fontSize: '1.8rem', marginBottom: 6 }}>📍</div>
+                  <div style={{ fontSize: '1.8rem', marginBottom: 6 }}></div>
                   <div>No sites added yet</div>
                   <div style={{ fontSize: '0.72rem', marginTop: 4 }}>
                     Click a site on the left to add it to this zone

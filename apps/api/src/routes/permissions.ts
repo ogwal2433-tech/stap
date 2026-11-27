@@ -350,7 +350,7 @@ const fmtPreset = (p: PresetRow) => ({
  */
 const auditPreset = (data: Parameters<typeof QueueService.logAudit>[0]) =>
   QueueService.logAudit(data).catch((err) =>
-    console.error('⚠️  Failed to queue audit entry for', data.action, err),
+    console.error('  Failed to queue audit entry for', data.action, err),
   );
 
 router.get(

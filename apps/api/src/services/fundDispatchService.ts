@@ -160,7 +160,7 @@ class FundDispatchService {
       await notificationService.send({
         userId:  requisition.assignedToId,
         type:    'SYSTEM',
-        title:   '💵 Funds Dispatched',
+        title:   ' Funds Dispatched',
         message:
           `UGX ${data.amount.toLocaleString()} has been dispatched via ` +
           `${dispatchChannelLabel(data.channel)} for your requisition.` +

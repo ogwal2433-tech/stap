@@ -72,7 +72,7 @@ export default function NotificationSettingsPage() {
       <p className="text-muted small mb-4">Configure which notifications each role receives and through which channels.</p>
 
       <Alert variant="info" className="small py-2 mb-4">
-        🔒 DIRECTOR always receives all critical alerts regardless of preferences (shown as locked toggles).
+         DIRECTOR always receives all critical alerts regardless of preferences (shown as locked toggles).
       </Alert>
 
       <Accordion onSelect={role => { if (role) loadRole(role as string); }}>

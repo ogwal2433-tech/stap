@@ -82,7 +82,7 @@ export default function GuardSystemAccess({ guard }: GuardSystemAccessProps) {
         }}
       >
         <div>
-          <div className="fw-bold small">🔐 System Access</div>
+          <div className="fw-bold small"> System Access</div>
           <div style={{ fontSize: '0.72rem', color: '#6c757d' }}>
             Allow this guard to log into the system
           </div>
@@ -91,7 +91,7 @@ export default function GuardSystemAccess({ guard }: GuardSystemAccessProps) {
         {access ? (
           <div className="d-flex align-items-center gap-2">
             <Badge bg={access.status === 'ACTIVE' ? 'success' : 'secondary'} style={{ fontSize: '0.72rem' }}>
-              {access.status === 'ACTIVE' ? '✅ Active Login' : access.status}
+              {access.status === 'ACTIVE' ? ' Active Login' : access.status}
             </Badge>
             <PermissionGuard permission="guards.edit">
               <Button
@@ -131,7 +131,7 @@ export default function GuardSystemAccess({ guard }: GuardSystemAccessProps) {
       <Modal show={showGrant} onHide={() => setShowGrant(false)} centered backdrop="static">
         <Modal.Header closeButton>
           <Modal.Title style={{ fontSize: '1rem' }}>
-            🔐 Grant System Access — {guard.fullName}
+             Grant System Access — {guard.fullName}
           </Modal.Title>
         </Modal.Header>
         <Modal.Body>
@@ -146,7 +146,7 @@ export default function GuardSystemAccess({ guard }: GuardSystemAccessProps) {
               borderLeft:   '3px solid #F2AA20',
             }}
           >
-            ⚠️ This guard will be able to log into the system with the GUARD role. They will
+             This guard will be able to log into the system with the GUARD role. They will
             only see what the GUARD role permits.
           </div>
 
@@ -193,7 +193,7 @@ export default function GuardSystemAccess({ guard }: GuardSystemAccessProps) {
             disabled={!form.email.trim() || grant.isPending}
             onClick={submitGrant}
           >
-            {grant.isPending ? <Spinner size="sm" animation="border" /> : '🔐 Grant Access'}
+            {grant.isPending ? <Spinner size="sm" animation="border" /> : ' Grant Access'}
           </Button>
         </Modal.Footer>
       </Modal>
@@ -218,7 +218,7 @@ export default function GuardSystemAccess({ guard }: GuardSystemAccessProps) {
             Cancel
           </Button>
           <Button variant="danger" size="sm" disabled={revoke.isPending} onClick={submitRevoke}>
-            {revoke.isPending ? <Spinner size="sm" animation="border" /> : '🗑️ Revoke Access'}
+            {revoke.isPending ? <Spinner size="sm" animation="border" /> : ' Revoke Access'}
           </Button>
         </Modal.Footer>
       </Modal>

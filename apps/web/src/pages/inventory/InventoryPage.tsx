@@ -695,7 +695,7 @@ export function IssueItemModal({
               border: '2px dashed #ced4da', borderRadius: '0.5rem',
               padding: '32px 16px', textAlign: 'center', color: '#6c757d',
             }}>
-              <div style={{ fontSize: '2rem', marginBottom: 8 }}>📦</div>
+              <div style={{ fontSize: '2rem', marginBottom: 8 }}></div>
               <div className="fw-bold mb-1">No items added yet</div>
               <div style={{ fontSize: '0.82rem' }}>
                 {selectedGuardId
@@ -726,7 +726,7 @@ export function IssueItemModal({
             padding: '12px 14px', background: '#D6E0F0',
             borderRadius: '0.5rem', marginBottom: 16, fontSize: '0.82rem',
           }}>
-            <div className="fw-bold mb-2">📋 Issue Summary</div>
+            <div className="fw-bold mb-2"> Issue Summary</div>
             <div>Guard: <strong>{selectedGuard?.firstName} {selectedGuard?.lastName}</strong></div>
             <div className="mt-1">Items to issue: <strong>{lineItems.length} type(s)</strong></div>
             <ul className="mb-0 mt-1" style={{ paddingLeft: 16, fontSize: '0.78rem', color: '#4A5568' }}>
@@ -742,7 +742,7 @@ export function IssueItemModal({
             </ul>
             {hasDuplicates && (
               <div className="mt-2" style={{ color: '#856404', fontWeight: 600, fontSize: '0.8rem' }}>
-                ⚠️ Duplicate items detected. Adjust quantity instead of adding the same item twice.
+                 Duplicate items detected. Adjust quantity instead of adding the same item twice.
               </div>
             )}
           </div>
@@ -752,13 +752,13 @@ export function IssueItemModal({
         {mutation.isError && (
           <Alert variant="danger" className="mb-3 py-2">
             <small>
-              ❌ {(mutation.error as any)?.response?.data?.error ?? 'Failed to issue items. Please check your inputs.'}
+               {(mutation.error as any)?.response?.data?.error ?? 'Failed to issue items. Please check your inputs.'}
             </small>
           </Alert>
         )}
         {hasOverStock && (
           <Alert variant="danger" className="mb-3 py-2">
-            <small>❌ One or more items have a quantity exceeding available stock.</small>
+            <small> One or more items have a quantity exceeding available stock.</small>
           </Alert>
         )}
       </Modal.Body>
@@ -1182,8 +1182,8 @@ export default function InventoryPage() {
                     <td className="text-center text-muted small">{item.reorderThreshold}</td>
                     <td>
                       {item.isLowStock
-                        ? <span style={{ fontSize: 12 }}>🔴 Low Stock</span>
-                        : <span style={{ fontSize: 12 }}>✅ OK</span>}
+                        ? <span style={{ fontSize: 12 }}> Low Stock</span>
+                        : <span style={{ fontSize: 12 }}> OK</span>}
                     </td>
                     {canActOnItems && <td>
                       <div className="d-flex gap-1">
@@ -1225,7 +1225,7 @@ export default function InventoryPage() {
                             title="Adjust condition breakdown"
                             onClick={() => setConditionItem(item)}
                           >
-                            📊
+                            
                           </Button>
                         )}
                       </div>

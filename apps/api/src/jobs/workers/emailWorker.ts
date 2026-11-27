@@ -34,7 +34,7 @@ export const emailWorker = new Worker<EmailJobData>(
     const html = renderEmail(template, resolvedSubject, { ...(data ?? {}), companyName });
     const info = await sendEmail({ to, subject: resolvedSubject, html });
 
-    console.log(`📧 Sent "${resolvedSubject}" to ${to} (${(info as { messageId?: string }).messageId ?? 'no id'})`);
+    console.log(` Sent "${resolvedSubject}" to ${to} (${(info as { messageId?: string }).messageId ?? 'no id'})`);
   },
   { connection: redisConnection },
 );
@@ -59,7 +59,7 @@ emailWorker.on('failed', (job, err) => {
 // would open a real connection to the mail host on import.
 if (process.env.NODE_ENV !== 'test') {
   void verifyMailer().then(({ ok, error }) => {
-    if (ok) console.log('📧 SMTP ready');
-    else    console.warn(`⚠️  SMTP not ready — queued email will fail: ${error}`);
+    if (ok) console.log(' SMTP ready');
+    else    console.warn(`  SMTP not ready — queued email will fail: ${error}`);
   });
 }

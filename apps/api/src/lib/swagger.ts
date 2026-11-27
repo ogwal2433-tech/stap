@@ -64,7 +64,7 @@ const options: swaggerJsdoc.Options = {
           type: 'object',
           properties: {
             id: { type: 'string', format: 'uuid' },
-            invoiceNumber: { type: 'string', example: 'S360/INV/2026/0001' },
+            invoiceNumber: { type: 'string', example: 'STAP/INV/2026/0001' },
             clientId: { type: 'string', format: 'uuid' },
             guardsDeployed: { type: 'integer' },
             ratePerGuard: { type: 'integer' },

@@ -16,7 +16,7 @@ const prisma = new PrismaClient();
 
 const PASSWORD = process.env.SEED_PASSWORD as string;
 if (!PASSWORD) {
-  console.error('❌ SEED_PASSWORD env var is required. Set it in .env before running the seed.');
+  console.error(' SEED_PASSWORD env var is required. Set it in .env before running the seed.');
   process.exit(1);
 }
 const SALT_ROUNDS = 12;
@@ -35,7 +35,7 @@ const SALT_ROUNDS = 12;
  * next number up is free but a later one is not.
  */
 async function backfillSystemIds() {
-  console.log('📋 Backfilling system IDs...');
+  console.log(' Backfilling system IDs...');
 
   /**
    * Assigns IDs to the rows that have none, from the rows already read — no
@@ -62,28 +62,28 @@ async function backfillSystemIds() {
       taken.add(candidate);
       await update(row.id, candidate);
     }
-    console.log(`✅ Backfilled ${missing.length} ${label}`);
+    console.log(` Backfilled ${missing.length} ${label}`);
   }
 
   const order = { orderBy: { createdAt: 'asc' } } as const;
   const select = { id: true, systemId: true } as const;
 
   await backfill(
-    await prisma.guard.findMany({ select, ...order }), 'S360G',
+    await prisma.guard.findMany({ select, ...order }), 'STAPG',
     (id, systemId) => prisma.guard.update({ where: { id }, data: { systemId } }), 'guard IDs',
   );
   await backfill(
-    await prisma.client.findMany({ select, ...order }), 'S360C',
+    await prisma.client.findMany({ select, ...order }), 'STAPC',
     (id, systemId) => prisma.client.update({ where: { id }, data: { systemId } }), 'client IDs',
   );
   await backfill(
-    await prisma.user.findMany({ select, ...order }), 'S360S',
+    await prisma.user.findMany({ select, ...order }), 'STAPS',
     (id, systemId) => prisma.user.update({ where: { id }, data: { systemId } }), 'user IDs',
   );
 }
 
 async function main() {
-  console.log('🌱 Starting seed...\n');
+  console.log(' Starting seed...\n');
 
   await backfillSystemIds();
 
@@ -105,7 +105,7 @@ async function main() {
       },
     });
   }
-  console.log(`✅ ${SYSTEM_ROLES.length} system roles`);
+  console.log(` ${SYSTEM_ROLES.length} system roles`);
 
   // ── Users (one per role) ────────────────────────────────────────────────────
 
@@ -134,7 +134,7 @@ async function main() {
       create: { ...seed, passwordHash },
     });
     users[seed.role] = user;
-    console.log(`✅ User created: ${user.name} (${user.role})`);
+    console.log(` User created: ${user.name} (${user.role})`);
   }
 
   // ── Integration settings ────────────────────────────────────────────────────
@@ -144,7 +144,7 @@ async function main() {
   // left alone: the database is the source of truth from that point on, and a
   // re-seed must not undo a change made in the UI or revive a rotated secret.
 
-  console.log('🔌 Migrating integration settings from .env...');
+  console.log(' Migrating integration settings from .env...');
   let migrated = 0;
   let skippedSecrets = 0;
 
@@ -174,13 +174,13 @@ async function main() {
       },
     });
     migrated++;
-    console.log(`   ✅ ${def.key}${def.isEncrypted ? ' (encrypted)' : ''}`);
+    console.log(`    ${def.key}${def.isEncrypted ? ' (encrypted)' : ''}`);
   }
 
   if (skippedSecrets > 0) {
-    console.log(`   ⚠️  ${skippedSecrets} secret(s) left in .env — SETTINGS_ENCRYPTION_KEY is not set.`);
+    console.log(`     ${skippedSecrets} secret(s) left in .env — SETTINGS_ENCRYPTION_KEY is not set.`);
   }
-  console.log(`✅ ${migrated} integration setting(s) migrated; the rest already had values or none in .env`);
+  console.log(` ${migrated} integration setting(s) migrated; the rest already had values or none in .env`);
 
   // ── Permissions ─────────────────────────────────────────────────────────────
   //
@@ -188,7 +188,7 @@ async function main() {
   // without disturbing grants an administrator has changed from the UI. Taking
   // a role back to the defaults is a deliberate action there, not a deploy.
 
-  console.log('🔐 Seeding permissions...');
+  console.log(' Seeding permissions...');
   for (const [constant, key] of Object.entries(PERMISSIONS)) {
     await prisma.permission.upsert({
       where:  { key },
@@ -196,9 +196,9 @@ async function main() {
       create: { key, name: permissionName(constant), module: permissionModule(key) },
     });
   }
-  console.log(`✅ ${Object.keys(PERMISSIONS).length} permissions`);
+  console.log(` ${Object.keys(PERMISSIONS).length} permissions`);
 
-  console.log('🔐 Assigning default role permissions...');
+  console.log(' Assigning default role permissions...');
   const permByKey = new Map(
     (await prisma.permission.findMany({ select: { id: true, key: true } }))
       .map((p) => [p.key, p.id]),
@@ -209,7 +209,7 @@ async function main() {
     for (const key of keys) {
       const permissionId = permByKey.get(key);
       if (!permissionId) {
-        console.warn(`   ⚠️  ${role}: no permission row for "${key}" — skipped`);
+        console.warn(`     ${role}: no permission row for "${key}" — skipped`);
         continue;
       }
       await prisma.rolePermission.upsert({
@@ -220,7 +220,7 @@ async function main() {
       granted++;
     }
   }
-  console.log(`✅ ${granted} role permissions across ${Object.keys(DEFAULT_ROLE_PERMISSIONS).length} roles`);
+  console.log(` ${granted} role permissions across ${Object.keys(DEFAULT_ROLE_PERMISSIONS).length} roles`);
 
   // ── Business records are deliberately not seeded ────────────────────────────
   //
@@ -250,7 +250,7 @@ async function main() {
     { key: 'nssf_enabled',         value: 'false', label: 'NSSF Deductions Enabled', group: 'PAYROLL', dataType: 'boolean' },
     // BILLING
     { key: 'default_billing_terms', value: '30',       label: 'Default Billing Terms (days)', group: 'BILLING', dataType: 'number' },
-    { key: 'invoice_prefix',        value: 'S360/INV', label: 'Invoice Prefix',               group: 'BILLING' },
+    { key: 'invoice_prefix',        value: 'STAP/INV', label: 'Invoice Prefix',               group: 'BILLING' },
     { key: 'tax_rate',              value: '0',        label: 'Tax Rate (%)',                  group: 'BILLING', dataType: 'number' },
     { key: 'yo_payment_enabled',    value: 'false',    label: 'Yo! Payments Enabled',          group: 'BILLING', dataType: 'boolean' },
     // SECURITY
@@ -270,7 +270,7 @@ async function main() {
       create: { key: s.key, value: s.value, label: s.label, group: s.group, dataType: s.dataType ?? 'string' },
     });
   }
-  console.log(`✅ ${settingSeeds.length} system settings seeded`);
+  console.log(` ${settingSeeds.length} system settings seeded`);
 
   // ── Letter Templates ─────────────────────────────────────────────────────────
 
@@ -429,7 +429,7 @@ async function main() {
       create: { ...tmpl, createdBy: directorId, isActive: true, version: 1 },
     });
   }
-  console.log(`✅ ${allTemplates.length} letter templates seeded`);
+  console.log(` ${allTemplates.length} letter templates seeded`);
 
   // ── Uniform Inventory ────────────────────────────────────────────────────────
 
@@ -497,7 +497,7 @@ async function main() {
       update: item,
       create: item,
     });
-    console.log(`✅ Seeded inventory: ${item.itemName}`);
+    console.log(` Seeded inventory: ${item.itemName}`);
   }
 
   // ── Guard Ranks ─────────────────────────────────────────────────────────────
@@ -516,7 +516,7 @@ async function main() {
       update: {},
       create: rank,
     });
-    console.log(`✅ Seeded rank: ${rank.name}`);
+    console.log(` Seeded rank: ${rank.name}`);
   }
 
   // ── Staff Positions ─────────────────────────────────────────────────────────
@@ -558,7 +558,7 @@ async function main() {
       create: pos,
     });
   }
-  console.log(`✅ Seeded ${defaultStaffPositions.length} staff positions`);
+  console.log(` Seeded ${defaultStaffPositions.length} staff positions`);
 
   // ── Deduction Types ──────────────────────────────────────────────────────────
 
@@ -581,7 +581,7 @@ async function main() {
       update: {},
       create: dt,
     });
-    console.log(`✅ Seeded deduction type: ${dt.name}`);
+    console.log(` Seeded deduction type: ${dt.name}`);
   }
 
   // ── Shift Types ─────────────────────────────────────────────────────────────
@@ -599,21 +599,21 @@ async function main() {
       update: {},
       create: shift,
     });
-    console.log(`✅ Seeded shift type: ${shift.name}`);
+    console.log(` Seeded shift type: ${shift.name}`);
   }
 
   // Scheduled jobs. The registry is code; this only makes sure a row exists for
   // each so the Scheduled Jobs page has something to report on. It never
   // resumes a job an operator paused.
   const jobCount = await syncJobRegistry();
-  console.log(`✅ Seeded ${jobCount} scheduled jobs`);
+  console.log(` Seeded ${jobCount} scheduled jobs`);
 
-  console.log('\n🎉 Seed completed successfully!\n');
+  console.log('\n Seed completed successfully!\n');
 }
 
 main()
   .catch((err) => {
-    console.error('❌ Seed failed:', err);
+    console.error(' Seed failed:', err);
     process.exit(1);
   })
   .finally(async () => {

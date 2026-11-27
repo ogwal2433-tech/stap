@@ -11,13 +11,13 @@ export const SEVERITY_COLORS = {
 } as const;
 
 export const CATEGORY_LABELS = {
-  SYSTEM:       '⚙️ System',
-  API:          '🌐 API',
-  DATABASE:     '🗄️ Database',
-  PAYMENT:      '💳 Payment',
-  AUTH:         '🔐 Auth',
-  EXTERNAL_API: '🔗 External API',
-  UNKNOWN:      '❓ Unknown',
+  SYSTEM:       ' System',
+  API:          ' API',
+  DATABASE:     ' Database',
+  PAYMENT:      ' Payment',
+  AUTH:         ' Auth',
+  EXTERNAL_API: ' External API',
+  UNKNOWN:      ' Unknown',
 } as const;
 
 export const ERROR_STATUS_COLORS = {

@@ -5,7 +5,7 @@ import type { SmsJobData } from '../QueueService';
 export const smsWorker = new Worker<SmsJobData>(
   'sms',
   async (job) => {
-    console.log(`📱 SMS job received: ${job.id} — ${job.data.to}`);
+    console.log(` SMS job received: ${job.id} — ${job.data.to}`);
     // Full implementation in Sprint 2 (notifications story)
   },
   { connection: redisConnection },

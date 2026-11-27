@@ -172,7 +172,7 @@ export default function PayInvoiceModal({ invoice, onClose }: Props) {
           <div className="text-center py-4">
             {finalStatus === 'SUCCESS' ? (
               <>
-                <div style={{ fontSize: '3rem' }}>✅</div>
+                <div style={{ fontSize: '3rem' }}></div>
                 <h5 className="fw-bold mt-2" style={{ color: '#27ae60' }}>Payment Successful</h5>
                 <p className="small text-muted">
                   {formatUgx(amountDue)} received. Invoice {invoice.invoiceNumber} is now marked as PAID.
@@ -180,7 +180,7 @@ export default function PayInvoiceModal({ invoice, onClose }: Props) {
               </>
             ) : (
               <>
-                <div style={{ fontSize: '3rem' }}>❌</div>
+                <div style={{ fontSize: '3rem' }}></div>
                 <h5 className="fw-bold mt-2 text-danger">Payment {finalStatus === 'CANCELLED' ? 'Cancelled' : 'Failed'}</h5>
                 {statusData?.failureReason && (
                   <p className="small text-muted">{statusData.failureReason}</p>

@@ -275,12 +275,12 @@ export interface SupplierResponse {
 
 /** Channels approved funds can be sent through. */
 export const DISPATCH_CHANNELS = [
-  { value: 'E_TRANSACT',    label: '💳 E-Transact' },
-  { value: 'CASH',          label: '💵 Cash' },
-  { value: 'BANK_TRANSFER', label: '🏦 Bank Transfer' },
-  { value: 'MOBILE_MONEY',  label: '📱 Mobile Money' },
-  { value: 'CHEQUE',        label: '📝 Cheque' },
-  { value: 'OTHER',         label: '📋 Other' },
+  { value: 'E_TRANSACT',    label: ' E-Transact' },
+  { value: 'CASH',          label: ' Cash' },
+  { value: 'BANK_TRANSFER', label: ' Bank Transfer' },
+  { value: 'MOBILE_MONEY',  label: ' Mobile Money' },
+  { value: 'CHEQUE',        label: ' Cheque' },
+  { value: 'OTHER',         label: ' Other' },
 ] as const;
 
 export type DispatchChannel = (typeof DISPATCH_CHANNELS)[number]['value'];

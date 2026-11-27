@@ -130,13 +130,13 @@ Do **not** mock the database in integration tests — the CI services spin up re
 
 | Role                  | Finance | HR  | Guard Write | Deployments | Attendance | Inventory | Reports |
 |-----------------------|---------|-----|-------------|-------------|------------|-----------|---------|
-| DIRECTOR              | ✅ Full | ✅  | ✅          | ✅          | ✅         | ✅        | ✅      |
-| ASSISTANT_MANAGER     | ✅*     | ✅  | ✅          | View        | ✅         | —         | ✅      |
-| ADMINISTRATOR         | —       | —   | —           | View        | Create/Update | ✅     | —       |
-| OPERATIONS_SUPERVISOR | —       | —   | View        | ✅ Full     | ✅         | —         | —       |
+| DIRECTOR              |  Full |   |           |           |          |         |       |
+| ASSISTANT_MANAGER     | *     |   |           | View        |          | —         |       |
+| ADMINISTRATOR         | —       | —   | —           | View        | Create/Update |      | —       |
+| OPERATIONS_SUPERVISOR | —       | —   | View        |  Full     |          | —         | —       |
 | FIELD_SUPERVISOR      | —       | —   | View (site) | View        | Mark (site)| —         | —       |
 | TRAINER               | —       | —   | View (training) | —       | —          | —         | —       |
-| ACCOUNTS_OFFICER      | ✅ Full | —   | —           | —           | —          | —         | ✅      |
+| ACCOUNTS_OFFICER      |  Full | —   | —           | —           | —          | —         |       |
 | MARKETING             | —       | —   | —           | —           | —          | —         | —       |
 | GUARD                 | —       | —   | Own only    | —           | Own view   | —         | —       |
 | CLIENT                | Own inv.| —   | Own guards  | —           | —          | —         | —       |

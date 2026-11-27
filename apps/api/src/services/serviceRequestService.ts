@@ -219,9 +219,9 @@ class ServiceRequestService {
     });
 
     const heading =
-      data.status === 'COMPLETED' ? 'Service Request Completed ✅'
-      : data.status === 'REJECTED' ? 'Service Request Declined ❌'
-      : 'Service Request Updated 🔄';
+      data.status === 'COMPLETED' ? 'Service Request Completed '
+      : data.status === 'REJECTED' ? 'Service Request Declined '
+      : 'Service Request Updated ';
 
     await Promise.all([
       ...clientUsers.map((u) =>

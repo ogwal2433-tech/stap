@@ -716,7 +716,7 @@ export default function GuardFormPage() {
                   {/* Choosing a type clears the others, so a guard cannot end up
                       carrying half of one document and half of another. */}
                   <div className="d-flex gap-2 flex-wrap mb-2">
-                    {([{ value: null, label: 'Not provided', icon: '⬜', colour: '#6c757d' },
+                    {([{ value: null, label: 'Not provided', icon: '', colour: '#6c757d' },
                        ...GUARD_ID_TYPES] as { value: string | null; label: string; icon: string; colour: string }[])
                       .map((t) => {
                         const active = (idType ?? null) === t.value;
@@ -1008,7 +1008,7 @@ export default function GuardFormPage() {
                   <Form.Group>
                     <Form.Label>Account Number</Form.Label>
                     <Form.Control {...register('accountNumber')} placeholder="Optional" />
-                    <Form.Text className="text-muted">⚠️ Encrypted at rest</Form.Text>
+                    <Form.Text className="text-muted"> Encrypted at rest</Form.Text>
                   </Form.Group>
                 </Col>
               </Row>

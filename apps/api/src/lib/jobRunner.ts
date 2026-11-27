@@ -125,7 +125,7 @@ export async function runJob(
       },
     });
 
-    console.log(`[Jobs] ✅ ${job.name} (${duration}ms)`);
+    console.log(`[Jobs]  ${job.name} (${duration}ms)`);
   } catch (err) {
     const duration = Date.now() - started;
     const message  = (err as Error)?.message ?? 'Unknown error';
@@ -158,7 +158,7 @@ export async function runJob(
       context:   { jobKey, triggeredBy },
     }).catch(() => undefined);
 
-    console.error(`[Jobs] ❌ ${job.name}: ${message}`);
+    console.error(`[Jobs]  ${job.name}: ${message}`);
   }
 }
 

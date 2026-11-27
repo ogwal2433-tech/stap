@@ -4,12 +4,12 @@ import { z } from 'zod';
 
 export const PROSPECT_STATUSES = [
   { value: 'NEW',               label: '🆕 New',               colour: 'secondary' },
-  { value: 'CONTACTED',         label: '📞 Contacted',         colour: 'info'      },
-  { value: 'MEETING_SCHEDULED', label: '📅 Meeting Scheduled', colour: 'primary'   },
-  { value: 'PROPOSAL_SENT',     label: '📄 Proposal Sent',     colour: 'warning'   },
-  { value: 'NEGOTIATION',       label: '🤝 Negotiation',       colour: 'warning'   },
-  { value: 'WON',               label: '✅ Won',               colour: 'success'   },
-  { value: 'LOST',              label: '❌ Lost',              colour: 'danger'    },
+  { value: 'CONTACTED',         label: ' Contacted',         colour: 'info'      },
+  { value: 'MEETING_SCHEDULED', label: ' Meeting Scheduled', colour: 'primary'   },
+  { value: 'PROPOSAL_SENT',     label: ' Proposal Sent',     colour: 'warning'   },
+  { value: 'NEGOTIATION',       label: ' Negotiation',       colour: 'warning'   },
+  { value: 'WON',               label: ' Won',               colour: 'success'   },
+  { value: 'LOST',              label: ' Lost',              colour: 'danger'    },
 ] as const;
 
 export const PROSPECT_STATUS_VALUES = [
@@ -41,11 +41,11 @@ export const BID_TYPES = ['TENDER', 'RFP', 'RFQ', 'DIRECT', 'OTHER'] as const;
 export type BidType = (typeof BID_TYPES)[number];
 
 export const BID_STATUSES = [
-  { value: 'DRAFT',     label: '📝 Draft',     colour: 'secondary' },
-  { value: 'SUBMITTED', label: '📬 Submitted', colour: 'primary'   },
-  { value: 'WON',       label: '✅ Won',       colour: 'success'   },
-  { value: 'LOST',      label: '❌ Lost',      colour: 'danger'    },
-  { value: 'CANCELLED', label: '🚫 Cancelled', colour: 'secondary' },
+  { value: 'DRAFT',     label: ' Draft',     colour: 'secondary' },
+  { value: 'SUBMITTED', label: ' Submitted', colour: 'primary'   },
+  { value: 'WON',       label: ' Won',       colour: 'success'   },
+  { value: 'LOST',      label: ' Lost',      colour: 'danger'    },
+  { value: 'CANCELLED', label: ' Cancelled', colour: 'secondary' },
 ] as const;
 
 export const BID_STATUS_VALUES = ['DRAFT', 'SUBMITTED', 'WON', 'LOST', 'CANCELLED'] as const;

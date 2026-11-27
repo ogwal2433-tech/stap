@@ -28,7 +28,7 @@ interface SearchableSelectProps {
    * the field while it is still selected.
    */
   selectedLabel?:    string;
-  /** Adds a ✕ that clears the value. */
+  /** Adds a  that clears the value. */
   clearable?:        boolean;
   /** Shown when there are no options. */
   emptyText?:        string;
@@ -168,7 +168,7 @@ export function SearchableSelect({
               fontSize: '0.9rem', lineHeight: 1, padding: '0 6px', flexShrink: 0,
             }}
           >
-            ✕
+            
           </button>
         )}
         <span style={{ marginLeft: '8px', fontSize: '0.75rem', color: '#6c757d', flexShrink: 0 }}>

@@ -241,9 +241,9 @@ export default function SiteFormModal({ clientId, site, onClose, onSuccess }: Pr
               <Form.Label className="small fw-semibold">Site Type <span className="text-danger">*</span></Form.Label>
               <div className="d-flex flex-wrap gap-2 mb-1">
                 {([
-                  { value: 'PERMANENT',      label: '🔒 Permanent',      description: 'Long-term contracted site',    borderColor: '#0d6efd', bg: '#cfe2ff',  textColor: '#084298', activeBg: '#b6d4fe' },
-                  { value: 'TEMPORARY',      label: '⏳ Temporary',      description: 'Short-term, has an end date', borderColor: '#ffc107', bg: '#fff3cd',  textColor: '#664d03', activeBg: '#ffe69c' },
-                  { value: 'SPECIAL_DUTIES', label: '🎯 Special Duties', description: 'Event or one-off duty',       borderColor: '#dc3545', bg: '#f8d7da',  textColor: '#842029', activeBg: '#f1aeb5' },
+                  { value: 'PERMANENT',      label: ' Permanent',      description: 'Long-term contracted site',    borderColor: '#0d6efd', bg: '#cfe2ff',  textColor: '#084298', activeBg: '#b6d4fe' },
+                  { value: 'TEMPORARY',      label: ' Temporary',      description: 'Short-term, has an end date', borderColor: '#ffc107', bg: '#fff3cd',  textColor: '#664d03', activeBg: '#ffe69c' },
+                  { value: 'SPECIAL_DUTIES', label: ' Special Duties', description: 'Event or one-off duty',       borderColor: '#dc3545', bg: '#f8d7da',  textColor: '#842029', activeBg: '#f1aeb5' },
                 ] as const).map((type) => {
                   const isActive = siteType === type.value;
                   return (
@@ -284,7 +284,7 @@ export default function SiteFormModal({ clientId, site, onClose, onSuccess }: Pr
                   borderLeft: `4px solid ${siteType === 'TEMPORARY' ? '#ffc107' : '#dc3545'}`,
                 }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '12px' }}>
-                    <span style={{ fontSize: '1.2rem' }}>{siteType === 'TEMPORARY' ? '⏳' : '🎯'}</span>
+                    <span style={{ fontSize: '1.2rem' }}>{siteType === 'TEMPORARY' ? '' : ''}</span>
                     <div>
                       <div style={{ fontWeight: 700, fontSize: '0.92rem', color: siteType === 'TEMPORARY' ? '#664d03' : '#842029' }}>
                         {siteType === 'TEMPORARY' ? 'Temporary Assignment Period' : 'Special Duty Period'}
@@ -319,19 +319,19 @@ export default function SiteFormModal({ clientId, site, onClose, onSuccess }: Pr
                     return (
                       <div className="mt-2 d-flex align-items-center gap-2 flex-wrap">
                         <Badge bg={siteType === 'TEMPORARY' ? 'warning' : 'danger'} text={siteType === 'TEMPORARY' ? 'dark' : undefined} style={{ fontSize: '0.8rem' }}>
-                          📅 {new Date(periodStart).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' })}
+                           {new Date(periodStart).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' })}
                           {' → '}
                           {new Date(periodEnd).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' })}
                         </Badge>
                         <Badge bg="secondary" style={{ fontSize: '0.8rem' }}>{days} day{days !== 1 ? 's' : ''}</Badge>
                         {siteType === 'SPECIAL_DUTIES' && days > 14 && (
                           <span style={{ fontSize: '0.75rem', color: '#856404', fontWeight: 500 }}>
-                            ⚠️ Special duties are typically short. Consider using Temporary instead.
+                             Special duties are typically short. Consider using Temporary instead.
                           </span>
                         )}
                         {siteType === 'TEMPORARY' && days <= 7 && (
                           <span style={{ fontSize: '0.75rem', color: '#856404', fontWeight: 500 }}>
-                            💡 For assignments under 7 days, consider using Special Duties.
+                             For assignments under 7 days, consider using Special Duties.
                           </span>
                         )}
                       </div>
@@ -360,7 +360,7 @@ export default function SiteFormModal({ clientId, site, onClose, onSuccess }: Pr
             {siteType === 'PERMANENT' && (
               <Col md={12}>
                 <div style={{ padding: '10px 14px', background: '#cfe2ff', borderRadius: '0.5rem', border: '1px solid #9ec5fe', borderLeft: '4px solid #0d6efd', fontSize: '0.82rem', color: '#084298' }}>
-                  🔒 Permanent sites are long-term contracted assignments. The contract governs the duration — no period selection needed here.
+                   Permanent sites are long-term contracted assignments. The contract governs the duration — no period selection needed here.
                 </div>
               </Col>
             )}
@@ -444,7 +444,7 @@ export default function SiteFormModal({ clientId, site, onClose, onSuccess }: Pr
             {/* Armed Guards */}
             <div style={{ display: 'flex', alignItems: 'center', padding: '10px 14px', borderBottom: '1px solid #e9ecef', background: armedGuardsRequired > 0 ? '#FEF9E7' : '#fff', gap: '12px' }}>
               <div style={{ flex: 1 }}>
-                <div style={{ fontWeight: 500, fontSize: '0.88rem' }}>🔫 Armed Guards Required</div>
+                <div style={{ fontWeight: 500, fontSize: '0.88rem' }}> Armed Guards Required</div>
                 <div style={{ fontSize: '0.75rem', color: '#6c757d', marginTop: '2px' }}>Number of guards who must carry arms</div>
               </div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
@@ -457,10 +457,10 @@ export default function SiteFormModal({ clientId, site, onClose, onSuccess }: Pr
             {/* Firearms */}
             <div style={{ display: 'flex', alignItems: 'center', padding: '10px 14px', borderBottom: '1px solid #e9ecef', background: firearmsRequired > 0 ? '#FEF9E7' : '#fff', gap: '12px' }}>
               <div style={{ flex: 1 }}>
-                <div style={{ fontWeight: 500, fontSize: '0.88rem' }}>🔥 Firearms</div>
+                <div style={{ fontWeight: 500, fontSize: '0.88rem' }}> Firearms</div>
                 <div style={{ fontSize: '0.75rem', color: '#6c757d', marginTop: '2px' }}>Number of firearms to be deployed</div>
                 {firearmsRequired > 0 && armedGuardsRequired === 0 && (
-                  <div style={{ fontSize: '0.72rem', color: '#dc3545', marginTop: '2px', fontWeight: 500 }}>⚠️ Set armed guards required above</div>
+                  <div style={{ fontSize: '0.72rem', color: '#dc3545', marginTop: '2px', fontWeight: 500 }}> Set armed guards required above</div>
                 )}
               </div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
@@ -473,7 +473,7 @@ export default function SiteFormModal({ clientId, site, onClose, onSuccess }: Pr
             {/* Batons */}
             <div style={{ display: 'flex', alignItems: 'center', padding: '10px 14px', background: batonRequired > 0 ? '#FEF9E7' : '#fff', gap: '12px' }}>
               <div style={{ flex: 1 }}>
-                <div style={{ fontWeight: 500, fontSize: '0.88rem' }}>🛡️ Batons / General Weapons</div>
+                <div style={{ fontWeight: 500, fontSize: '0.88rem' }}> Batons / General Weapons</div>
                 <div style={{ fontSize: '0.75rem', color: '#6c757d', marginTop: '2px' }}>Total non-firearm weapons</div>
               </div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
@@ -501,12 +501,12 @@ export default function SiteFormModal({ clientId, site, onClose, onSuccess }: Pr
           {/* Security summary */}
           {(armedGuardsRequired > 0 || firearmsRequired > 0 || batonRequired > 0) && (
             <div style={{ background: '#D0EDE9', borderRadius: '0.5rem', padding: '10px 14px', fontSize: '0.82rem', color: '#1B3A6B', marginBottom: '12px' }}>
-              <div className="fw-bold mb-1">🔒 Security Profile Summary</div>
+              <div className="fw-bold mb-1"> Security Profile Summary</div>
               <div className="d-flex flex-wrap gap-2">
-                {armedGuardsRequired > 0 && <Badge bg="warning" text="dark">🔫 {armedGuardsRequired} Armed Guard(s)</Badge>}
-                {firearmsRequired > 0 && <Badge bg="danger">🔥 {firearmsRequired} Firearm(s)</Badge>}
-                {batonRequired > 0 && <Badge bg="secondary">🛡️ {batonRequired} Baton(s)</Badge>}
-                {otherWeaponsNotes && <Badge bg="dark">📋 {otherWeaponsNotes}</Badge>}
+                {armedGuardsRequired > 0 && <Badge bg="warning" text="dark"> {armedGuardsRequired} Armed Guard(s)</Badge>}
+                {firearmsRequired > 0 && <Badge bg="danger"> {firearmsRequired} Firearm(s)</Badge>}
+                {batonRequired > 0 && <Badge bg="secondary"> {batonRequired} Baton(s)</Badge>}
+                {otherWeaponsNotes && <Badge bg="dark"> {otherWeaponsNotes}</Badge>}
               </div>
             </div>
           )}

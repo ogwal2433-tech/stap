@@ -17,18 +17,18 @@ const RED   = '#C0392B';
 
 /** Icons for the role list. Roles themselves come from the API. */
 const ROLE_ICON: Record<string, string> = {
-  DIRECTOR:              '👑',
-  ASSISTANT_MANAGER:     '🏅',
-  ADMINISTRATOR:         '⚙️',
-  OPERATIONS_SUPERVISOR: '📋',
-  FIELD_SUPERVISOR:      '🗺️',
-  ACCOUNTS_OFFICER:      '💰',
-  CONTROL_ROOM:          '📡',
-  TRAINER:               '🎯',
-  MARKETING:             '📈',
-  MARKETING_HEAD:        '📈',
-  SALES:                 '🤝',
-  HR:                    '🗂️',
+  DIRECTOR:              '',
+  ASSISTANT_MANAGER:     '',
+  ADMINISTRATOR:         '',
+  OPERATIONS_SUPERVISOR: '',
+  FIELD_SUPERVISOR:      '',
+  ACCOUNTS_OFFICER:      '',
+  CONTROL_ROOM:          '',
+  TRAINER:               '',
+  MARKETING:             '',
+  MARKETING_HEAD:        '',
+  SALES:                 '',
+  HR:                    '',
 };
 
 const pretty = (s: string) =>
@@ -124,7 +124,7 @@ function SavePresetModal({
     <Modal show={show} onHide={close} centered>
       <Form onSubmit={submit}>
         <Modal.Header closeButton={!saving}>
-          <Modal.Title style={{ fontSize: '1rem' }}>💾 Save as preset</Modal.Title>
+          <Modal.Title style={{ fontSize: '1rem' }}> Save as preset</Modal.Title>
         </Modal.Header>
         <Modal.Body>
           <p className="small text-muted">
@@ -671,7 +671,7 @@ export default function RolesPermissionsPage() {
   return (
     <div className="p-3">
       <div className="mb-3">
-        <h5 className="fw-bold mb-0" style={{ color: NAVY }}>🔐 Roles &amp; Permissions</h5>
+        <h5 className="fw-bold mb-0" style={{ color: NAVY }}> Roles &amp; Permissions</h5>
         <div className="text-muted small">
           What each role may do. Changes take effect on the role&apos;s next request.
         </div>
@@ -828,7 +828,7 @@ export default function RolesPermissionsPage() {
               </div>
               <div className="d-flex gap-2 flex-wrap">
                 <Button variant="outline-primary" size="sm" disabled={!selectedRole} onClick={() => setShowEdit(true)}>
-                  ✎ Edit role
+                   Edit role
                 </Button>
                 {selectedRole && !selectedRole.isSystem && (
                   <Button
@@ -842,7 +842,7 @@ export default function RolesPermissionsPage() {
                     }
                     onClick={() => deleteRole(selectedRole)}
                   >
-                    🗑 Delete role
+                     Delete role
                   </Button>
                 )}
                 <Button
@@ -852,7 +852,7 @@ export default function RolesPermissionsPage() {
                   onClick={() => setShowSave(true)}
                   title="Save this role's current permissions under a name"
                 >
-                  💾 Save as preset
+                   Save as preset
                 </Button>
                 {editable && (
                   <Button variant="outline-warning" size="sm" disabled={bulkBusy} onClick={() => void resetToDefaults()}>
@@ -880,7 +880,7 @@ export default function RolesPermissionsPage() {
                 padding: '10px 14px', marginBottom: 14, fontSize: '0.82rem',
               }}
             >
-              ⏸ <strong>{selectedLabel}</strong> is disabled. Its {plural(selectedRole.userCount, 'user')}{' '}
+               <strong>{selectedLabel}</strong> is disabled. Its {plural(selectedRole.userCount, 'user')}{' '}
               cannot sign in and it holds no permissions until it is enabled again. The grants below
               are kept, so enabling it restores exactly this.
             </div>
@@ -893,7 +893,7 @@ export default function RolesPermissionsPage() {
                 padding: '10px 14px', marginBottom: 14, fontSize: '0.82rem',
               }}
             >
-              🔒 <strong>{selectedLabel}</strong> holds every permission and cannot be changed.
+               <strong>{selectedLabel}</strong> holds every permission and cannot be changed.
               It is what keeps permission management reachable if another role is misconfigured.
             </div>
           )}

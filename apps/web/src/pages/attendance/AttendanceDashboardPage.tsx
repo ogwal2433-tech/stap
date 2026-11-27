@@ -86,7 +86,7 @@ export default function AttendanceDashboardPage() {
         <div>
           <h4 className="mb-0 fw-bold" style={{ color: '#1B3A6B' }}>Attendance Dashboard</h4>
           <small className="text-muted">
-            📅{' '}
+            {' '}
             {new Date().toLocaleDateString('en-GB', { weekday: 'long', day: '2-digit', month: 'long', year: 'numeric' })}
             {' · '}
             Auto-refreshes every 2 minutes
@@ -94,10 +94,10 @@ export default function AttendanceDashboardPage() {
         </div>
         <div className="d-flex gap-2">
           <Button variant="outline-secondary" size="sm" onClick={() => refetch()}>
-            🔄 Refresh
+             Refresh
           </Button>
           <Button variant="outline-primary" size="sm" onClick={() => navigate('/attendance')}>
-            📋 View Sheet
+             View Sheet
           </Button>
         </div>
       </div>
@@ -109,7 +109,7 @@ export default function AttendanceDashboardPage() {
           value={data?.totalDeployed ?? 0}
           subtext="active deployments"
           color="#1B3A6B"
-          icon="👮"
+          icon=""
           loading={isLoading}
         />
         <StatCard
@@ -117,7 +117,7 @@ export default function AttendanceDashboardPage() {
           value={(data?.presentCount ?? 0) + (data?.lateCount ?? 0)}
           subtext={`${data?.attendanceRate ?? 0}% attendance rate`}
           color="#1E8449"
-          icon="✅"
+          icon=""
           loading={isLoading}
         />
         <StatCard
@@ -125,7 +125,7 @@ export default function AttendanceDashboardPage() {
           value={data?.absentCount ?? 0}
           subtext="marked absent"
           color="#C0392B"
-          icon="❌"
+          icon=""
           pulse
           loading={isLoading}
         />
@@ -134,7 +134,7 @@ export default function AttendanceDashboardPage() {
           value={data?.awolCount ?? 0}
           subtext="without notice"
           color="#922B21"
-          icon="🚨"
+          icon=""
           pulse={(data?.awolCount ?? 0) > 0}
           loading={isLoading}
         />
@@ -143,7 +143,7 @@ export default function AttendanceDashboardPage() {
           value={data?.unmarkedCount ?? 0}
           subtext="not yet recorded"
           color="#E8701A"
-          icon="⏳"
+          icon=""
           pulse={(data?.unmarkedCount ?? 0) > 0}
           loading={isLoading}
         />
@@ -152,7 +152,7 @@ export default function AttendanceDashboardPage() {
           value={`${data?.weeklyAvgRate ?? 0}%`}
           subtext="7-day attendance rate"
           color="#0F7B6C"
-          icon="📊"
+          icon=""
           loading={isLoading}
         />
       </Row>
@@ -163,7 +163,7 @@ export default function AttendanceDashboardPage() {
         <Col lg={7}>
           <Card className="h-100 border-0 shadow-sm">
             <Card.Header className="bg-white border-bottom-0 pt-3 pb-0">
-              <div className="fw-bold" style={{ color: '#1B3A6B' }}>📈 Attendance Rate — Last 7 Days</div>
+              <div className="fw-bold" style={{ color: '#1B3A6B' }}> Attendance Rate — Last 7 Days</div>
               <small className="text-muted">Percentage of deployed guards marked present or late</small>
             </Card.Header>
             <Card.Body>
@@ -218,7 +218,7 @@ export default function AttendanceDashboardPage() {
         <Col lg={5}>
           <Card className="h-100 border-0 shadow-sm">
             <Card.Header className="bg-white border-bottom-0 pt-3 pb-0">
-              <div className="fw-bold" style={{ color: '#1B3A6B' }}>📊 Today's Breakdown</div>
+              <div className="fw-bold" style={{ color: '#1B3A6B' }}> Today's Breakdown</div>
               <small className="text-muted">Status distribution across all deployments</small>
             </Card.Header>
             <Card.Body>
@@ -253,7 +253,7 @@ export default function AttendanceDashboardPage() {
       <Card className="mb-4 border-0 shadow-sm">
         <Card.Header className="bg-white d-flex align-items-center justify-content-between pt-3 pb-2">
           <div>
-            <div className="fw-bold" style={{ color: '#1B3A6B' }}>⏳ Sites With Missing Attendance</div>
+            <div className="fw-bold" style={{ color: '#1B3A6B' }}> Sites With Missing Attendance</div>
             <small className="text-muted">Sites where not all guards have been marked yet today</small>
           </div>
           {(data?.sitesWithMissingAttendance.length ?? 0) > 0 && (
@@ -269,7 +269,7 @@ export default function AttendanceDashboardPage() {
             </div>
           ) : (data?.sitesWithMissingAttendance.length ?? 0) === 0 ? (
             <div className="p-4 text-center">
-              <div style={{ fontSize: '2rem' }}>✅</div>
+              <div style={{ fontSize: '2rem' }}></div>
               <div className="fw-bold text-success mt-1">All attendance marked for today</div>
               <small className="text-muted">Every deployed guard has been recorded.</small>
             </div>
@@ -341,7 +341,7 @@ export default function AttendanceDashboardPage() {
       {/* Row 4: Supervisor check-ins */}
       <Card className="border-0 shadow-sm">
         <Card.Header className="bg-white pt-3 pb-2">
-          <div className="fw-bold" style={{ color: '#1B3A6B' }}>👤 Supervisor Check-ins Today</div>
+          <div className="fw-bold" style={{ color: '#1B3A6B' }}> Supervisor Check-ins Today</div>
           <small className="text-muted">Field supervisors who have checked in at sites today</small>
         </Card.Header>
         <Card.Body className="p-0">
@@ -351,7 +351,7 @@ export default function AttendanceDashboardPage() {
             </div>
           ) : (data?.supervisorCheckins.length ?? 0) === 0 ? (
             <div className="p-4 text-center">
-              <div style={{ fontSize: '2rem' }}>👤</div>
+              <div style={{ fontSize: '2rem' }}></div>
               <div className="text-muted mt-1" style={{ fontSize: '0.9rem' }}>
                 No supervisor check-ins recorded today
               </div>
@@ -376,7 +376,7 @@ export default function AttendanceDashboardPage() {
                     )}
                   </div>
                   <div style={{ fontSize: '0.75rem', color: '#6c757d', whiteSpace: 'nowrap' }}>
-                    🕐{' '}
+                    {' '}
                     {new Date(checkin.checkinTime).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })}
                   </div>
                 </div>

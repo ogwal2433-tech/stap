@@ -88,18 +88,18 @@ async function collect(invoiceNumber?: string): Promise<Drift[]> {
 function report(drift: Drift[], total: number): void {
   console.log('');
   if (drift.length === 0) {
-    console.log(`✅ All ${total} invoice(s) agree with their payment records.`);
+    console.log(` All ${total} invoice(s) agree with their payment records.`);
     console.log('');
     return;
   }
-  console.log(`❌ ${drift.length} of ${total} invoice(s) disagree with their payments:`);
+  console.log(` ${drift.length} of ${total} invoice(s) disagree with their payments:`);
   console.log('');
   for (const d of drift) {
     console.log(`  ${d.invoiceNumber}  total ${d.totalAmount.toLocaleString()}`);
     console.log(`    stored: paid ${d.storedPaid.toLocaleString()}  outstanding ${d.storedOutstanding.toLocaleString()}  ${d.storedStatus}`);
     console.log(`    actual: paid ${d.actualPaid.toLocaleString()}  outstanding ${d.actualOutstanding.toLocaleString()}  ${d.actualStatus}`);
     if (d.overpaid > 0) {
-      console.log(`    ⚠️  overpaid by ${d.overpaid.toLocaleString()} — payments exceed the invoice total`);
+      console.log(`      overpaid by ${d.overpaid.toLocaleString()} — payments exceed the invoice total`);
     }
   }
   console.log('');
@@ -150,7 +150,7 @@ async function main(): Promise<void> {
         },
       },
     });
-    console.log(`  ✅ ${d.invoiceNumber} corrected`);
+    console.log(`   ${d.invoiceNumber} corrected`);
   }
   console.log('');
   console.log(`Repaired ${drift.length} invoice(s). Each correction is in the audit log as INVOICE_BALANCE_RECONCILED.`);
@@ -160,7 +160,7 @@ async function main(): Promise<void> {
 main()
   .then(async () => { await prisma.$disconnect(); process.exit(0); })
   .catch(async (err) => {
-    console.error('❌ Reconcile failed:', err);
+    console.error(' Reconcile failed:', err);
     await prisma.$disconnect().catch(() => {});
     process.exit(1);
   });

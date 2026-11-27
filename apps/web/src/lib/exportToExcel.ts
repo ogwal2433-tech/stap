@@ -111,7 +111,7 @@ export function exportAttendanceSheet(sheet: DailySheetResponse, date: string, c
   const totUnmark = allDeps.filter((d) => !d.attendance).length;
 
   addBanner(
-    `SUMMARY  —  ${allDeps.length} guards deployed  |  ✓ ${totPres} present  |  ✗ ${totAbs} absent  |  ⏳ ${totUnmark} unmarked`,
+    `SUMMARY  —  ${allDeps.length} guards deployed  |   ${totPres} present  |   ${totAbs} absent  |   ${totUnmark} unmarked`,
     14,
   );
   addBlank(10);
@@ -130,7 +130,7 @@ export function exportAttendanceSheet(sheet: DailySheetResponse, date: string, c
 
       // Site header (single merged row)
       addBanner(
-        `SITE: ${site.siteName}   |   Client: ${site.client.clientName}   |   📍 ${site.location}   |   Required: ${site.guardsRequired} guard(s)`,
+        `SITE: ${site.siteName}   |   Client: ${site.client.clientName}   |    ${site.location}   |   Required: ${site.guardsRequired} guard(s)`,
         16,
       );
 
@@ -157,7 +157,7 @@ export function exportAttendanceSheet(sheet: DailySheetResponse, date: string, c
       {
         const r    = rows.length;
         const row: CellValue[] = new Array(NUM_COLS).fill(null);
-        row[1] = `Total: ${deployments.length}  |  ✓ ${presentCount} present  |  ✗ ${absentCount} absent  |  ⏳ ${unmarkedCount} unmarked`;
+        row[1] = `Total: ${deployments.length}  |   ${presentCount} present  |   ${absentCount} absent  |   ${unmarkedCount} unmarked`;
         rows.push(row);
         merges.push({ s: { r, c: 1 }, e: { r, c: NUM_COLS - 1 } });
         rowHeights.push(13);

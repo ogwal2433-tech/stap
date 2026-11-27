@@ -408,7 +408,7 @@ export default function DeploymentSheetPage() {
                         aria-label={`Remove row ${idx + 1}`}
                         style={{ background: 'none', border: 'none', color: '#dc3545', cursor: 'pointer', fontSize: '1rem' }}
                       >
-                        ✕
+                        
                       </button>
                     </td>
                   </tr>

@@ -50,10 +50,10 @@ function renderPrimaryContact(c: ClientResponse) {
       {primary?.jobTitle && (
         <div style={{ fontSize: '0.7rem', color: '#6c757d' }}>{primary.jobTitle}</div>
       )}
-      {phone && <div style={{ fontSize: '0.7rem', color: '#1B3A6B' }}>📞 {phone}</div>}
+      {phone && <div style={{ fontSize: '0.7rem', color: '#1B3A6B' }}> {phone}</div>}
       {primary?.email && (
         <div style={{ fontSize: '0.7rem', color: '#6c757d', wordBreak: 'break-all' }}>
-          ✉️ {primary.email}
+           {primary.email}
         </div>
       )}
       {others > 0 && (
@@ -200,7 +200,7 @@ export default function ClientsListPage() {
               <InputGroup size="sm">
                 <InputGroup.Text><i className="bi bi-search" /></InputGroup.Text>
                 <Form.Control
-                  placeholder="Company name, contact, or S360C number…"
+                  placeholder="Company name, contact, or STAPC number…"
                   value={search}
                   onChange={(e) => { setSearch(e.target.value); setPage(1); }}
                 />

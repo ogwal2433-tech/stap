@@ -87,7 +87,7 @@ export default function ReplacementModal({ show, absentDeployment, onClose, onSu
         {/* Absent guard banner */}
         <div style={{ background: '#f8d7da', borderRadius: '0.5rem', padding: '12px 16px', marginBottom: 20, borderLeft: '4px solid #dc3545' }}>
           <div style={{ fontWeight: 700, color: '#842029', fontSize: '0.9rem', marginBottom: 4 }}>
-            🚨 Guard Absent — Replacement Needed
+             Guard Absent — Replacement Needed
           </div>
           <div style={{ fontSize: '0.85rem', color: '#4A5568' }}>
             <strong>{absentDeployment.guardName}</strong>
@@ -147,7 +147,7 @@ export default function ReplacementModal({ show, absentDeployment, onClose, onSu
           <div className="d-flex align-items-center justify-content-between mb-2">
             <div className="fw-bold">
               Select Replacement Guard
-              {selectedGuardId && <span className="text-success ms-2 small">✓ Selected</span>}
+              {selectedGuardId && <span className="text-success ms-2 small"> Selected</span>}
             </div>
             {availableGuards && (
               <div style={{ fontSize: '0.78rem', color: '#6c757d' }}>
@@ -213,11 +213,11 @@ export default function ReplacementModal({ show, absentDeployment, onClose, onSu
                             Deployed at {guard.deployedAt}
                           </Badge>
                         ) : (
-                          <Badge bg="success" style={{ fontSize: '0.68rem' }}>✓ Available</Badge>
+                          <Badge bg="success" style={{ fontSize: '0.68rem' }}> Available</Badge>
                         )}
                         {isSelected && (
                           <div style={{ color: '#0F7B6C', fontWeight: 700, fontSize: '0.78rem', marginTop: 2 }}>
-                            Selected ✓
+                            Selected 
                           </div>
                         )}
                       </div>
@@ -242,7 +242,7 @@ export default function ReplacementModal({ show, absentDeployment, onClose, onSu
         {/* Summary preview */}
         {selected && reason && (
           <div style={{ background: '#D0EDE9', borderRadius: '0.5rem', padding: '12px 16px', fontSize: '0.83rem' }}>
-            <div className="fw-bold mb-1" style={{ color: '#1B3A6B' }}>📋 Assignment Summary</div>
+            <div className="fw-bold mb-1" style={{ color: '#1B3A6B' }}> Assignment Summary</div>
             <div>Replacing: <strong>{absentDeployment.guardName}</strong></div>
             <div>Replacement: <strong>{selected.fullName}</strong>{selected.systemId && ` (${selected.systemId})`}</div>
             <div>Site: <strong>{absentDeployment.siteName}</strong></div>
@@ -250,7 +250,7 @@ export default function ReplacementModal({ show, absentDeployment, onClose, onSu
             {note && <div className="text-muted mt-1 fst-italic">Note: {note}</div>}
             {selected.alreadyDeployed && (
               <div className="mt-2" style={{ color: '#856404', fontWeight: 500 }}>
-                ⚠️ This guard is already deployed at {selected.deployedAt}. This will create a double deployment.
+                 This guard is already deployed at {selected.deployedAt}. This will create a double deployment.
               </div>
             )}
           </div>

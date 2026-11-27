@@ -828,7 +828,7 @@ const canViewAllowances = !!user && ALLOWANCE_ROLES.includes(user.role as UserRo
                   ['Spouse Telephone', (guard as any).spouseTelephone],
                   ['Phone', guard.phone],
                   ['Preferred Payment Contact', (guard as any).preferredPaymentContact],
-                  ['Guard ID Number (S360G)', guard.systemId],
+                  ['Guard ID Number (STAPG)', guard.systemId],
                   ['Identification', guard.idSummary === 'Not provided' ? null : guard.idSummary],
                   ...(guard.idType === 'RELATIVE_ID'
                     ? [['Relative on the ID', guard.relativeIdName],

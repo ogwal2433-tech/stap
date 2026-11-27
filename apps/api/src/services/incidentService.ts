@@ -109,7 +109,7 @@ class IncidentService {
       for (const recipient of recipients) {
         await QueueService.sendEmail({
           to: recipient.email,
-          subject: `⚠️ ${data.severity} Incident at ${site.siteName}`,
+          subject: ` ${data.severity} Incident at ${site.siteName}`,
           template: 'incident-alert',
           data: {
             incidentType: data.incidentType,

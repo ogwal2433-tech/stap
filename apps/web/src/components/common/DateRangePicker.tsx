@@ -107,7 +107,7 @@ export default function DateRangePicker({
           minHeight: '38px', boxShadow,
         }}
       >
-        <span style={{ fontSize: '1rem' }}>📅</span>
+        <span style={{ fontSize: '1rem' }}></span>
         <div style={{ flex: 1 }}>
           {startDate && endDate ? (
             <span style={{ fontSize: '0.88rem', color: '#1A1A1A', fontWeight: 500 }}>
@@ -157,8 +157,8 @@ export default function DateRangePicker({
             marginBottom: '12px', fontSize: '0.78rem', color: '#1B3A6B', fontWeight: 500,
           }}>
             {!startDate || (startDate && endDate)
-              ? '📅 Click a day to set the start date'
-              : '📅 Click a day to set the end date'}
+              ? ' Click a day to set the start date'
+              : ' Click a day to set the end date'}
           </div>
 
           {/* Month navigation */}

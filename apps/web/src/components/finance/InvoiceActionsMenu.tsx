@@ -72,18 +72,18 @@ export default function InvoiceActionsMenu({
           : '⋮ Actions'}
       </Dropdown.Toggle>
       <Dropdown.Menu popperConfig={{ strategy: 'fixed' }} className="py-1">
-        <Dropdown.Item eventKey="view" onClick={actions.onView}>👁 View invoice</Dropdown.Item>
+        <Dropdown.Item eventKey="view" onClick={actions.onView}> View invoice</Dropdown.Item>
         <Dropdown.Item eventKey="pdf" onClick={actions.onPdf} disabled={pdfBusy}>
           {pdfBusy
             ? <><Spinner size="sm" className="me-1" />Preparing PDF…</>
-            : '🖨️ Print / PDF'}
+            : ' Print / PDF'}
         </Dropdown.Item>
         {!locked && (
           <RoleGuard allowedRoles={CLONE_ROLES}>
             <Dropdown.Item eventKey="clone" onClick={actions.onClone} title="Create a fresh PENDING copy to edit">Clone + edit</Dropdown.Item>
           </RoleGuard>
         )}
-        <Dropdown.Item eventKey="history" onClick={actions.onHistory}>🧾 Payment history</Dropdown.Item>
+        <Dropdown.Item eventKey="history" onClick={actions.onHistory}> Payment history</Dropdown.Item>
 
         {canIssue && (
           <PermissionGuard permission="invoices.issue">
@@ -106,10 +106,10 @@ export default function InvoiceActionsMenu({
             <Dropdown.Divider />
             <RoleGuard allowedRoles={EDIT_ROLES}>
               {status !== 'VOID' && (
-                <Dropdown.Item eventKey="edit" onClick={actions.onEdit}>✏️ Update invoice</Dropdown.Item>
+                <Dropdown.Item eventKey="edit" onClick={actions.onEdit}> Update invoice</Dropdown.Item>
               )}
               {canFees && (
-                <Dropdown.Item eventKey="fees" onClick={actions.onAddFees}>➕ Add fees</Dropdown.Item>
+                <Dropdown.Item eventKey="fees" onClick={actions.onAddFees}> Add fees</Dropdown.Item>
               )}
               <Dropdown.Item
                 eventKey="send"
@@ -120,9 +120,9 @@ export default function InvoiceActionsMenu({
                 {sendBusy ? (
                   <><Spinner size="sm" className="me-1" />Sending…</>
                 ) : sentOn ? (
-                  <>✅ Sent {sentOn}</>
+                  <> Sent {sentOn}</>
                 ) : (
-                  '📧 Send by email'
+                  ' Send by email'
                 )}
               </Dropdown.Item>
             </RoleGuard>
@@ -133,8 +133,8 @@ export default function InvoiceActionsMenu({
           <>
             <Dropdown.Divider />
             <RoleGuard allowedRoles={EDIT_ROLES}>
-              <Dropdown.Item eventKey="pay" onClick={actions.onRecordPayment}>💵 Record payment</Dropdown.Item>
-              <Dropdown.Item eventKey="momo" onClick={actions.onMobileMoney}>💳 Mobile Money (MTN / Airtel)</Dropdown.Item>
+              <Dropdown.Item eventKey="pay" onClick={actions.onRecordPayment}> Record payment</Dropdown.Item>
+              <Dropdown.Item eventKey="momo" onClick={actions.onMobileMoney}> Mobile Money (MTN / Airtel)</Dropdown.Item>
             </RoleGuard>
           </>
         )}
@@ -144,7 +144,7 @@ export default function InvoiceActionsMenu({
             <Dropdown.Divider />
             <PermissionGuard permission="invoices.void">
               <Dropdown.Item eventKey="void" onClick={actions.onVoid} className="text-danger">
-                🗑 Void invoice
+                 Void invoice
               </Dropdown.Item>
             </PermissionGuard>
           </>

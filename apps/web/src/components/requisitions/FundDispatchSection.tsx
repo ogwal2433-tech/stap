@@ -61,7 +61,7 @@ export default function FundDispatchSection({ requisition, userRole }: Props) {
     <div className="mt-2">
       <div className="d-flex align-items-center justify-content-between mb-3">
         <div>
-          <div className="fw-bold" style={{ color: NAVY }}>💵 Fund Dispatch</div>
+          <div className="fw-bold" style={{ color: NAVY }}> Fund Dispatch</div>
           <div className="text-muted" style={{ fontSize: '0.78rem' }}>
             Track how approved funds were sent
           </div>

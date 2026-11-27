@@ -47,7 +47,7 @@ function byDisplayOrder(a: RoleRow, b: RoleRow): number {
 /** Best effort: the change has already happened by the time this runs. */
 const audit = (data: Parameters<typeof QueueService.logAudit>[0]) =>
   QueueService.logAudit(data).catch((err) =>
-    console.error('⚠️  Failed to queue audit entry for', data.action, err),
+    console.error('  Failed to queue audit entry for', data.action, err),
   );
 
 export const roleService = {

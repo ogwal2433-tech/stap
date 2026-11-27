@@ -15,8 +15,18 @@ function parseDMY(value: string): string | null {
   const str = String(value ?? '').trim();
   const parts = str.split('/');
   if (parts.length !== 3) return null;
-  const [dd, mm, yyyy] = parts;
-  if (!dd || !mm || !yyyy || yyyy.length !== 4) return null;
+  const [dd, mm, rawYear] = parts;
+  if (!dd || !mm || !rawYear) return null;
+  let yyyy = rawYear.trim();
+  if (yyyy.length === 1) yyyy = '200' + yyyy;
+  else if (yyyy.length === 2) {
+    const n = parseInt(yyyy, 10);
+    yyyy = (n <= 26 ? '20' : '19') + yyyy;
+  } else if (yyyy.length === 3) {
+    yyyy = '1' + yyyy;
+  } else if (yyyy.length !== 4) {
+    return null;
+  }
   const iso = `${yyyy}-${mm.padStart(2, '0')}-${dd.padStart(2, '0')}T00:00:00.000Z`;
   if (isNaN(Date.parse(iso))) return null;
   return iso;
@@ -252,10 +262,12 @@ class BulkImportService {
     const nids = dataRows
       .map((r) => String(r.nationalId ?? '').trim())
       .filter(Boolean);
-    const existing = await prisma.guard.findMany({
-      where: { nationalId: { in: nids } },
-      select: { nationalId: true },
-    });
+    const existing = nids.length > 0
+      ? await prisma.guard.findMany({
+          where: { nationalId: { in: nids } },
+          select: { nationalId: true },
+        })
+      : [];
     const existingNids = new Set(existing.map((g) => g.nationalId));
 
     // Reserve one system ID per row up front — some may go unused if a row
@@ -277,7 +289,7 @@ class BulkImportService {
 
       const nid = String(raw.nationalId ?? '').trim();
 
-      if (existingNids.has(nid)) {
+      if (nid && existingNids.has(nid)) {
         results.push({
           rowNumber,
           status:  'SKIPPED',
@@ -296,11 +308,15 @@ class BulkImportService {
       }
 
       // Date parsing
-      const dobIso = parseDMY(String(raw.dateOfBirth ?? ''));
-      if (!dobIso) errors.push('dateOfBirth: Invalid date (use DD/MM/YYYY)');
+      const dobRaw = String(raw.dateOfBirth ?? '').trim();
+      let dobIso = dobRaw ? parseDMY(dobRaw) : null;
+      if (dobRaw && !dobIso) errors.push('dateOfBirth: Invalid date (use DD/MM/YYYY)');
+      if (!dobIso) dobIso = '2000-01-01T00:00:00.000Z';
 
-      const contractStartIso = parseDMY(String(raw.contractStart ?? ''));
-      if (!contractStartIso) errors.push('contractStart: Invalid date (use DD/MM/YYYY)');
+      const contractStartRaw = String(raw.contractStart ?? '').trim();
+      let contractStartIso = contractStartRaw ? parseDMY(contractStartRaw) : null;
+      if (contractStartRaw && !contractStartIso) errors.push('contractStart: Invalid date (use DD/MM/YYYY)');
+      if (!contractStartIso) contractStartIso = new Date().toISOString();
 
       const contractEndRaw = String(raw.contractEnd ?? '').trim();
       let contractEndIso: string | null = null;
@@ -330,14 +346,14 @@ class BulkImportService {
         firstName:      row.firstName,
         lastName:       row.lastName,
         otherNames:     row.otherNames ?? null,
-        nationalId:     row.nationalId,
-        phone:          row.phone,
+        nationalId:     row.nationalId || null,
+        phone:          row.phone || null,
         dateOfBirth:    new Date(dobIso!),
-        nextOfKinName:  row.nextOfKinName,
-        nextOfKinPhone: row.nextOfKinPhone,
+        nextOfKinName:  row.nextOfKinName || 'N/A',
+        nextOfKinPhone: row.nextOfKinPhone || null,
         bankName:       row.bankName ?? null,
         accountNumber:  row.accountNumber ?? null,
-        salaryRate:     row.salaryRate,
+        salaryRate:     row.salaryRate ?? 0,
         contractStart:  new Date(contractStartIso!),
         contractEnd:    contractEndIso ? new Date(contractEndIso) : null,
         psoCertNumber:  row.psoCertNumber ?? null,

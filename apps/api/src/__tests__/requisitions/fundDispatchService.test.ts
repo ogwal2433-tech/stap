@@ -143,7 +143,7 @@ describe('fundDispatchService.recordDispatch', () => {
     const notice = (notificationService.send as any).mock.calls[0][0];
     expect(notice.userId).toBe('user-9');
     expect(notice.message).toContain('UGX 250,000');
-    expect(notice.message).toContain('💳 E-Transact');
+    expect(notice.message).toContain(' E-Transact');
     expect(notice.message).toContain('ETX-2026-001234');
 
     const audit = (QueueService.logAudit as any).mock.calls[0][0];

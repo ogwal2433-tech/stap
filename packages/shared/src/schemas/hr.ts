@@ -204,16 +204,16 @@ export const TEMPLATE_TYPES_BY_LETTER_TYPE: Record<string, readonly string[]> = 
 };
 
 export const DISCIPLINARY_LETTER_LABELS = {
-  WARNING:     '⚠️ Warning Letter',
-  SUSPENSION:  '🔴 Suspension Letter',
-  TERMINATION: '❌ Termination Letter',
+  WARNING:     ' Warning Letter',
+  SUSPENSION:  ' Suspension Letter',
+  TERMINATION: ' Termination Letter',
 } as const;
 
 export const HR_LETTER_LABELS = {
-  COMMENDATION:          '🌟 Commendation Letter',
-  REINSTATEMENT:         '✅ Reinstatement Letter',
-  GENERAL:               '📄 General Letter',
-  COMMITMENT_AGREEMENT:  '📋 Commitment Agreement',
+  COMMENDATION:          ' Commendation Letter',
+  REINSTATEMENT:         ' Reinstatement Letter',
+  GENERAL:               ' General Letter',
+  COMMITMENT_AGREEMENT:  ' Commitment Agreement',
 } as const;
 
 export const LETTER_APPROVAL_STATUS = {

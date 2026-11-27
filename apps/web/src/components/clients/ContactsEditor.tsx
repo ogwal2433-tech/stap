@@ -93,7 +93,7 @@ export default function ContactsEditor({ contacts, onChange, disabled, showError
                   cursor: 'pointer', fontSize: '1.05rem', lineHeight: 1,
                 }}
               >
-                ✕
+                
               </button>
             )}
             <ContactFields

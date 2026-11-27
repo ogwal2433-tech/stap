@@ -138,7 +138,7 @@ export default function ClientImportModal({
           aria-label="Excel file" style={{ display: 'none' }}
           onChange={(e) => { const f = e.target.files?.[0]; if (f) takeFile(f); }}
         />
-        <div style={{ fontSize: '2.6rem', marginBottom: 10 }}>📊</div>
+        <div style={{ fontSize: '2.6rem', marginBottom: 10 }}></div>
         <div style={{ fontWeight: 700, fontSize: '0.95rem', marginBottom: 4, color: file ? NAVY : '#4A5568' }}>
           {file ? file.name : 'Drop your Excel file here, or click to browse'}
         </div>
@@ -253,7 +253,7 @@ export default function ClientImportModal({
                       style={{ accentColor: NAVY, cursor: 'pointer' }}
                     />
                   ) : (
-                    <span style={{ color: RED, fontSize: '1rem' }} title="Cannot be imported">✕</span>
+                    <span style={{ color: RED, fontSize: '1rem' }} title="Cannot be imported"></span>
                   )}
                 </td>
                 <td style={{ padding: '6px 10px', color: '#6c757d' }}>{row.rowNumber}</td>
@@ -288,7 +288,7 @@ export default function ClientImportModal({
   const resultStep = result && (
     <div style={{ padding: '10px 0' }}>
       <div style={{ textAlign: 'center' }}>
-        <div style={{ fontSize: '3rem', marginBottom: 8 }}>{result.imported > 0 ? '✅' : '⚠️'}</div>
+        <div style={{ fontSize: '3rem', marginBottom: 8 }}>{result.imported > 0 ? '' : ''}</div>
         <div style={{ fontSize: '1.05rem', fontWeight: 700 }}>Import complete</div>
       </div>
 
@@ -334,7 +334,7 @@ export default function ClientImportModal({
     <Modal show={show} onHide={close} size="xl" backdrop={busy ? 'static' : true}>
       <Modal.Header closeButton={!busy} style={{ background: NAVY, color: 'white' }}>
         <Modal.Title style={{ fontSize: '1rem' }}>
-          📊 Import clients from Excel
+           Import clients from Excel
           <span style={{ fontSize: '0.75rem', color: 'rgba(255,255,255,0.7)', marginLeft: 12 }}>
             {step === 'upload' ? 'Step 1 of 3 — choose a file'
               : step === 'preview' ? 'Step 2 of 3 — review and select'

@@ -56,7 +56,7 @@ export default function TemporaryPasswordField({
           title="Generate a different password"
           onClick={() => onChange(generatePassword())}
         >
-          🔄
+          
         </Button>
         <Button
           variant="outline-secondary"
@@ -65,7 +65,7 @@ export default function TemporaryPasswordField({
           title="Copy to clipboard"
           onClick={copy}
         >
-          📋
+          
         </Button>
       </div>
       {hint && <Form.Text className="text-muted">{hint}</Form.Text>}

@@ -28,10 +28,10 @@ export type CreateServiceRequestInput = z.infer<typeof CreateServiceRequestSchem
 
 /** The four states a request moves through, in the order staff work them. */
 export const SR_STATUSES = [
-  { value: 'PENDING',     label: '⏳ Pending',     colour: 'warning' },
-  { value: 'IN_PROGRESS', label: '🔄 In Progress', colour: 'primary' },
-  { value: 'COMPLETED',   label: '✅ Completed',   colour: 'success' },
-  { value: 'REJECTED',    label: '❌ Rejected',    colour: 'danger'  },
+  { value: 'PENDING',     label: ' Pending',     colour: 'warning' },
+  { value: 'IN_PROGRESS', label: ' In Progress', colour: 'primary' },
+  { value: 'COMPLETED',   label: ' Completed',   colour: 'success' },
+  { value: 'REJECTED',    label: ' Rejected',    colour: 'danger'  },
 ] as const;
 
 export const SR_STATUS_VALUES = ['PENDING', 'IN_PROGRESS', 'COMPLETED', 'REJECTED'] as const;

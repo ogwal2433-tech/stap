@@ -146,7 +146,7 @@ export default function PromoteGuardModal({
                 </div>
               ) : increment < 0 ? (
                 <div style={{ background: '#fdecea', borderRadius: '0.375rem', padding: '6px 10px', fontSize: '0.82rem', color: '#c0392b', fontWeight: 600, marginBottom: '12px' }}>
-                  ⚠️ This is {ugx(Math.abs(increment))} / month <strong>lower</strong> than the current
+                   This is {ugx(Math.abs(increment))} / month <strong>lower</strong> than the current
                   salary. Confirm this is intended.
                 </div>
               ) : (

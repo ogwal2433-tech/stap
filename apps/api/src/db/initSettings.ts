@@ -48,16 +48,16 @@ const DEFAULT_SETTINGS: Array<{
 
   // ── BILLING ──────────────────────────────────────────────────────────
   { key: 'default_billing_terms', value: '30',       label: 'Default Billing Terms (days)', group: 'BILLING', dataType: 'number' },
-  { key: 'invoice_prefix',        value: 'S360/INV', label: 'Invoice Prefix',               group: 'BILLING' },
+  { key: 'invoice_prefix',        value: 'STAP/INV', label: 'Invoice Prefix',               group: 'BILLING' },
   { key: 'tax_rate',              value: '0',        label: 'Tax Rate (%)',                  group: 'BILLING', dataType: 'number' },
   { key: 'yo_payment_enabled',    value: 'false',    label: 'Yo! Payments Enabled',          group: 'BILLING', dataType: 'boolean' },
 
   // ── ID FORMATS ───────────────────────────────────────────────────────
   // Prefixes for generated system IDs. Changing one affects records created
   // afterwards; nothing already issued is renamed.
-  { key: 'guard_id_prefix',    value: 'S360G', label: 'Guard ID Prefix',           group: 'ID_FORMAT' },
-  { key: 'client_id_prefix',   value: 'S360C', label: 'Client ID Prefix',          group: 'ID_FORMAT' },
-  { key: 'staff_id_prefix',    value: 'S360S', label: 'Staff ID Prefix',           group: 'ID_FORMAT' },
+  { key: 'guard_id_prefix',    value: 'STAPG', label: 'Guard ID Prefix',           group: 'ID_FORMAT' },
+  { key: 'client_id_prefix',   value: 'STAPC', label: 'Client ID Prefix',          group: 'ID_FORMAT' },
+  { key: 'staff_id_prefix',    value: 'STAPS', label: 'Staff ID Prefix',           group: 'ID_FORMAT' },
   { key: 'gun_id_prefix',      value: 'GUN',  label: 'Gun ID Prefix',             group: 'ID_FORMAT' },
   { key: 'shift_report_prefix',value: 'SHR',  label: 'Shift Report ID Prefix',    group: 'ID_FORMAT' },
   { key: 'id_padding',         value: '3',    label: 'ID Number Padding (digits)', group: 'ID_FORMAT', dataType: 'number' },
@@ -80,7 +80,7 @@ const DEFAULT_SHIFT_TYPES = [
 ];
 
 async function initSettings() {
-  console.log('⚙️  Initialising default system settings…');
+  console.log('  Initialising default system settings…');
   let inserted = 0;
 
   // Check which keys already exist so we can report inserts vs skips.
@@ -102,10 +102,10 @@ async function initSettings() {
     if (!existingKeys.has(s.key)) inserted++;
   }
 
-  console.log(`✅ Settings initialised — ${inserted} new row(s) inserted, ${DEFAULT_SETTINGS.length - inserted} already existed.`);
+  console.log(` Settings initialised — ${inserted} new row(s) inserted, ${DEFAULT_SETTINGS.length - inserted} already existed.`);
 
   // ── Seed default shift types ──────────────────────────────────────────────
-  console.log('⚙️  Seeding default shift types…');
+  console.log('  Seeding default shift types…');
   let shiftInserted = 0;
   const existingShifts = await prisma.shiftTypeConfig.findMany({ select: { code: true } });
   const existingCodes = new Set(existingShifts.map((s) => s.code));
@@ -119,9 +119,9 @@ async function initSettings() {
     if (!existingCodes.has(shift.code)) shiftInserted++;
   }
 
-  console.log(`✅ Shift types seeded — ${shiftInserted} new, ${DEFAULT_SHIFT_TYPES.length - shiftInserted} already existed.`);
+  console.log(` Shift types seeded — ${shiftInserted} new, ${DEFAULT_SHIFT_TYPES.length - shiftInserted} already existed.`);
 }
 
 initSettings()
-  .catch((err) => { console.error('❌ initSettings failed:', err); process.exit(1); })
+  .catch((err) => { console.error(' initSettings failed:', err); process.exit(1); })
   .finally(() => prisma.$disconnect());

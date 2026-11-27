@@ -6,6 +6,9 @@ import {
 } from '@security360/shared';
 import TemporaryPasswordField from '../common/TemporaryPasswordField';
 import { useRoles } from '../../hooks/useRoles';
+import { rolesApi } from '../../lib/roles.api';
+import { useQueryClient } from '@tanstack/react-query';
+import { useHasPermission } from '../../context/AuthContext';
 import { useStaffPositions } from '../../hooks/useSettings';
 import { useCreateStaff } from '../../hooks/useStaff';
 import { useToast } from '../../context/ToastContext';
@@ -35,6 +38,11 @@ const emptyForm = () => ({
 export default function CreateStaffModal({ show, onClose, onSuccess }: CreateStaffModalProps) {
   const [form, setForm]   = useState(emptyForm);
   const [error, setError] = useState<string | null>(null);
+  const [showCreateRole, setShowCreateRole] = useState(false);
+  const [newRoleLabel, setNewRoleLabel] = useState('');
+  const [creatingRole, setCreatingRole] = useState(false);
+  const queryClient = useQueryClient();
+  const canManageRoles = useHasPermission('roles.manage');
   const create            = useCreateStaff();
   const { showToast }     = useToast();
 
@@ -49,6 +57,24 @@ export default function CreateStaffModal({ show, onClose, onSuccess }: CreateSta
   const { data: positions = [], isLoading: loadingPositions } = useStaffPositions(true);
   const positionDepartments = [...new Set(positions.map(p => p.department))];
   const roleConfig = form.role ? (assignableRoles.find(r => r.name === form.role) ?? null) : null;
+
+  const handleCreateRole = async () => {
+    const label = newRoleLabel.trim();
+    if (label.length < 2) return setError('Give the role a name of at least 2 characters.');
+    setCreatingRole(true);
+    setError(null);
+    try {
+      const created = await rolesApi.create({ label });
+      await queryClient.invalidateQueries({ queryKey: ['roles'] });
+      set('role', created.name as any);
+      setShowCreateRole(false);
+      setNewRoleLabel('');
+    } catch (err: any) {
+      setError(err?.response?.data?.message ?? 'Failed to create the role.');
+    } finally {
+      setCreatingRole(false);
+    }
+  };
 
   const handleClose = () => {
     setForm(emptyForm());
@@ -98,7 +124,7 @@ export default function CreateStaffModal({ show, onClose, onSuccess }: CreateSta
       <Form onSubmit={handleSubmit}>
         <Modal.Header closeButton>
           <Modal.Title style={{ fontSize: '1.05rem', fontWeight: 700, color: '#1B3A6B' }}>
-            👥 Invite Team Member
+             Invite Team Member
           </Modal.Title>
         </Modal.Header>
 
@@ -114,7 +140,7 @@ export default function CreateStaffModal({ show, onClose, onSuccess }: CreateSta
               borderLeft:   '3px solid #1B3A6B',
             }}
           >
-            ℹ️ This creates an employee profile and a system login in one step. The new
+            ℹ This creates an employee profile and a system login in one step. The new
             team member will receive their login credentials by email.
           </div>
 
@@ -193,10 +219,36 @@ export default function CreateStaffModal({ show, onClose, onSuccess }: CreateSta
                   color:        '#1B3A6B',
                 }}
               >
-                ℹ️ {roleConfig.description}
+                ℹ {roleConfig.description}
               </div>
             )}
           </Form.Group>
+
+          {canManageRoles && (
+            <div style={{ marginTop: '-4px', marginBottom: '12px' }}>
+              {!showCreateRole ? (
+                <Button variant="link" size="sm" className="p-0" style={{ fontSize: '0.78rem' }} onClick={() => setShowCreateRole(true)}>
+                  + Create new role
+                </Button>
+              ) : (
+                <div style={{ display: 'flex', gap: '6px', alignItems: 'center' }}>
+                  <Form.Control
+                    size="sm"
+                    value={newRoleLabel}
+                    onChange={e => setNewRoleLabel(e.target.value)}
+                    placeholder="New role name (e.g. Receptionist)"
+                    autoFocus
+                  />
+                  <Button size="sm" variant="primary" onClick={handleCreateRole} disabled={creatingRole}>
+                    {creatingRole ? 'Creating...' : 'Create'}
+                  </Button>
+                  <Button size="sm" variant="outline-secondary" onClick={() => { setShowCreateRole(false); setNewRoleLabel(''); }}>
+                    Cancel
+                  </Button>
+                </div>
+              )}
+            </div>
+          )}
 
           <Row>
             <Col md={4}>

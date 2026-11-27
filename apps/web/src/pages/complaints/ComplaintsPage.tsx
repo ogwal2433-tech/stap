@@ -91,7 +91,7 @@ export default function ComplaintsPage() {
         {tab === 'INBOUND' ? (
           <Button variant="danger" size="sm" onClick={() => setShowCreate(true)}>+ Log Complaint</Button>
         ) : (
-          <Button variant="primary" size="sm" onClick={() => setShowNotice(true)}>📤 Send Notice to Client</Button>
+          <Button variant="primary" size="sm" onClick={() => setShowNotice(true)}> Send Notice to Client</Button>
         )}
       </div>
 
@@ -102,7 +102,7 @@ export default function ComplaintsPage() {
             onClick={() => setTab('INBOUND')}
             style={{ cursor: 'pointer' }}
           >
-            📥 From Clients
+             From Clients
             {openCount > 0 && (
               <Badge bg="danger" className="ms-2" style={{ fontSize: '0.65rem' }}>{openCount}</Badge>
             )}
@@ -114,7 +114,7 @@ export default function ComplaintsPage() {
             onClick={() => setTab('OUTBOUND')}
             style={{ cursor: 'pointer' }}
           >
-            📤 Sent to Clients
+             Sent to Clients
             {awaitingAckCnt > 0 && (
               <Badge bg="warning" text="dark" className="ms-2" style={{ fontSize: '0.65rem' }}>
                 {awaitingAckCnt}
@@ -210,7 +210,7 @@ export default function ComplaintsPage() {
               Send a client a formal notice — an overdue invoice, a site access problem, a contract matter.
             </div>
             <Button variant="primary" size="sm" onClick={() => setShowNotice(true)}>
-              📤 Send Notice to Client
+               Send Notice to Client
             </Button>
           </div>
         ) : (
@@ -238,7 +238,7 @@ export default function ComplaintsPage() {
 
                     {c.acknowledgedAt && (
                       <div style={{ color: '#0F7B6C', fontSize: '0.78rem', marginTop: '6px' }}>
-                        👀 Acknowledged {fmtDate(c.acknowledgedAt)}
+                         Acknowledged {fmtDate(c.acknowledgedAt)}
                         {c.acknowledgedBy && <> by {c.acknowledgedBy.name}</>}
                         {c.clientResponse && (
                           <span className="text-muted fst-italic ms-1">
@@ -267,7 +267,7 @@ export default function ComplaintsPage() {
                         disabled={resolveNotice.isPending}
                         onClick={() => resolveNotice.mutate(c.id)}
                       >
-                        ✅ Resolve
+                         Resolve
                       </Button>
                     )}
                   </div>

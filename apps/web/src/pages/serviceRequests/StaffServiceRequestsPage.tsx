@@ -18,10 +18,10 @@ const TH: React.CSSProperties = {
 };
 
 const SUMMARY_CARDS = [
-  { key: 'pending'    as const, label: 'Pending',     filter: 'PENDING',     colour: '#E8701A', icon: '⏳' },
-  { key: 'inProgress' as const, label: 'In Progress', filter: 'IN_PROGRESS', colour: '#1B3A6B', icon: '🔄' },
-  { key: 'completed'  as const, label: 'Completed',   filter: 'COMPLETED',   colour: '#1E8449', icon: '✅' },
-  { key: 'rejected'   as const, label: 'Rejected',    filter: 'REJECTED',    colour: '#C0392B', icon: '❌' },
+  { key: 'pending'    as const, label: 'Pending',     filter: 'PENDING',     colour: '#E8701A', icon: '' },
+  { key: 'inProgress' as const, label: 'In Progress', filter: 'IN_PROGRESS', colour: '#1B3A6B', icon: '' },
+  { key: 'completed'  as const, label: 'Completed',   filter: 'COMPLETED',   colour: '#1E8449', icon: '' },
+  { key: 'rejected'   as const, label: 'Rejected',    filter: 'REJECTED',    colour: '#C0392B', icon: '' },
 ];
 
 /**
@@ -70,7 +70,7 @@ export default function StaffServiceRequestsPage() {
     <Container fluid className="py-4">
       <div className="d-flex align-items-center justify-content-between mb-3 flex-wrap gap-2">
         <div>
-          <h5 className="fw-bold mb-0" style={{ color: '#1B3A6B' }}>📋 Service Requests</h5>
+          <h5 className="fw-bold mb-0" style={{ color: '#1B3A6B' }}> Service Requests</h5>
           <div className="text-muted small">What clients have asked us to do</div>
         </div>
         {!!summary?.pending && (
@@ -154,7 +154,7 @@ export default function StaffServiceRequestsPage() {
           border: '2px dashed #ced4da', borderRadius: '0.5rem',
           padding: '40px', textAlign: 'center', color: '#6c757d',
         }}>
-          <div style={{ fontSize: '2rem', marginBottom: 8 }}>📋</div>
+          <div style={{ fontSize: '2rem', marginBottom: 8 }}></div>
           <div className="fw-bold mb-1">No service requests found</div>
           <div style={{ fontSize: '0.82rem' }}>
             {filtered

@@ -179,7 +179,7 @@ export default function HRLetterModal({ guardId, guardName, show, onClose, onSuc
       {succeeded ? (
         <Modal.Body>
           <div className="text-center py-4">
-            <div style={{ fontSize: '3rem' }}>✉️</div>
+            <div style={{ fontSize: '3rem' }}></div>
             <div className="fw-bold mt-2" style={{ color: '#1B3A6B' }}>Letter Draft Created</div>
             <div className="text-muted small mt-1">
               HR has been notified and will review this letter for approval.
@@ -252,7 +252,7 @@ export default function HRLetterModal({ guardId, guardName, show, onClose, onSuc
                   <Form.Control type="date" value={startDate} onChange={(e) => setStartDate(e.target.value)} />
                 </Form.Group>
                 <Alert variant="secondary" className="small py-2 mb-3">
-                  📄 The agreement body will be auto-generated from the fields above.
+                   The agreement body will be auto-generated from the fields above.
                 </Alert>
               </>
             ) : (
@@ -267,7 +267,7 @@ export default function HRLetterModal({ guardId, guardName, show, onClose, onSuc
                       disabled={previewTemplate.isPending}
                       onChange={(e) => handleLoadTemplate(e.target.value)}
                     >
-                      <option value="">📄 Load from template…</option>
+                      <option value=""> Load from template…</option>
                       {eligibleTemplates.map((t) => (
                         <option key={t.letterType} value={t.letterType}>{t.name}</option>
                       ))}
@@ -285,7 +285,7 @@ export default function HRLetterModal({ guardId, guardName, show, onClose, onSuc
             )}
 
             <Alert variant="info" className="mb-0 small py-2">
-              📋 This letter will be saved as <strong>Pending HR Approval</strong>. It will appear on the guard's
+               This letter will be saved as <strong>Pending HR Approval</strong>. It will appear on the guard's
               Letters tab once approved.
             </Alert>
           </Modal.Body>

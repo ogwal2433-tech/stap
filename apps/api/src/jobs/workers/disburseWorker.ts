@@ -5,7 +5,7 @@ import type { DisburseJobData } from '../QueueService';
 export const disburseWorker = new Worker<DisburseJobData>(
   'disburse',
   async (job) => {
-    console.log(`🏦 Disburse job received: ${job.id} — run ${job.data.payrollRunId}`);
+    console.log(` Disburse job received: ${job.id} — run ${job.data.payrollRunId}`);
     // Full implementation in Sprint 3 (payroll story)
   },
   { connection: redisConnection },

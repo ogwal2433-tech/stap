@@ -47,7 +47,7 @@ async function audit(data: Parameters<typeof QueueService.logAudit>[0]): Promise
   try {
     await QueueService.logAudit(data);
   } catch (err) {
-    console.error('⚠️  Failed to queue audit entry for', data.action, err);
+    console.error('  Failed to queue audit entry for', data.action, err);
   }
 }
 
@@ -81,7 +81,7 @@ async function sendCredentials(opts: {
       },
     });
   } catch (err) {
-    console.error('⚠️  Failed to queue credentials email for', opts.to, err);
+    console.error('  Failed to queue credentials email for', opts.to, err);
   }
 }
 

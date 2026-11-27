@@ -98,7 +98,7 @@ export default function ComplaintCard({ complaint, onViewMore }: ComplaintCardPr
       {/* Assigned indicator */}
       {complaint.assignedTo && (
         <div style={{ fontSize: '0.72rem', color: '#6c757d', marginTop: '4px' }}>
-          👤 Assigned to <strong>{complaint.assignedTo.name}</strong>
+           Assigned to <strong>{complaint.assignedTo.name}</strong>
         </div>
       )}
 
@@ -113,7 +113,7 @@ export default function ComplaintCard({ complaint, onViewMore }: ComplaintCardPr
             color:      '#1E8449',
           }}
         >
-          ✅ Resolution:{' '}
+           Resolution:{' '}
           <span style={{ color: '#4A5568', fontStyle: 'italic' }}>
             {complaint.resolution.length > 80
               ? `${complaint.resolution.substring(0, 80)}…`

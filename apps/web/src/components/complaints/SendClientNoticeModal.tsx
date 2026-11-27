@@ -13,9 +13,9 @@ interface Props {
 }
 
 const PRIORITIES = [
-  { value: 'LOW',    label: '🟢 Low',    variant: 'outline-success' },
-  { value: 'MEDIUM', label: '🟡 Medium', variant: 'outline-warning' },
-  { value: 'HIGH',   label: '🔴 High',   variant: 'outline-danger'  },
+  { value: 'LOW',    label: ' Low',    variant: 'outline-success' },
+  { value: 'MEDIUM', label: ' Medium', variant: 'outline-warning' },
+  { value: 'HIGH',   label: ' High',   variant: 'outline-danger'  },
 ] as const;
 
 const CATEGORIES = [
@@ -81,7 +81,7 @@ export default function SendClientNoticeModal({ show, onClose, onSuccess }: Prop
   return (
     <Modal show={show} onHide={handleClose} size="lg">
       <Modal.Header closeButton>
-        <Modal.Title style={{ fontSize: '1.05rem' }}>📤 Send Notice to Client</Modal.Title>
+        <Modal.Title style={{ fontSize: '1.05rem' }}> Send Notice to Client</Modal.Title>
       </Modal.Header>
 
       <Modal.Body>
@@ -187,7 +187,7 @@ export default function SendClientNoticeModal({ show, onClose, onSuccess }: Prop
         <Button size="sm" variant="primary" disabled={!canSubmit} onClick={() => send.mutate()}>
           {send.isPending
             ? <><Spinner as="span" size="sm" animation="border" className="me-1" />Sending…</>
-            : '📤 Send Notice'}
+            : ' Send Notice'}
         </Button>
       </Modal.Footer>
     </Modal>

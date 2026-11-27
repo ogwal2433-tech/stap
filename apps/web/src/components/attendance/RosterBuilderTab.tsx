@@ -316,7 +316,7 @@ export default function RosterBuilderTab() {
       {/* ── Header + progress ────────────────────────────────────────────── */}
       <div className="d-flex align-items-center justify-content-between mb-3 flex-wrap gap-2">
         <div>
-          <div className="fw-bold" style={{ color: '#1B3A6B' }}>📋 Roster Builder</div>
+          <div className="fw-bold" style={{ color: '#1B3A6B' }}> Roster Builder</div>
           <div className="text-muted" style={{ fontSize: '0.8rem' }}>
             Assign guards to one site at a time
           </div>
@@ -346,7 +346,7 @@ export default function RosterBuilderTab() {
             display: 'flex', alignItems: 'center', justifyContent: 'center',
             fontSize: '0.8rem', fontWeight: 700, flexShrink: 0,
           }}>
-            {selectedZoneId ? '✓' : '1'}
+            {selectedZoneId ? '' : '1'}
           </span>
           <span className="fw-bold" style={{ fontSize: '0.92rem' }}>Select Zone</span>
           {selectedZone && (
@@ -360,7 +360,7 @@ export default function RosterBuilderTab() {
           <div className="text-muted small"><Spinner size="sm" animation="border" className="me-2" />Loading zones…</div>
         ) : zones.length === 0 ? (
           <Alert variant="warning" className="mb-0 py-2 small">
-            ⚠️ You are not assigned to a zone yet. Contact the Administrator to have your
+             You are not assigned to a zone yet. Contact the Administrator to have your
             zone set up before building a roster.
           </Alert>
         ) : zones.length === 1 ? (
@@ -368,7 +368,7 @@ export default function RosterBuilderTab() {
             background: '#D6E0F0', borderRadius: '0.375rem', padding: '8px 12px',
             fontSize: '0.82rem', color: '#1B3A6B', fontWeight: 600,
           }}>
-            📍 Your zone: {zones[0].name} · {zoneSites.length} site(s)
+             Your zone: {zones[0].name} · {zoneSites.length} site(s)
           </div>
         ) : (
           <>
@@ -405,7 +405,7 @@ export default function RosterBuilderTab() {
             background: '#F8F9FA', padding: '9px 14px',
             borderRadius: '0.5rem', marginBottom: '14px', fontSize: '0.82rem',
           }}>
-            <span className="text-muted fw-semibold">📅 Roster date:</span>
+            <span className="text-muted fw-semibold"> Roster date:</span>
             <input
               type="date"
               value={rosterDate}
@@ -427,7 +427,7 @@ export default function RosterBuilderTab() {
               border: '2px dashed #ced4da', borderRadius: '0.5rem',
               padding: '36px', textAlign: 'center', color: '#6c757d',
             }}>
-              <div style={{ fontSize: '2rem', marginBottom: 6 }}>🏢</div>
+              <div style={{ fontSize: '2rem', marginBottom: 6 }}></div>
               <div className="fw-bold mb-1">No sites in this zone</div>
               <div style={{ fontSize: '0.82rem' }}>
                 Assign sites to this zone on the Zones page before building a roster.
@@ -441,7 +441,7 @@ export default function RosterBuilderTab() {
                   borderRadius: '0.5rem', padding: '9px 14px', marginBottom: '12px',
                   fontSize: '0.82rem', color: '#1B3A6B',
                 }}>
-                  👆 Click a site below to assign guards to it. The assignment opens right
+                   Click a site below to assign guards to it. The assignment opens right
                   here on the site — no scrolling.
                 </div>
               )}
@@ -484,7 +484,7 @@ export default function RosterBuilderTab() {
                           display: 'flex', alignItems: 'center', justifyContent: 'center',
                           fontSize: '0.7rem', fontWeight: 700,
                         }}>
-                          {isSaved ? '✓' : isOpen ? '▾' : '▸'}
+                          {isSaved ? '' : isOpen ? '▾' : '▸'}
                         </span>
                         <div style={{ minWidth: 0 }}>
                           <div className="fw-bold" style={{
@@ -500,14 +500,14 @@ export default function RosterBuilderTab() {
 
                       <div className="d-flex align-items-center gap-2" style={{ flexShrink: 0 }}>
                         {site.firearmsRequired > 0 && (
-                          <Badge bg="danger" style={{ fontSize: '0.62rem' }}>🔥 Firearms</Badge>
+                          <Badge bg="danger" style={{ fontSize: '0.62rem' }}> Firearms</Badge>
                         )}
                         {site.armedGuardsRequired > 0 && (
-                          <Badge bg="warning" text="dark" style={{ fontSize: '0.62rem' }}>🔫 Armed</Badge>
+                          <Badge bg="warning" text="dark" style={{ fontSize: '0.62rem' }}> Armed</Badge>
                         )}
                         {isSaved ? (
                           <>
-                            <Badge bg="success" style={{ fontSize: '0.68rem' }}>✅ Done</Badge>
+                            <Badge bg="success" style={{ fontSize: '0.68rem' }}> Done</Badge>
                             <span className="text-muted" style={{ fontSize: '0.74rem' }}>
                               {entry!.savedCount} guard(s)
                             </span>
@@ -529,7 +529,7 @@ export default function RosterBuilderTab() {
                         {/* Shift + date */}
                         <div className="d-flex flex-wrap align-items-center gap-3 mb-3">
                           <div className="d-flex align-items-center gap-2">
-                            <span className="text-muted" style={{ fontSize: '0.8rem' }}>🕐 Shift:</span>
+                            <span className="text-muted" style={{ fontSize: '0.8rem' }}> Shift:</span>
                             {shiftFixed ? (
                               <span style={{
                                 background: entry.shift ? '#EBF5FB' : '#F2F4F7',
@@ -650,7 +650,7 @@ export default function RosterBuilderTab() {
                                     cursor: 'pointer', fontSize: '1rem', lineHeight: 1, flexShrink: 0,
                                   }}
                                 >
-                                  ✕
+                                  
                                 </button>
                               </div>
                             ))}
@@ -661,15 +661,15 @@ export default function RosterBuilderTab() {
                           <div className="mb-2" style={{ fontSize: '0.79rem' }}>
                             {chosen > 0 && chosen < requiredGuards && (
                               <span style={{ color: '#856404' }}>
-                                ⚠️ {requiredGuards - chosen} more guard(s) needed.
+                                 {requiredGuards - chosen} more guard(s) needed.
                               </span>
                             )}
                             {chosen === requiredGuards && (
-                              <span style={{ color: '#1e8449' }}>✅ Fully staffed.</span>
+                              <span style={{ color: '#1e8449' }}> Fully staffed.</span>
                             )}
                             {isOverLimit && (
                               <span style={{ color: '#dc3545' }}>
-                                ⚠️ {chosen - requiredGuards} over the required number.
+                                 {chosen - requiredGuards} over the required number.
                               </span>
                             )}
                           </div>
@@ -698,7 +698,7 @@ export default function RosterBuilderTab() {
                               borderBottom: '1px solid #a9dfbf', fontSize: '0.79rem',
                               color: '#1e8449', fontWeight: 500,
                             }}>
-                              🔒 Limit reached — {requiredGuards} guard(s) selected. Remove one to swap.
+                               Limit reached — {requiredGuards} guard(s) selected. Remove one to swap.
                             </div>
                           )}
                           <div style={{ maxHeight: '240px', overflowY: 'auto' }}>
@@ -784,7 +784,7 @@ export default function RosterBuilderTab() {
                                       fontSize: '0.64rem', background: '#fff3cd', color: '#856404',
                                       padding: '1px 5px', borderRadius: 4, flexShrink: 0, fontWeight: 500,
                                     }}>
-                                      ⚠️ Deployed
+                                       Deployed
                                     </span>
                                   ) : (
                                     <span style={{ fontSize: '0.74rem', color: '#0F7B6C', flexShrink: 0 }}>
@@ -809,7 +809,7 @@ export default function RosterBuilderTab() {
                           >
                             {createRoster.isPending
                               ? <><Spinner size="sm" animation="border" className="me-1" />Saving…</>
-                              : `💾 Save ${site.siteName}`}
+                              : ` Save ${site.siteName}`}
                           </Button>
                           <Button
                             variant="outline-success"
@@ -851,7 +851,7 @@ export default function RosterBuilderTab() {
                           {entry.guards.map((g) => `${g.firstName} ${g.lastName}`).join(' · ')}
                           {entry.conflicts.length > 0 && (
                             <span style={{ color: '#856404' }}>
-                              {' '}· ⚠️ {entry.conflicts.length} skipped as already deployed
+                              {' '}·  {entry.conflicts.length} skipped as already deployed
                             </span>
                           )}
                         </div>
@@ -877,7 +877,7 @@ export default function RosterBuilderTab() {
                   background: '#d5f5e3', border: '2px solid #1E8449',
                   borderRadius: '0.75rem', padding: '14px 18px', marginTop: '18px',
                 }}>
-                  <div className="fw-bold" style={{ color: '#1E8449' }}>✅ Roster progress</div>
+                  <div className="fw-bold" style={{ color: '#1E8449' }}> Roster progress</div>
                   <div style={{ fontSize: '0.82rem', color: '#2C3E50' }}>
                     {savedCount} of {zoneSites.length} site(s) rostered for{' '}
                     {new Date(`${rosterDate}T00:00:00`).toLocaleDateString('en-GB', {
@@ -886,7 +886,7 @@ export default function RosterBuilderTab() {
                   </div>
                   {allDone && (
                     <div className="fw-bold mt-2" style={{ color: '#1E8449' }}>
-                      🎉 Every site in this zone has been rostered.
+                       Every site in this zone has been rostered.
                     </div>
                   )}
                 </div>

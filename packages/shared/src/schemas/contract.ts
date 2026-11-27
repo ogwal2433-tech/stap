@@ -105,12 +105,12 @@ export interface ContractResponse {
  * glance rather than by comparing every field.
  */
 export const AMENDMENT_TYPES = [
-  { value: 'GUARD_COUNT_CHANGE', label: 'Guard Count Change',  icon: '👮', colour: '#1B3A6B' },
-  { value: 'RATE_CHANGE',        label: 'Rate / Value Change', icon: '💰', colour: '#1E8449' },
-  { value: 'DATE_EXTENSION',     label: 'Contract Extension',  icon: '📅', colour: '#0F7B6C' },
-  { value: 'SITE_CHANGE',        label: 'Site Change',         icon: '📍', colour: '#E8701A' },
-  { value: 'TERMINATION',        label: 'Early Termination',   icon: '🔴', colour: '#C0392B' },
-  { value: 'GENERAL',            label: 'General Amendment',   icon: '📝', colour: '#6c757d' },
+  { value: 'GUARD_COUNT_CHANGE', label: 'Guard Count Change',  icon: '', colour: '#1B3A6B' },
+  { value: 'RATE_CHANGE',        label: 'Rate / Value Change', icon: '', colour: '#1E8449' },
+  { value: 'DATE_EXTENSION',     label: 'Contract Extension',  icon: '', colour: '#0F7B6C' },
+  { value: 'SITE_CHANGE',        label: 'Site Change',         icon: '', colour: '#E8701A' },
+  { value: 'TERMINATION',        label: 'Early Termination',   icon: '', colour: '#C0392B' },
+  { value: 'GENERAL',            label: 'General Amendment',   icon: '', colour: '#6c757d' },
 ] as const;
 
 export const AMENDMENT_TYPE_VALUES = [

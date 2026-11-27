@@ -307,7 +307,7 @@ function UserModal({
               }}
             >
               <div style={{ fontWeight: 700, fontSize: '0.9rem', color: '#1B3A6B', marginBottom: '4px' }}>
-                🏢 Link to Client Company
+                 Link to Client Company
               </div>
               <div style={{ fontSize: '0.78rem', color: '#6c757d', marginBottom: '12px' }}>
                 This user will only be able to see data belonging to the selected company.
@@ -347,7 +347,7 @@ function UserModal({
                       marginTop: '8px', fontSize: '0.82rem', display: 'flex', alignItems: 'center', gap: '8px',
                     }}
                   >
-                    <span>🏢</span>
+                    <span></span>
                     <div>
                       <div style={{ fontWeight: 600, color: '#1B3A6B' }}>{selectedClient.clientName}</div>
                       {selectedClient.systemId && (
@@ -1450,7 +1450,7 @@ export default function SettingsPage() {
                       <Badge bg="dark" style={{ fontSize: 10 }}>{u.role.replace(/_/g, ' ')}</Badge>
                       {u.role === 'CLIENT' && (
                         <div style={{ fontSize: '0.72rem', color: '#0F7B6C', marginTop: '2px', fontStyle: 'italic' }}>
-                          🏢 {u.clientName ?? 'No company linked'}
+                           {u.clientName ?? 'No company linked'}
                         </div>
                       )}
                     </td>

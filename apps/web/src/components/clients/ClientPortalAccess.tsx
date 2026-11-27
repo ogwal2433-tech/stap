@@ -125,7 +125,7 @@ export default function ClientPortalAccess({ clientId, clientName }: ClientPorta
         }}
       >
         <div>
-          <div className="fw-bold" style={{ color: '#1B3A6B' }}>🌐 Client Portal Access</div>
+          <div className="fw-bold" style={{ color: '#1B3A6B' }}> Client Portal Access</div>
           <div style={{ fontSize: '0.72rem', color: '#6c757d', marginTop: '2px' }}>
             Allow this client to log in and view their invoices, complaints, and service requests
           </div>
@@ -134,7 +134,7 @@ export default function ClientPortalAccess({ clientId, clientName }: ClientPorta
         <div className="d-flex align-items-center gap-2">
           {active.length > 0 && (
             <Badge bg="success" style={{ fontSize: '0.72rem' }}>
-              ✅ Portal Active
+               Portal Active
             </Badge>
           )}
           <PermissionGuard permission="clients.edit">
@@ -187,7 +187,7 @@ export default function ClientPortalAccess({ clientId, clientName }: ClientPorta
                   style={{ fontSize: '0.72rem' }}
                   onClick={() => { setNewPassword(generatePassword()); setResetting(account); }}
                 >
-                  🔑 Reset Password
+                   Reset Password
                 </Button>
               </PermissionGuard>
               {account.status === 'ACTIVE' && (
@@ -211,13 +211,13 @@ export default function ClientPortalAccess({ clientId, clientName }: ClientPorta
       <Modal show={showGrant} onHide={() => setShowGrant(false)} centered backdrop="static">
         <Modal.Header closeButton style={{ background: '#1B3A6B', color: 'white' }}>
           <Modal.Title style={{ fontSize: '1rem' }}>
-            🌐 Enable Client Portal — {clientName}
+             Enable Client Portal — {clientName}
           </Modal.Title>
         </Modal.Header>
         <Modal.Body>
           {sentTo ? (
             <div style={{ textAlign: 'center', padding: '30px 20px' }}>
-              <div style={{ fontSize: '3rem', lineHeight: 1 }}>✅</div>
+              <div style={{ fontSize: '3rem', lineHeight: 1 }}></div>
               <div style={{ fontWeight: 700, fontSize: '1rem', marginTop: '12px', color: '#1E8449' }}>
                 Portal Access Enabled
               </div>
@@ -239,7 +239,7 @@ export default function ClientPortalAccess({ clientId, clientName }: ClientPorta
               borderLeft:   '3px solid #1B3A6B',
             }}
           >
-            ℹ️ The client will be able to log in and view their invoices, raise complaints, and
+            ℹ The client will be able to log in and view their invoices, raise complaints, and
             submit service requests. They cannot see financial rates or contract terms.
           </div>
 
@@ -300,7 +300,7 @@ export default function ClientPortalAccess({ clientId, clientName }: ClientPorta
             disabled={!form.email.trim() || !form.contactName.trim() || grant.isPending}
             onClick={submitGrant}
           >
-            {grant.isPending ? <Spinner size="sm" animation="border" /> : '🌐 Enable Portal Access'}
+            {grant.isPending ? <Spinner size="sm" animation="border" /> : ' Enable Portal Access'}
           </Button>
         </Modal.Footer>
       </Modal>
@@ -333,7 +333,7 @@ export default function ClientPortalAccess({ clientId, clientName }: ClientPorta
       {/* ── Reset password ────────────────────────────────────────────────── */}
       <Modal show={!!resetting} onHide={() => setResetting(null)} centered backdrop="static">
         <Modal.Header closeButton>
-          <Modal.Title style={{ fontSize: '1rem' }}>🔑 Reset portal password</Modal.Title>
+          <Modal.Title style={{ fontSize: '1rem' }}> Reset portal password</Modal.Title>
         </Modal.Header>
         <Modal.Body>
           <p style={{ fontSize: '0.82rem' }} className="mb-3">

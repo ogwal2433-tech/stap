@@ -44,7 +44,7 @@ export const GUN_OWNERSHIP = [
     periodLabel: 'per year',
     description: 'UGX 160,000 per year',
     colour:      '#1B3A6B',
-    icon:        '🏢',
+    icon:        '',
   },
   {
     value:       'GOVERNMENT',
@@ -54,7 +54,7 @@ export const GUN_OWNERSHIP = [
     periodLabel: 'per month',
     description: 'UGX 20,000 per month',
     colour:      '#1E8449',
-    icon:        '🏛️',
+    icon:        '',
   },
 ] as const;
 
@@ -65,10 +65,10 @@ export const ownershipConfig = (value: string) =>
   GUN_OWNERSHIP.find((o) => o.value === value);
 
 export const GUN_CONDITIONS = [
-  { value: 'GOOD',         label: '✅ Good' },
-  { value: 'FAIR',         label: '⚠️ Fair' },
-  { value: 'NEEDS_REPAIR', label: '🔧 Needs Repair' },
-  { value: 'RETIRED',      label: '❌ Retired' },
+  { value: 'GOOD',         label: ' Good' },
+  { value: 'FAIR',         label: ' Fair' },
+  { value: 'NEEDS_REPAIR', label: ' Needs Repair' },
+  { value: 'RETIRED',      label: ' Retired' },
 ] as const;
 
 export const GUN_CONDITION_VALUES = ['GOOD', 'FAIR', 'NEEDS_REPAIR', 'RETIRED'] as const;
@@ -97,14 +97,14 @@ export const GUN_MOVEMENT_TYPES = {
 export type GunMovementType = (typeof GUN_MOVEMENT_TYPES)[keyof typeof GUN_MOVEMENT_TYPES];
 
 export const GUN_MOVEMENT_LABELS: Record<GunMovementType, string> = {
-  DEPLOYMENT: '🚀 Deployed to site',
-  WITHDRAWAL: '↩️ Withdrawn to armoury',
-  TRANSFER:   '🔄 Transferred between sites',
+  DEPLOYMENT: ' Deployed to site',
+  WITHDRAWAL: '↩ Withdrawn to armoury',
+  TRANSFER:   ' Transferred between sites',
   REGISTRATION: 'Registered',
 };
 
 /** Shown wherever a gun is in the armoury rather than at a site. */
-export const ARMOURY_LABEL = '🏛️ Armoury';
+export const ARMOURY_LABEL = ' Armoury';
 
 // ── Input schemas ──────────────────────────────────────────────────────────────
 

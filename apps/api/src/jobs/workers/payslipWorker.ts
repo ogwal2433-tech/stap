@@ -5,7 +5,7 @@ import type { PayslipJobData } from '../QueueService';
 export const payslipWorker = new Worker<PayslipJobData>(
   'payslip',
   async (job) => {
-    console.log(`💰 Payslip job received: ${job.id} — guard ${job.data.guardId}`);
+    console.log(` Payslip job received: ${job.id} — guard ${job.data.guardId}`);
     // Full implementation in Sprint 3 (payroll story)
   },
   { connection: redisConnection },

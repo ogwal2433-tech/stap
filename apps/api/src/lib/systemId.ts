@@ -36,12 +36,12 @@ const SETTING_KEYS = {
 } as const;
 
 const FALLBACKS: Record<string, string> = {
-  [SETTING_KEYS.guard]:       'S360G',
-  [SETTING_KEYS.client]:      'S360C',
-  [SETTING_KEYS.staff]:       'S360S',
+  [SETTING_KEYS.guard]:       'STAPG',
+  [SETTING_KEYS.client]:      'STAPC',
+  [SETTING_KEYS.staff]:       'STAPS',
   [SETTING_KEYS.gun]:         'GUN',
   [SETTING_KEYS.shiftReport]: 'SHR',
-  [SETTING_KEYS.invoice]:     'S360/INV',
+  [SETTING_KEYS.invoice]:     'STAP/INV',
   [SETTING_KEYS.padding]:     '3',
 };
 

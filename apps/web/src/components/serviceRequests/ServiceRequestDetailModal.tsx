@@ -65,7 +65,7 @@ export default function ServiceRequestDetailModal({ sr, show, onClose, onSuccess
     <Modal show={show} onHide={onClose} size="lg">
       <Modal.Header closeButton style={{ background: '#1B3A6B' }}>
         <Modal.Title style={{ fontSize: '1rem', color: 'white' }}>
-          📋 Service Request — {sr.clientName}
+           Service Request — {sr.clientName}
         </Modal.Title>
       </Modal.Header>
 

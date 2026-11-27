@@ -90,7 +90,7 @@ export default function ApproveLetterModal({ letter, show, onClose }: Props) {
                 style={{ fontSize: '0.75rem' }}
                 onClick={toggleEdit}
               >
-                {isEditing ? '✕ Cancel Edit' : '✏️ Edit Letter'}
+                {isEditing ? ' Cancel Edit' : ' Edit Letter'}
               </Button>
             )}
           </div>
@@ -109,7 +109,7 @@ export default function ApproveLetterModal({ letter, show, onClose }: Props) {
                 onClick={handleSaveEdits}
                 disabled={saveEdits.isPending}
               >
-                {saveEdits.isPending ? 'Saving…' : '💾 Save Letter Edits'}
+                {saveEdits.isPending ? 'Saving…' : ' Save Letter Edits'}
               </Button>
               <span className="text-muted small ms-2">Save your edits, then approve below.</span>
             </div>

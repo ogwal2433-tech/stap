@@ -86,7 +86,7 @@ if (process.env.NODE_ENV !== 'production' || process.env.ENABLE_SWAGGER === 'tru
     customSiteTitle: `${APP_NAME} API Docs`,
   }));
   app.get('/api/docs.json', (_req, res) => res.json(swaggerSpec));
-  console.log('📖 API docs: http://localhost:3001/api/docs');
+  console.log(' API docs: http://localhost:3001/api/docs');
 }
 
 // ── Dev letter preview (non-production only) ──────────────────────────────────
@@ -115,7 +115,7 @@ if (process.env.NODE_ENV !== 'production') {
     res.setHeader('Content-Type', 'text/html');
     res.send(await buildPreviewHtml(sampleContent));
   });
-  console.log('🔍 Letter preview: http://localhost:3001/dev/letter-preview');
+  console.log(' Letter preview: http://localhost:3001/dev/letter-preview');
 }
 
 // ── Global error handler (must be last) ───────────────────────────────────────
@@ -130,7 +130,7 @@ startCompanyBrandingCacheSync(clearCompanyBrandingCache);
 // ── Start server ───────────────────────────────────────────────────────────────
 const server = app.listen(PORT, () => {
   console.log(`API server running on http://localhost:${PORT}`);
-  console.log('⚙️  Queue workers initialised');
+  console.log('  Queue workers initialised');
 });
 
 // Note: scheduled cron jobs (auto-invoicing, contract refresh, probation

@@ -140,7 +140,7 @@ export default function RequisitionFormModal({ onClose, requisition }: Props) {
     <Modal show onHide={onClose} size="lg">
       <Modal.Header closeButton style={{ backgroundColor: '#1B3A6B', color: '#fff' }}>
         <Modal.Title className="fs-6 fw-semibold">
-          {isEdit ? '✏️ Edit Requisition' : 'New Requisition'}
+          {isEdit ? ' Edit Requisition' : 'New Requisition'}
         </Modal.Title>
       </Modal.Header>
       <Form onSubmit={handleSubmit}>
@@ -323,7 +323,7 @@ export default function RequisitionFormModal({ onClose, requisition }: Props) {
           <Button variant="secondary" onClick={onClose} disabled={isSubmitting}>Cancel</Button>
           <Button type="submit" style={{ background: '#1B3A6B', borderColor: '#1B3A6B' }} disabled={isSubmitting}>
             {isEdit
-              ? (isSubmitting ? 'Saving…' : '💾 Save Changes')
+              ? (isSubmitting ? 'Saving…' : ' Save Changes')
               : (isSubmitting ? 'Submitting…' : 'Submit Requisition')}
           </Button>
         </Modal.Footer>

@@ -135,7 +135,7 @@ export default function InvoiceViewModal({
       </Modal.Body>
       <Modal.Footer>
         <Button variant="outline-secondary" size="sm" disabled={pdfBusy} onClick={openPdf}>
-          {pdfBusy ? <><Spinner size="sm" className="me-1" />Preparing…</> : '🖨️ Open PDF'}
+          {pdfBusy ? <><Spinner size="sm" className="me-1" />Preparing…</> : ' Open PDF'}
         </Button>
         <Button variant="secondary" size="sm" onClick={onClose}>Close</Button>
       </Modal.Footer>

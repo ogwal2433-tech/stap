@@ -1183,7 +1183,7 @@ class GuardService {
       message: `Guard ${guard.firstName} ${guard.lastName} has been reinstated and is now Active. Service counting restarted from ${reinstatedAt.toLocaleDateString('en-GB')}. Next salary increment due ${nextIncrementDate.toLocaleDateString('en-GB')}.`,
     });
 
-    console.log(`✅ Guard reinstated: ${guard.firstName} ${guard.lastName}. effectiveServiceStart reset to ${reinstatedAt.toISOString()}. incrementCount reset to 0.`);
+    console.log(` Guard reinstated: ${guard.firstName} ${guard.lastName}. effectiveServiceStart reset to ${reinstatedAt.toISOString()}. incrementCount reset to 0.`);
 
     return this.sanitiseGuard(updated, ROLES.DIRECTOR, false);
   }
@@ -1599,7 +1599,7 @@ class GuardService {
           newValue: { probationStatus: 'CONFIRMED' },
         });
 
-      console.log(`✅ Probation confirmed: ${guard.firstName} ${guard.lastName}`);
+      console.log(` Probation confirmed: ${guard.firstName} ${guard.lastName}`);
     }
 
     console.log(`Probation check complete. ${eligible.length} guard(s) confirmed.`);
@@ -1779,7 +1779,7 @@ class GuardService {
           newValue: { salaryRate: newSalary, increment },
         });
 
-      console.log(`✅ Salary incremented: ${guard.firstName} ${guard.lastName} — UGX ${guard.salaryRate} → ${newSalary}`);
+      console.log(` Salary incremented: ${guard.firstName} ${guard.lastName} — UGX ${guard.salaryRate} → ${newSalary}`);
     }
 
     console.log(`Salary increment run complete. ${eligible.length} guard(s) updated.`);

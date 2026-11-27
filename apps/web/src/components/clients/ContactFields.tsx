@@ -80,7 +80,7 @@ export default function ContactFields({
               fontWeight: contact.isPrimary ? 700 : 400,
             }}
           >
-            {contact.isPrimary ? '⭐ Primary' : '☆ Set as primary'}
+            {contact.isPrimary ? ' Primary' : ' Set as primary'}
           </button>
         </Col>
       </Row>

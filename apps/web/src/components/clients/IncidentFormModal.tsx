@@ -24,10 +24,10 @@ const INCIDENT_TYPE_LABELS: Record<string, string> = {
 };
 
 const SEVERITY_CONFIG = {
-  LOW: { dot: '🟢', label: 'Low' },
-  MEDIUM: { dot: '🟡', label: 'Medium' },
-  HIGH: { dot: '🟠', label: 'High' },
-  CRITICAL: { dot: '🔴', label: 'Critical' },
+  LOW: { dot: '', label: 'Low' },
+  MEDIUM: { dot: '', label: 'Medium' },
+  HIGH: { dot: '', label: 'High' },
+  CRITICAL: { dot: '', label: 'Critical' },
 };
 
 interface Props {

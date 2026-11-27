@@ -63,7 +63,7 @@ export default function ClosedBusinessPage() {
             <Form.Control size="sm" type="date" value={dateTo} onChange={(e) => setDateTo(e.target.value)} />
           </div>
           <Button size="sm" variant="outline-success" onClick={exportExcel} disabled={exporting}>
-            {exporting ? 'Exporting…' : '⬇ Export Excel'}
+            {exporting ? 'Exporting…' : ' Export Excel'}
           </Button>
         </div>
       </div>

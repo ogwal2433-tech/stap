@@ -48,7 +48,7 @@ export function PermissionDenied({ permission }: { permission: string }) {
       display: 'flex', flexDirection: 'column', alignItems: 'center',
       justifyContent: 'center', minHeight: '60vh', gap: 16, padding: 24,
     }}>
-      <div style={{ fontSize: '3rem' }}>🔒</div>
+      <div style={{ fontSize: '3rem' }}></div>
       <div style={{ fontSize: '1.2rem', fontWeight: 700, color: NAVY }}>Access denied</div>
       <div style={{ fontSize: '0.9rem', color: '#6c757d', textAlign: 'center', maxWidth: 420 }}>
         Your role does not have permission to view this page. An administrator can grant it

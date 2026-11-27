@@ -4,15 +4,15 @@ import { useNotifications, useMarkAsRead, useMarkAllAsRead } from '../../hooks/u
 import type { NotificationResponse } from '@security360/shared';
 
 const TYPE_ICON: Record<string, string> = {
-  ATTENDANCE_ALERT:  '🚨',
-  PAYMENT_RECEIVED:  '💰',
-  COMPLAINT_ASSIGNED:'📋',
-  APPROVAL_REQUIRED: '✅',
-  CONTRACT_EXPIRING: '⚠️',
-  INCIDENT_REPORTED: '🔴',
-  PAYROLL_APPROVED:  '💼',
-  INVOICE_OVERDUE:   '📄',
-  SYSTEM:            '🔔',
+  ATTENDANCE_ALERT:  '',
+  PAYMENT_RECEIVED:  '',
+  COMPLAINT_ASSIGNED:'',
+  APPROVAL_REQUIRED: '',
+  CONTRACT_EXPIRING: '',
+  INCIDENT_REPORTED: '',
+  PAYROLL_APPROVED:  '',
+  INVOICE_OVERDUE:   '',
+  SYSTEM:            '',
 };
 
 const TYPE_BG: Record<string, string> = {
@@ -101,7 +101,7 @@ function NotificationCard({ n, onRead }: { n: NotificationResponse; onRead: (id:
             fontSize: '1.2rem', flexShrink: 0,
           }}
         >
-          {TYPE_ICON[n.type] ?? '🔔'}
+          {TYPE_ICON[n.type] ?? ''}
         </div>
         <div style={{ flex: 1, minWidth: 0 }}>
           <div className={`small ${n.isRead ? 'text-muted' : 'fw-semibold'}`}>{n.title}</div>

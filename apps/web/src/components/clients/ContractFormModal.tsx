@@ -187,7 +187,7 @@ export default function ContractFormModal({
             <div className="col-12">
               <Alert variant="warning" className="py-2 mb-3">
                 <small>
-                  <strong>⚠️ Billing Note:</strong> Guards have varying salaries — totals shown are
+                  <strong> Billing Note:</strong> Guards have varying salaries — totals shown are
                   estimates and may not match actual payroll figures. Rates can be adjusted per
                   contract as needed.
                 </small>
@@ -290,7 +290,7 @@ export default function ContractFormModal({
                               cursor: guardRates.length === 1 ? 'not-allowed' : 'pointer',
                             }}
                           >
-                            ✕
+                            
                           </button>
                         </td>
                       </tr>

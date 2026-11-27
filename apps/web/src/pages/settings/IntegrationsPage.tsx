@@ -85,7 +85,7 @@ function GroupCard({ group, onSaved }: { group: Group; onSaved: () => void }) {
                   {s.label}
                   {s.isRequired && <span className="text-danger ms-1">*</span>}
                   {s.isEncrypted && (
-                    <Badge bg="secondary" className="ms-2" style={{ fontSize: '0.6rem' }}>🔒 encrypted</Badge>
+                    <Badge bg="secondary" className="ms-2" style={{ fontSize: '0.6rem' }}> encrypted</Badge>
                   )}
                 </Form.Label>
 
@@ -123,7 +123,7 @@ function GroupCard({ group, onSaved }: { group: Group; onSaved: () => void }) {
 
         {result && (
           <Alert variant={result.success ? 'success' : 'danger'} className="mt-3 mb-0 py-2 small">
-            {result.success ? '✅' : '❌'} {result.message}
+            {result.success ? '' : ''} {result.message}
           </Alert>
         )}
 
@@ -132,7 +132,7 @@ function GroupCard({ group, onSaved }: { group: Group; onSaved: () => void }) {
             {saving ? 'Saving…' : 'Save changes'}
           </Button>
           <Button variant="outline-secondary" size="sm" disabled={testing} onClick={() => void test()}>
-            {testing ? 'Testing…' : '🔌 Test connection'}
+            {testing ? 'Testing…' : ' Test connection'}
           </Button>
         </div>
       </div>
@@ -151,7 +151,7 @@ export default function IntegrationsPage() {
   return (
     <div className="p-3">
       <div className="mb-3">
-        <h5 className="fw-bold mb-0" style={{ color: NAVY }}>🔌 Integrations</h5>
+        <h5 className="fw-bold mb-0" style={{ color: NAVY }}> Integrations</h5>
         <div className="text-muted small">
           Mail and payment credentials. Changes take effect on the next send or payment — no restart.
         </div>

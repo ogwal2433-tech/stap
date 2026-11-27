@@ -48,7 +48,7 @@ export default function ClientContacts({ clientId, canEdit }: { clientId: string
     <Card className="border-0 shadow-sm mb-4">
       <Card.Header className="bg-white d-flex justify-content-between align-items-center">
         <span className="fw-semibold" style={{ color: '#1B3A6B' }}>
-          👥 Contact Persons
+           Contact Persons
           <Badge bg="secondary" className="ms-2" style={{ fontSize: '0.68rem' }}>
             {contacts.length}
           </Badge>
@@ -95,7 +95,7 @@ export default function ClientContacts({ clientId, canEdit }: { clientId: string
                       fontSize: '0.62rem', background: '#F2AA20', color: 'white',
                       padding: '2px 7px', borderRadius: 10, fontWeight: 700,
                     }}>
-                      ⭐ PRIMARY
+                       PRIMARY
                     </div>
                   )}
 
@@ -115,14 +115,14 @@ export default function ClientContacts({ clientId, canEdit }: { clientId: string
 
                   {c.phone && (
                     <div style={{ fontSize: '0.78rem', marginTop: 4 }}>
-                      📞 <a href={`tel:${c.phone}`} style={{ color: '#1B3A6B', textDecoration: 'none' }}>
+                       <a href={`tel:${c.phone}`} style={{ color: '#1B3A6B', textDecoration: 'none' }}>
                         {c.phone}
                       </a>
                     </div>
                   )}
                   {c.email && (
                     <div style={{ fontSize: '0.78rem', marginTop: 2 }}>
-                      ✉️ <a
+                       <a
                         href={`mailto:${c.email}`}
                         style={{ color: '#1B3A6B', textDecoration: 'none', wordBreak: 'break-all' }}
                       >

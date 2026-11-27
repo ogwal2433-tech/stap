@@ -174,7 +174,7 @@ export default function CheckinPage() {
         <div className="d-flex justify-content-center align-items-center" style={{ minHeight: '80vh', padding: '1rem' }}>
           <Card className="shadow-sm text-center" style={{ maxWidth: 360, width: '100%' }}>
             <Card.Body className="py-5">
-              <div style={{ fontSize: '3rem' }}>✅</div>
+              <div style={{ fontSize: '3rem' }}></div>
               <h5 className="fw-bold mt-3">Check-in Submitted</h5>
               <p className="text-muted small">Recorded at {submittedAt}</p>
               {isOffline && (
