@@ -114,7 +114,7 @@ const NAV_GROUPS: NavGroup[] = [
     label: 'HR & Reporting',
     items: [
       { icon: 'bi-people-fill',   label: 'HR',      to: '/hr',      roles: [...HR_ROLES, ROLES.TRAINER] as UserRole[], permission: 'hr.view' },
-      { icon: 'bi-dash-circle',  label: 'Deductions',  to: '/finance?tab=deductions', roles: [...HR_ROLES, ROLES.TRAINER] as UserRole[], permission: 'finance.view' },
+      { icon: 'bi-dash-circle',  label: 'Deductions',  to: '/hr?tab=deductions', roles: [...HR_ROLES, ROLES.TRAINER] as UserRole[], permission: 'finance.view' },
       { icon: 'bi-bar-chart-fill', label: 'Reports', to: '/reports', permission: 'reports.view'},
 { icon: 'bi-file-earmark-spreadsheet', label: 'Payroll Report', to: '/payroll-report', roles: REPORT_ROLES as UserRole[] , permission: 'reports.view', excludeRoles: [ROLES.CONTROL_ROOM] as UserRole[]},
 { icon: 'bi-clipboard2-pulse', label: 'Deployment Report', to: '/deployment-report', roles: REPORT_ROLES as UserRole[] , permission: 'reports.view', excludeRoles: [ROLES.CONTROL_ROOM] as UserRole[]},
@@ -154,8 +154,8 @@ const ALL_NAV_PATHS = new Set([
   '/dashboard', '/guards', '/attendance', '/checkin',
   '/clients', '/zones', '/complaints', '/service-requests',
   '/control-room/shift-reports',
-  '/finance', '/inventory', '/requisitions', '/settings/scheduled-jobs',
-  '/hr', '/reports', '/payroll-report', '/deployment-report', '/settings', '/settings/roles', '/settings/integrations', '/staff', '/notifications', '/guns', '/marketing',
+  '/finance', '/finance?tab=deductions', '/inventory', '/requisitions', '/settings/scheduled-jobs',
+  '/hr', '/hr?tab=deductions', '/reports', '/payroll-report', '/deployment-report', '/settings', '/settings/roles', '/settings/integrations', '/staff', '/notifications', '/guns', '/marketing',
   '/guards/dashboard', '/guards/import', '/guards/deserters',
   '/attendance/dashboard', '/admin/errors', '/admin/audit-log', '/admin/deleted', '/admin/security-log',
 ]);

@@ -5,6 +5,8 @@ import {
   ProgressBar, Row, Spinner, Tab, Table, Tabs,
 } from 'react-bootstrap';
 import { useAuth } from '../../context/AuthContext';
+import { useNavigate, useSearchParams } from 'react-router-dom';
+import { DeductionsTab } from '../finance/FinancePage';
 import { useToast } from '../../context/ToastContext';
 import RoleGuard from '../../components/RoleGuard';
 import {
@@ -1467,6 +1469,8 @@ export default function HRPage() {
   // and letter-template tabs, which are their own work.
   const isHR = ([...HR_ROLES, ROLES.HR] as string[]).includes(user?.role ?? '');
   const { showToast } = useToast();
+  const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
   const approve = useApproveLeave();
 
   const [showAddApplicant, setShowAddApplicant]   = useState(false);
@@ -1516,7 +1520,7 @@ export default function HRPage() {
         <p className="text-muted small mb-0">Recruitment, training, leave management and letter templates</p>
       </div>
 
-      <Tabs defaultActiveKey="recruitment" className="mb-3">
+      <Tabs activeKey={searchParams.get("tab") || "recruitment"} onSelect={(k) => { const sp = new URLSearchParams(searchParams); sp.set("tab", k || "recruitment"); navigate(`/hr?${sp.toString()}`, { replace: true }); }} className="mb-3">
         {/* ── TAB 1: Recruitment ────────────────────────────────────────────── */}
         <Tab eventKey="recruitment" title="Recruitment Pipeline">
           <div className="d-flex justify-content-between align-items-center mb-3">
@@ -1863,6 +1867,9 @@ export default function HRPage() {
         </Tab>
 
         {/* ── TAB 4: Letter Templates ─────────────────────────────────────────── */}
+        <Tab eventKey="deductions" title="Deductions">
+          <DeductionsTab />
+        </Tab>
         <Tab eventKey="templates" title="Letter Templates" disabled={!isHR} tabAttrs={{ hidden: !isHR }}>
           <RoleGuard allowedRoles={HR_ROLES as UserRole[]}>
             <div className="mb-3">
