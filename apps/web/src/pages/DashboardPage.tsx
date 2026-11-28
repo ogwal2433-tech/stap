@@ -208,12 +208,12 @@ export default function DashboardPage() {
                   <Card.Header className="fw-semibold small bg-white border-0 pt-3 pb-0">Quick Actions</Card.Header>
                   <ListGroup variant="flush">
                     {([
-                      ['', "Today's Roster",      '/attendance'],
-                      ['', 'Add New Guard',        '/guards/new'],
-                      ['', 'Generate Invoice',     '/finance'],
-                      ['', 'Review Requisitions',  '/requisitions'],
-                      ['', 'Download Daily Report', null],
-                      ['', 'Scheduled Reports',    '/reports'],
+                      ['bi-calendar-check', "Today's Roster",      '/attendance'],
+                      ['bi-person-plus',    'Add New Guard',        '/guards/new'],
+                      ['bi-receipt',        'Generate Invoice',     '/finance'],
+                      ['bi-clipboard2',     'Review Requisitions',  '/requisitions'],
+                      ['bi-download',       'Download Daily Report', null],
+                      ['bi-clock-history',  'Scheduled Reports',    '/reports'],
                     ] as [string, string, string | null][]).map(([icon, label, path]) => (
                       <ListGroup.Item
                         key={label}
@@ -224,7 +224,7 @@ export default function DashboardPage() {
                           else reportsApi.downloadDailyOps().catch(() => {});
                         }}
                       >
-                        <span>{icon}</span> {label}
+                        <i className={`bi ${icon} me-1`} /> {label}
                       </ListGroup.Item>
                     ))}
                   </ListGroup>
