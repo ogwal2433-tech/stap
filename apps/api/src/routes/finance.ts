@@ -595,7 +595,7 @@ router.post(
 
 router.get(
   '/deductions',
-  requireRole(...HR_ROLES, ROLES.ACCOUNTS_OFFICER),
+  requireRole(...HR_ROLES, ROLES.ACCOUNTS_OFFICER, ROLES.ADMINISTRATOR, ROLES.OPERATIONS_SUPERVISOR),
   asyncHandler(async (req: Request, res: Response) => {
     const result = await deductionService.list({
       guardId: req.query.guardId as string | undefined,
@@ -607,7 +607,7 @@ router.get(
 
 router.post(
   '/deductions',
-  requireRole(...HR_ROLES, ROLES.ACCOUNTS_OFFICER),
+  requireRole(...HR_ROLES, ROLES.ACCOUNTS_OFFICER, ROLES.ADMINISTRATOR, ROLES.OPERATIONS_SUPERVISOR),
   validate(CreateDeductionSchema),
   asyncHandler(async (req: Request, res: Response) => {
     const deduction = await deductionService.create(req.body, req.user!.userId);
@@ -617,7 +617,7 @@ router.post(
 
 router.patch(
   '/deductions/:id/cancel',
-  requireRole(...HR_ROLES, ROLES.ACCOUNTS_OFFICER),
+  requireRole(...HR_ROLES, ROLES.ACCOUNTS_OFFICER, ROLES.ADMINISTRATOR, ROLES.OPERATIONS_SUPERVISOR),
   asyncHandler(async (req: Request, res: Response) => {
     const deduction = await deductionService.cancel(req.params.id, req.user!.userId);
     res.json({ success: true, data: deduction });
@@ -822,7 +822,7 @@ router.post(
 // Staff deductions (NSSF, PAYE, advances): same gates as guard deductions.
 router.get(
   '/staff-deductions',
-  requireRole(...HR_ROLES, ROLES.ACCOUNTS_OFFICER),
+  requireRole(...HR_ROLES, ROLES.ACCOUNTS_OFFICER, ROLES.ADMINISTRATOR, ROLES.OPERATIONS_SUPERVISOR),
   asyncHandler(async (req: Request, res: Response) => {
     const result = await deductionService.listStaff({
       userId: req.query.userId as string | undefined,
@@ -834,7 +834,7 @@ router.get(
 
 router.post(
   '/staff-deductions',
-  requireRole(...HR_ROLES, ROLES.ACCOUNTS_OFFICER),
+  requireRole(...HR_ROLES, ROLES.ACCOUNTS_OFFICER, ROLES.ADMINISTRATOR, ROLES.OPERATIONS_SUPERVISOR),
   validate(CreateStaffDeductionSchema),
   asyncHandler(async (req: Request, res: Response) => {
     const deduction = await deductionService.createStaff(req.body, req.user!.userId);
@@ -844,7 +844,7 @@ router.post(
 
 router.patch(
   '/staff-deductions/:id/cancel',
-  requireRole(...HR_ROLES, ROLES.ACCOUNTS_OFFICER),
+  requireRole(...HR_ROLES, ROLES.ACCOUNTS_OFFICER, ROLES.ADMINISTRATOR, ROLES.OPERATIONS_SUPERVISOR),
   asyncHandler(async (req: Request, res: Response) => {
     const deduction = await deductionService.cancelStaff(req.params.id, req.user!.userId);
     res.json({ success: true, data: deduction });
