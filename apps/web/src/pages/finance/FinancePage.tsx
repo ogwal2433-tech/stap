@@ -2822,8 +2822,9 @@ export function DeductionsTab() {
   const [view, setView] = useState<'guard' | 'staff'>('guard');
   const [selectedGuardId, setSelectedGuardId] = useState<string>('');
   const [showDeductionModal, setShowDeductionModal] = useState(false);
-  const { data: guardList } = useGuardList({ page: 1, limit: 500, sortBy: 'firstName', sortOrder: 'asc' });
+  const { data: guardList, isLoading: guardsLoading, isError: guardsError, error: guardsErr } = useGuardList({ page: 1, limit: 500, sortBy: 'firstName', sortOrder: 'asc' });
   const guards = guardList?.data ?? [];
+
   const { data: guardDeductions = [], refetch: refetchGuard } = useDeductions({ status: statusFilter || undefined });
   const { data: staffDeductions = [], refetch: refetchStaff } = useStaffDeductions({ status: statusFilter || undefined });
   const cancelDeduction = useCancelDeduction();
@@ -2869,11 +2870,12 @@ export function DeductionsTab() {
           {view === 'guard' && (
             <>
               <Form.Select size="sm" value={selectedGuardId} onChange={(e) => { setSelectedGuardId(e.target.value); if (e.target.value) setShowDeductionModal(true); }} style={{ width: 320 }}>
-                <option value="">Select guard to add deduction...</option>
+                <option value="">{guardsLoading ? 'Loading guards...' : guards.length === 0 ? 'No guards found' : 'Select guard to add deduction...'}</option>
                 {guards.map((g: any) => (
                   <option key={g.id} value={g.id}>{g.fullName ?? `${g.firstName} ${g.lastName}`}{g.systemId ? ` (${g.systemId})` : ''}</option>
                 ))}
               </Form.Select>
+              {guardsError && <div className="text-danger small mt-1">Failed to load guards: {String(guardsErr)}</div>}
             </>
           )}
         </div>
