@@ -758,13 +758,15 @@ export default function SettingsPage() {
   };
 
   return (
-    <div className="container-fluid py-4">
-      <div className="mb-4">
-        <h4 className="fw-bold mb-0">Settings</h4>
-        <p className="text-muted small mb-0">System configuration and user management</p>
+    <div className="container-fluid py-4" style={{ background: '#F4F6F9', minHeight: '100vh' }}>
+      <div className="mb-4 d-flex align-items-center justify-content-between flex-wrap gap-2">
+        <div>
+          <h4 className="fw-bold mb-0" style={{ color: '#1B3A6B' }}>Settings</h4>
+          <p className="text-muted small mb-0">System configuration and user management</p>
+        </div>
       </div>
 
-      <Tabs defaultActiveKey="general" className="mb-3">
+      <Tabs defaultActiveKey="general" variant="pills" className="mb-3 gap-2">
         {/* ── System Settings Tabs ─────────────────────────────────────────────── */}
         {GROUP_ORDER.map(group => (
           <Tab
