@@ -3,7 +3,7 @@ import {
   Alert, Badge, Breadcrumb, Button, Card, Col, Form, Modal, Row, Spinner,
   Tab, Table, Tabs,
 } from 'react-bootstrap';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import {
   useInvoices, useARAgingReport, usePayrollRuns,
@@ -2941,8 +2941,14 @@ function DeductionsTab() {
 
 export default function FinancePage() {
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
   const agingTitle = useReportTitle('receivables_aging_report');
-  const [tab, setTab] = useState('invoices');
+  const [tab, setTab] = useState(searchParams.get('tab') || 'invoices');
+
+  useEffect(() => {
+    const t = searchParams.get('tab');
+    if (t && t !== tab) setTab(t);
+  }, [searchParams]);
 
   return (
     <div className="py-4 px-3">
@@ -2955,7 +2961,7 @@ export default function FinancePage() {
 
       <Card className="border-0 shadow-sm">
         <Card.Body>
-          <Tabs activeKey={tab} onSelect={(k) => setTab(k ?? 'invoices')} className="mb-3">
+          <Tabs activeKey={tab} onSelect={(k) => { setTab(k ?? 'invoices'); navigate(`/finance?tab=${k ?? 'invoices'}`, { replace: true }); }} className="mb-3">
             <Tab eventKey="invoices" title="Invoices">
               <InvoicesTab onGoAging={() => setTab('aging')} />
             </Tab>

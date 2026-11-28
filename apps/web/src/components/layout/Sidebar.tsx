@@ -103,6 +103,7 @@ const NAV_GROUPS: NavGroup[] = [
     label: 'Finance & Resources',
     items: [
       { icon: 'bi-cash-coin',      label: 'Finance',      to: '/finance',      roles: FINANCE_ROLES as UserRole[] , permission: 'finance.view'},
+      { icon: 'bi-dash-circle',  label: 'Deductions',  to: '/finance?tab=deductions', roles: FINANCE_ROLES as UserRole[] , permission: 'finance.view'},
       { icon: 'bi-box-seam-fill',  label: 'Inventory',    to: '/inventory',    permission: 'inventory.view' },
       { icon: 'bi-clipboard2-fill', label: 'Requisitions', to: '/requisitions', roles: NON_GUARD_INTERNAL as UserRole[] , permission: 'requisitions.view'},
     ],
@@ -113,6 +114,7 @@ const NAV_GROUPS: NavGroup[] = [
     label: 'HR & Reporting',
     items: [
       { icon: 'bi-people-fill',   label: 'HR',      to: '/hr',      roles: [...HR_ROLES, ROLES.TRAINER] as UserRole[], permission: 'hr.view' },
+      { icon: 'bi-dash-circle',  label: 'Deductions',  to: '/finance?tab=deductions', roles: [...HR_ROLES, ROLES.TRAINER] as UserRole[], permission: 'finance.view' },
       { icon: 'bi-bar-chart-fill', label: 'Reports', to: '/reports', permission: 'reports.view'},
 { icon: 'bi-file-earmark-spreadsheet', label: 'Payroll Report', to: '/payroll-report', roles: REPORT_ROLES as UserRole[] , permission: 'reports.view', excludeRoles: [ROLES.CONTROL_ROOM] as UserRole[]},
 { icon: 'bi-clipboard2-pulse', label: 'Deployment Report', to: '/deployment-report', roles: REPORT_ROLES as UserRole[] , permission: 'reports.view', excludeRoles: [ROLES.CONTROL_ROOM] as UserRole[]},
