@@ -2868,15 +2868,12 @@ export function DeductionsTab() {
           </Form.Select>
           {view === 'guard' && (
             <>
-              <Form.Select size="sm" value={selectedGuardId} onChange={(e) => { setSelectedGuardId(e.target.value); if (e.target.value) setShowDeductionModal(true); }} style={{ width: 220 }}>
+              <Form.Select size="sm" value={selectedGuardId} onChange={(e) => { setSelectedGuardId(e.target.value); if (e.target.value) setShowDeductionModal(true); }} style={{ width: 320 }}>
                 <option value="">Select guard to add deduction...</option>
                 {guards.map((g: any) => (
-                  <option key={g.id} value={g.id}>{g.fullName ?? `${g.firstName} ${g.lastName}`}</option>
+                  <option key={g.id} value={g.id}>{g.fullName ?? `${g.firstName} ${g.lastName}`}{g.systemId ? ` (${g.systemId})` : ''}</option>
                 ))}
               </Form.Select>
-              <Button size="sm" variant="outline-danger" disabled={!selectedGuardId} onClick={() => setShowDeductionModal(true)}>
-                <i className="bi bi-plus-lg me-1" />Add Deduction
-              </Button>
             </>
           )}
         </div>
