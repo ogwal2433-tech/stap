@@ -4,6 +4,8 @@ import {
   Tab, Table, Tabs,
 } from 'react-bootstrap';
 import { useNavigate, useSearchParams } from 'react-router-dom';
+import { useGuardList } from '../../hooks/useGuards';
+import DeductionFormModal from '../../components/finance/DeductionFormModal';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import {
   useInvoices, useARAgingReport, usePayrollRuns,
@@ -2818,6 +2820,10 @@ function PaymentsTab() {
 export function DeductionsTab() {
   const [statusFilter, setStatusFilter] = useState<string>('');
   const [view, setView] = useState<'guard' | 'staff'>('guard');
+  const [selectedGuardId, setSelectedGuardId] = useState<string>('');
+  const [showDeductionModal, setShowDeductionModal] = useState(false);
+  const { data: guardList } = useGuardList({ limit: 1000 } as any);
+  const guards = (guardList as any)?.data ?? (guardList as any)?.items ?? [];
   const { data: guardDeductions = [], refetch: refetchGuard } = useDeductions({ status: statusFilter || undefined });
   const { data: staffDeductions = [], refetch: refetchStaff } = useStaffDeductions({ status: statusFilter || undefined });
   const cancelDeduction = useCancelDeduction();
@@ -2861,9 +2867,17 @@ export function DeductionsTab() {
             <option value="CANCELLED">Cancelled</option>
           </Form.Select>
           {view === 'guard' && (
-            <Button size="sm" variant="outline-primary" onClick={() => navigate('/guards')}>
-              <i className="bi bi-plus-lg me-1" />Add via Guard
-            </Button>
+            <>
+              <Form.Select size="sm" value={selectedGuardId} onChange={(e) => setSelectedGuardId(e.target.value)} style={{ width: 220 }}>
+                <option value="">Select guard to add deduction...</option>
+                {guards.map((g: any) => (
+                  <option key={g.id} value={g.id}>{g.fullName ?? `${g.firstName} ${g.lastName}`}</option>
+                ))}
+              </Form.Select>
+              <Button size="sm" variant="outline-danger" disabled={!selectedGuardId} onClick={() => setShowDeductionModal(true)}>
+                <i className="bi bi-plus-lg me-1" />Add Deduction
+              </Button>
+            </>
           )}
         </div>
       </div>
@@ -2934,6 +2948,13 @@ export function DeductionsTab() {
             </tbody>
           </Table>
         )
+      )}
+      {showDeductionModal && selectedGuardId && (
+        <DeductionFormModal
+          guardId={selectedGuardId}
+          guardName={guards.find((g: any) => g.id === selectedGuardId)?.fullName ?? ''}
+          onClose={() => { setShowDeductionModal(false); refetchGuard(); }}
+        />
       )}
     </>
   );
