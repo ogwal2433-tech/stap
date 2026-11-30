@@ -85,7 +85,7 @@ const TXN_INCLUDE = {
 class InventoryService {
   private async generateItemCode(): Promise<string> {
     const count = await prisma.inventoryItem.count();
-    return `S360-INV-${String(count + 1).padStart(4, '0')}`;
+    return `STAP-INV-${String(count + 1).padStart(4, '0')}`;
   }
 
   async createItem(data: CreateInventoryItemInput, createdBy: string): Promise<InventoryItemResponse> {

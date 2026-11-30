@@ -200,7 +200,7 @@ export default function ClientsListPage() {
               <InputGroup size="sm">
                 <InputGroup.Text><i className="bi bi-search" /></InputGroup.Text>
                 <Form.Control
-                  placeholder="Company name, contact, or STAPC number…"
+                  placeholder="Company name, contact, or SSLC number…"
                   value={search}
                   onChange={(e) => { setSearch(e.target.value); setPage(1); }}
                 />

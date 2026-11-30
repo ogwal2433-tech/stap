@@ -69,15 +69,15 @@ async function backfillSystemIds() {
   const select = { id: true, systemId: true } as const;
 
   await backfill(
-    await prisma.guard.findMany({ select, ...order }), 'STAPG',
+    await prisma.guard.findMany({ select, ...order }), 'SSLG',
     (id, systemId) => prisma.guard.update({ where: { id }, data: { systemId } }), 'guard IDs',
   );
   await backfill(
-    await prisma.client.findMany({ select, ...order }), 'STAPC',
+    await prisma.client.findMany({ select, ...order }), 'SSLC',
     (id, systemId) => prisma.client.update({ where: { id }, data: { systemId } }), 'client IDs',
   );
   await backfill(
-    await prisma.user.findMany({ select, ...order }), 'STAPS',
+    await prisma.user.findMany({ select, ...order }), 'SSLS',
     (id, systemId) => prisma.user.update({ where: { id }, data: { systemId } }), 'user IDs',
   );
 }
@@ -435,7 +435,7 @@ async function main() {
 
   const uniformItems = [
     {
-      itemCode:         'S360-UNI-SHIRT',
+      itemCode:         'STAP-UNI-SHIRT',
       itemName:         'Guard Shirt',
       itemType:         'UNIFORM',
       unitCost:         30000,
@@ -446,7 +446,7 @@ async function main() {
       isShoeItem:       false,
     },
     {
-      itemCode:         'S360-UNI-TROUSER',
+      itemCode:         'STAP-UNI-TROUSER',
       itemName:         'Guard Trouser',
       itemType:         'UNIFORM',
       unitCost:         30000,
@@ -457,7 +457,7 @@ async function main() {
       isShoeItem:       false,
     },
     {
-      itemCode:         'S360-UNI-CAP',
+      itemCode:         'STAP-UNI-CAP',
       itemName:         'Guard Cap',
       itemType:         'UNIFORM',
       unitCost:         15000,
@@ -468,7 +468,7 @@ async function main() {
       isShoeItem:       false,
     },
     {
-      itemCode:         'S360-UNI-BELT',
+      itemCode:         'STAP-UNI-BELT',
       itemName:         'Guard Belt',
       itemType:         'UNIFORM',
       unitCost:         15000,
@@ -479,7 +479,7 @@ async function main() {
       isShoeItem:       false,
     },
     {
-      itemCode:         'S360-UNI-SHOES',
+      itemCode:         'STAP-UNI-SHOES',
       itemName:         'Guard Shoes',
       itemType:         'UNIFORM',
       unitCost:         30000,

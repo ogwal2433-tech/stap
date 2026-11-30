@@ -312,7 +312,7 @@ export default function GuardsListPage() {
       <Row className="g-2 mb-2">
         <Col md={5}>
           <Form.Control
-            placeholder="Search by name, NIN, phone, or STAPG number…"
+            placeholder="Search by name, NIN, phone, or SSLG number…"
             value={search}
             onChange={handleSearchChange}
           />

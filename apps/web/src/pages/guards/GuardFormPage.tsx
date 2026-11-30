@@ -14,7 +14,7 @@ import { useAuth } from '../../context/AuthContext';
 import PermissionGuard from '../../components/PermissionGuard';
 import InitialsAvatar from '../../components/ui/InitialsAvatar';
 import { useToast } from '../../context/ToastContext';
-import { CreateGuardSchema, GUARD_CONTRACT_TYPES, GUARD_ID_TYPES, GUARD_WRITE_ROLES, type CreateGuardInput, type UserRole } from '@security360/shared';
+import { CreateGuardSchema, UpdateGuardSchema, GUARD_CONTRACT_TYPES, GUARD_ID_TYPES, GUARD_WRITE_ROLES, type CreateGuardInput, type UpdateGuardInput, type UserRole } from '@security360/shared';
 import { useGuardRanks } from '../../hooks/useSettings';
 import ContractDurationPicker from '../../components/common/ContractDurationPicker';
 
@@ -172,7 +172,7 @@ export default function GuardFormPage() {
     setValue,
     formState: { errors, isSubmitting },
   } = useForm<CreateGuardInput>({
-    resolver: zodResolver(CreateGuardSchema),
+    resolver: zodResolver(isEdit ? UpdateGuardSchema : CreateGuardSchema),
     defaultValues: {
       hasDisability: false,
       takesAlcohol: false,
